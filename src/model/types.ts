@@ -92,10 +92,12 @@ export interface GameConfig {
   gifts: Gift[];
   /** Items that are free for everybody and never priced (e.g. the Traveler). */
   freeItems: string[];
+  /** Release version of characters that never had a banner, e.g. each Traveler element. */
+  characterReleases: Record<string, string>;
 }
 
 export type CohortMode = 'all' | 'veteran' | 'since';
-export type PriceModel = 'logp' | 'inverse';
+export type PriceModel = 'wishes' | 'logp' | 'inverse';
 
 export interface ModelSettings {
   /** Date the prices are computed for, YYYY-MM-DD. */
@@ -112,4 +114,12 @@ export interface ModelSettings {
   /** Days a newcomer needs to collect the one-time backlog. */
   catchUpDays: number;
   priceModel: PriceModel;
+}
+
+/** Settings as the player picks them: game versions instead of dates. */
+export interface UserSettings extends Omit<ModelSettings, 'asOf' | 'cohortStart'> {
+  /** Prices after all banners of this version; '' means the latest version in the data. */
+  version: string;
+  /** Version a cohortMode = 'since' player started in. */
+  cohortVersion: string;
 }

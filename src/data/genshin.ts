@@ -1,9 +1,18 @@
 // Hand-maintained Genshin Impact facts that are not part of the paimon.moe data.
 // Update `versions` (and, rarely, the other lists) after each patch.
 import paimon from './generated/paimon.json';
-import type { GameConfig, GameData, Localized, VersionIncome } from '../model/types';
+import type { Character, GameConfig, GameData, Localized, VersionIncome } from '../model/types';
 
-export const gameData = paimon as GameData & { latestVersion: string; generatedAt: string; source: string };
+/** Characters the game has but paimon.moe does not list yet; the paimon.moe entry wins once it appears. */
+const EXTRA_CHARACTERS: Character[] = [
+  { id: 'traveler_cryo', name: 'Traveler (Cryo)', nameRu: 'Путешественник (Крио)', rarity: 5, element: 'cryo', weapon: 'sword' },
+];
+
+const generated = paimon as GameData & { latestVersion: string; generatedAt: string; source: string };
+export const gameData: typeof generated = {
+  ...generated,
+  characters: [...generated.characters, ...EXTRA_CHARACTERS.filter((x) => !generated.characters.some((c) => c.id === x.id))],
+};
 
 /** Version start dates come from the banner data; income is set per version below. */
 const versionStarts: Record<string, string> = {};
@@ -229,5 +238,14 @@ export const genshinConfig: GameConfig = {
     'traveler_dendro',
     'traveler_hydro',
     'traveler_pyro',
+    'traveler_cryo',
   ],
+  // The Traveler gets an element with each new nation's version.
+  characterReleases: {
+    traveler_electro: '2.0',
+    traveler_dendro: '3.0',
+    traveler_hydro: '4.0',
+    traveler_pyro: '5.0',
+    traveler_cryo: '7.0',
+  },
 };

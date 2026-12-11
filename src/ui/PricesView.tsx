@@ -44,7 +44,8 @@ export function PricesView({ table }: { table: PriceTable }) {
     return list;
   }, [kind, rarity, query, sort, table, maxCopies, lang, name]);
 
-  const unit = t.units[table.settings.priceModel];
+  const model = table.settings.priceModel;
+  const unit = t.units[model];
 
   return (
     <div className="gi-panel">
@@ -141,10 +142,10 @@ export function PricesView({ table }: { table: PriceTable }) {
                   <Table.Td ta="right">{fmt.copies(info.expected)}</Table.Td>
                   <Table.Td ta="right">{fmt.percent(info.atLeast[1])}</Table.Td>
                   <Table.Td ta="right" fw={800} c="gold.4">
-                    {fmt.price(min)}
+                    {fmt.cost(min, model).value}
                   </Table.Td>
                   <Table.Td ta="right" c="dimmed">
-                    {fmt.price(max)}
+                    {fmt.cost(max, model).value}
                   </Table.Td>
                 </Table.Tr>
               );

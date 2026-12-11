@@ -1,12 +1,13 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { SquadSlot } from '../model/pricing';
-import type { ModelSettings } from '../model/types';
+import type { UserSettings } from '../model/types';
 import { en } from '../i18n/en';
 import type { Lang } from '../i18n/format';
 import { ru } from '../i18n/ru';
 import { translateDefaultName } from '../i18n/squadNames';
 import { newSquadsFrom } from './backup';
+import { migrateState, STORE_VERSION } from './migrate';
 import type { SharedSquad } from './share';
 
 export const SLOTS_PER_SQUAD = 4;
@@ -17,18 +18,18 @@ export interface Squad {
   slots: SquadSlot[];
 }
 
-/** Model settings; an empty `asOf` means "today". */
-export type SettingsState = ModelSettings;
+/** Model settings as the player picks them; an empty `version` means the latest one. */
+export type SettingsState = UserSettings;
 
 export const DEFAULT_SETTINGS: SettingsState = {
-  asOf: '',
+  version: '',
   weaponShare: 0.5,
   extraPullsPerVersion: 0,
   cohortMode: 'all',
-  cohortStart: '2023-01-01',
+  cohortVersion: '4.0',
   oneTimeShare: 0.25,
   catchUpDays: 180,
-  priceModel: 'logp',
+  priceModel: 'wishes',
 };
 
 const emptySlot = (): SquadSlot => ({ constellation: 0, refinement: 1 });
@@ -122,7 +123,8 @@ export const useStore = create<State>()(
     }),
     {
       name: 'genshin-squad-cost:v1',
-      version: 1,
+      version: STORE_VERSION,
+      migrate: (persisted, version) => migrateState(persisted, version) as State,
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<State>;
         return { ...current, ...p, settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) } };

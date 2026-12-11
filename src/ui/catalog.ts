@@ -1,5 +1,6 @@
-import { gameData } from '../data/genshin';
+import { gameData, genshinConfig } from '../data/genshin';
 import type { Lang } from '../i18n/format';
+import { characterReleaseDates } from '../model/release';
 import type { Character, Weapon } from '../model/types';
 
 export const characterById = new Map(gameData.characters.map((c) => [c.id, c]));
@@ -35,6 +36,22 @@ export function charactersFor(lang: Lang): Character[] {
   return list;
 }
 
+const releaseDates = characterReleaseDates(gameData, genshinConfig);
+const byRelease = new Map<Lang, Character[]>();
+
+/** Characters, newest release first; same-day releases by rarity, then by name. */
+export function charactersByRelease(lang: Lang): Character[] {
+  let list = byRelease.get(lang);
+  if (!list) {
+    const date = (c: Character) => releaseDates.get(c.id) ?? '9999';
+    list = [...gameData.characters].sort(
+      (a, b) => date(b).localeCompare(date(a)) || b.rarity - a.rarity || displayName(a, lang).localeCompare(displayName(b, lang), lang),
+    );
+    byRelease.set(lang, list);
+  }
+  return list;
+}
+
 /** Weapons of 3★ and above, sorted by rarity, then by name in the given language. */
 export function weaponsFor(lang: Lang): Weapon[] {
   let list = sorted.weapons.get(lang);
@@ -52,9 +69,19 @@ export const ELEMENT_COLORS: Record<string, string> = {
   pyro: '#ef7938',
 };
 
+/** In-game order of the elements. */
+export const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'];
+
 const IMAGE_BASE = 'https://paimon.moe/images';
+
+export function elementIconUrl(element: string): string {
+  return `${IMAGE_BASE}/elements/${element}.png`;
+}
+
+/** Items paimon.moe has no picture for yet, mapped to a picture it has. */
+const IMAGE_ALIASES: Record<string, string> = { traveler_cryo: 'traveler' };
 
 export function imageUrl(id: string): string {
   const folder = characterById.has(id) ? 'characters' : 'weapons';
-  return `${IMAGE_BASE}/${folder}/${id}.png`;
+  return `${IMAGE_BASE}/${folder}/${IMAGE_ALIASES[id] ?? id}.png`;
 }

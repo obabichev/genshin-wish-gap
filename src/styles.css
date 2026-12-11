@@ -415,3 +415,68 @@ body {
 .method-text p {
   line-height: 1.55;
 }
+
+/* Element filter in the character picker */
+.element-filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid rgba(211, 182, 114, 0.18);
+}
+
+.element-filter__all,
+.element-filter__btn {
+  height: 30px;
+  border-radius: 15px;
+  border: 1px solid transparent;
+  transition: background-color 120ms, border-color 120ms, opacity 120ms;
+}
+
+.element-filter__all {
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mantine-color-dimmed);
+}
+
+.element-filter__btn {
+  width: 30px;
+  display: grid;
+  place-items: center;
+  opacity: 0.55;
+}
+
+.element-filter__btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.element-filter__all:hover,
+.element-filter__btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.element-filter__all.is-active {
+  color: #1c1e2b;
+  background: var(--mantine-color-gold-4);
+}
+
+.element-filter__btn.is-active {
+  opacity: 1;
+  border-color: var(--el);
+  background: color-mix(in srgb, var(--el) 22%, transparent);
+}
+
+.option-element {
+  width: 14px;
+  height: 14px;
+}
+
+/* Picker dropdowns: Mantine sizes the list to its widest row (min-content), which pushes the price
+   past the edge on narrow screens. Let rows take the dropdown width so long names truncate instead. */
+.mantine-Select-options .mantine-ScrollArea-content,
+.mantine-Combobox-options .mantine-ScrollArea-content {
+  min-width: 0 !important;
+}

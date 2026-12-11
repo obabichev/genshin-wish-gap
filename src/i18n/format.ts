@@ -1,3 +1,5 @@
+import type { PriceModel } from '../model/types';
+
 export type Lang = 'en' | 'ru';
 
 const LOCALE: Record<Lang, string> = { en: 'en-US', ru: 'ru-RU' };
@@ -12,7 +14,16 @@ export interface Formatters {
   oneIn: (bits: number) => string;
   /** en: [one, other]; ru: [one, few, many]. */
   plural: (n: number, forms: string[]) => string;
+  /** A price as a number and a unit that agrees with it ("1 wish", "84 крутки"). */
+  cost: (value: number, model: PriceModel) => { value: string; unit: string };
+  /** "7.4 versions". */
+  versions: (n: number) => string;
 }
+
+const WORDS = {
+  en: { wishes: ['wish', 'wishes'], versions: ['version', 'versions'], logp: 'bits', inverse: 'pts' },
+  ru: { wishes: ['крутка', 'крутки', 'круток'], versions: ['версия', 'версии', 'версий'], logp: 'бит', inverse: 'у.е.' },
+};
 
 export function makeFormatters(lang: Lang): Formatters {
   const locale = LOCALE[lang];
@@ -40,16 +51,36 @@ export function makeFormatters(lang: Lang): Formatters {
     return `10^${Math.round(Math.log10(n))}`;
   };
 
+  /** A count with its noun; fractions take the "few" form in Russian ("0,4 крутки") and plural in English. */
+  const counted = (n: number, forms: string[]) => {
+    const shown = n >= 10 ? Math.round(n) : Math.round(n * 10) / 10;
+    const text = n >= 10 ? int.format(shown) : upTo1.format(shown);
+    return { text, word: Number.isInteger(shown) ? plural(shown, forms) : forms[1] };
+  };
+  const words = WORDS[lang];
+
+  const price = (v: number) => {
+    if (!Number.isFinite(v)) return '∞';
+    if (v === 0) return '0';
+    if (v < 1) return fixed2.format(v);
+    if (v < 100) return fixed1.format(v);
+    return int.format(v);
+  };
+
   return {
     lang,
     plural,
-    price: (v) => {
-      if (!Number.isFinite(v)) return '∞';
-      if (v === 0) return '0';
-      if (v < 1) return fixed2.format(v);
-      if (v < 100) return fixed1.format(v);
-      return int.format(v);
+    cost: (v, model) => {
+      if (model !== 'wishes') return { value: price(v), unit: words[model] };
+      if (!Number.isFinite(v)) return { value: '∞', unit: words.wishes[words.wishes.length - 1] };
+      const { text, word } = counted(v, words.wishes);
+      return { value: text, unit: word };
     },
+    versions: (n) => {
+      const { text, word } = counted(n, words.versions);
+      return `${text} ${word}`;
+    },
+    price,
     percent: (p) => {
       if (p >= 0.9995) return '100%';
       if (p === 0) return '0%';

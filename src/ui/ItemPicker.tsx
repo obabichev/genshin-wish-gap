@@ -62,7 +62,7 @@ export function ItemPicker({ label, placeholder, items, value, onChange, table }
               <Stars count={o.rarity} />
             </div>
             <Text size="xs" c="dimmed" ff="monospace">
-              {fmt.price(priceOf(table, o.value, 1))}
+              {fmt.cost(priceOf(table, o.value, 1), table.settings.priceModel).value}
             </Text>
           </Group>
         );

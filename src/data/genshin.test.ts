@@ -17,8 +17,23 @@ describe('genshin config', () => {
       ...genshinConfig.launchPool4,
       ...genshinConfig.gifts.flatMap((g) => g.options),
       ...genshinConfig.freeItems,
+      ...Object.keys(genshinConfig.characterReleases),
     ];
     expect(ids.filter((id) => !known.has(id))).toEqual([]);
+  });
+
+  it('dates character releases by versions that exist', () => {
+    const versions = new Set(genshinConfig.versions.map((v) => v.version));
+    expect(Object.values(genshinConfig.characterReleases).filter((v) => !versions.has(v))).toEqual([]);
+  });
+
+  it('has every Traveler element, free and with a Russian name', () => {
+    const travelers = gameData.characters.filter((c) => c.id.startsWith('traveler_'));
+    expect(travelers.map((c) => c.element).sort()).toEqual(['anemo', 'cryo', 'dendro', 'electro', 'geo', 'hydro', 'pyro']);
+    for (const c of travelers) {
+      expect(genshinConfig.freeItems).toContain(c.id);
+      expect(c.nameRu).toMatch(/^Путешественник \(.+\)$/);
+    }
   });
 
   it('only offers standard 5★ characters in standard selectors that are in the pool by then', () => {

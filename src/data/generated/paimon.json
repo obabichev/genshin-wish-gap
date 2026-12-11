@@ -830,6 +830,7 @@
   {
    "id": "traveler_hydro",
    "name": "Traveler (Hydro)",
+   "nameRu": "Путешественник (Гидро)",
    "rarity": 5,
    "element": "hydro",
    "weapon": "sword"
@@ -837,6 +838,7 @@
   {
    "id": "traveler_pyro",
    "name": "Traveler (Pyro)",
+   "nameRu": "Путешественник (Пиро)",
    "rarity": 5,
    "element": "pyro",
    "weapon": "sword"

@@ -17,6 +17,7 @@ export function makeConfig(overrides: Partial<GameConfig> = {}): GameConfig {
     launchPool4: ['pool4'],
     gifts: [],
     freeItems: [],
+    characterReleases: {},
     ...overrides,
   };
 }

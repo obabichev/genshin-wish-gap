@@ -13,6 +13,35 @@ describe('formatters', () => {
     expect(en.price(0)).toBe('0');
   });
 
+  it('formats wishes as whole pulls with a matching unit', () => {
+    expect(en.cost(83.6, 'wishes')).toEqual({ value: '84', unit: 'wishes' });
+    expect(en.cost(1.04, 'wishes')).toEqual({ value: '1', unit: 'wish' });
+    expect(en.cost(0.43, 'wishes')).toEqual({ value: '0.4', unit: 'wishes' });
+    expect(en.cost(1234.4, 'wishes')).toEqual({ value: '1,234', unit: 'wishes' });
+    expect(en.cost(0, 'wishes')).toEqual({ value: '0', unit: 'wishes' });
+    expect(ru.cost(84, 'wishes')).toEqual({ value: '84', unit: 'крутки' });
+    expect(ru.cost(81, 'wishes')).toEqual({ value: '81', unit: 'крутка' });
+    expect(ru.cost(90, 'wishes')).toEqual({ value: '90', unit: 'круток' });
+    expect(ru.cost(0.43, 'wishes')).toEqual({ value: '0,4', unit: 'крутки' });
+    expect(ru.cost(1234.4, 'wishes').value).toBe('1\u00a0234');
+  });
+
+  it('formats the other price models', () => {
+    expect(en.cost(3.79, 'logp')).toEqual({ value: '3.8', unit: 'bits' });
+    expect(ru.cost(3.79, 'logp')).toEqual({ value: '3,8', unit: 'бит' });
+    expect(en.cost(0.5, 'inverse')).toEqual({ value: '0.50', unit: 'pts' });
+    expect(en.cost(Infinity, 'inverse').value).toBe('∞');
+  });
+
+  it('counts versions, fractional ones too', () => {
+    expect(en.versions(7.43)).toBe('7.4 versions');
+    expect(en.versions(1)).toBe('1 version');
+    expect(ru.versions(7.43)).toBe('7,4 версии');
+    expect(ru.versions(5)).toBe('5 версий');
+    expect(ru.versions(2)).toBe('2 версии');
+    expect(ru.versions(21)).toBe('21 версия');
+  });
+
   it('turns bits into "1 in N" in both languages', () => {
     expect(en.oneIn(0)).toBe('almost all players');
     expect(en.oneIn(Infinity)).toBe('no players');

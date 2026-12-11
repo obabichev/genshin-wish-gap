@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { meanPullsPerDrop, PITY } from './pity';
 import { computePrices, priceOf, squadCost } from './pricing';
+import { featuredShareWithGuarantee, weaponPathShares } from './shares';
 import { banner, makeConfig, makeData, makeSettings } from './testWorld';
 
 const noIncome = (gifts = makeConfig().gifts) =>
@@ -19,6 +21,53 @@ describe('computePrices', () => {
     const table = computePrices(data, makeConfig(), makeSettings({ weaponShare: 0, priceModel: 'inverse' }));
     const e = table.items.get('lim5')!.expected;
     expect(priceOf(table, 'lim5', 3)).toBeCloseTo(3 / e, 9);
+  });
+
+  it('prices k copies in wishes as the missing copies times the pulls one copy costs', () => {
+    const data = makeData([banner('character', '2020-01-01', '2020-02-12', ['lim5'])]);
+    const table = computePrices(data, makeConfig(), makeSettings({ weaponShare: 0, priceModel: 'wishes' }));
+    const item = table.items.get('lim5')!;
+    const missing = (k: number) => item.atLeast.slice(1, k + 1).reduce((sum, p) => sum + (1 - p), 0);
+    expect(priceOf(table, 'lim5', 1)).toBeCloseTo(item.pullsPerCopy * missing(1), 9);
+    expect(priceOf(table, 'lim5', 3)).toBeCloseTo(item.pullsPerCopy * missing(3), 9);
+  });
+
+  it('charges nothing for a copy everyone owns and the full price for one nobody owns', () => {
+    const config = noIncome([{ date: '2020-01-05', options: ['lim5'], permanent: true, note: { en: '', ru: '' } }]);
+    const table = computePrices(makeData([]), config, makeSettings({ priceModel: 'wishes' }));
+    const item = table.items.get('lim5')!;
+    expect(priceOf(table, 'lim5', 1)).toBe(0);
+    expect(priceOf(table, 'lim5', 3)).toBeCloseTo(2 * item.pullsPerCopy, 9);
+  });
+
+  it('values a copy at what it costs on a rate-up banner under the rules of the as-of date', () => {
+    const config = makeConfig({
+      rules: [
+        { from: '2020-01-01', charWin: 0.5, weaponFatePoints: 0, weaponFeaturedChance: 0.75 },
+        { from: '2020-02-01', charWin: 0.55, weaponFatePoints: 1, weaponFeaturedChance: 0.75 },
+      ],
+    });
+    const table = computePrices(makeData([]), config, makeSettings({ asOf: '2020-02-12' }));
+    const per = (id: string) => table.items.get(id)!.pullsPerCopy;
+    expect(per('lim5')).toBeCloseTo(meanPullsPerDrop(PITY.char5) / featuredShareWithGuarantee(0.55), 9);
+    expect(per('std5')).toBeCloseTo(per('lim5'), 9);
+    expect(per('limw5a')).toBeCloseTo(meanPullsPerDrop(PITY.weapon5) / weaponPathShares({ featuredChance: 0.75, fatePoints: 1 }).target, 9);
+    expect(per('new4')).toBeCloseTo(meanPullsPerDrop(PITY.char4) / (featuredShareWithGuarantee(0.5) / 3), 9);
+    expect(per('limw4')).toBeCloseTo(meanPullsPerDrop(PITY.weapon4) / (featuredShareWithGuarantee(0.75) / 5), 9);
+    expect(per('lim5')).toBeGreaterThan(85);
+    expect(per('lim5')).toBeLessThan(95);
+  });
+
+  it('measures free income as the average event pulls of recent versions', () => {
+    const config = makeConfig({
+      versions: [
+        { version: '1.0', start: '2020-01-01', eventFates: 40, standardFates: 0 },
+        { version: '1.1', start: '2020-02-01', eventFates: 60, standardFates: 0 },
+        { version: '1.2', start: '2020-03-01', eventFates: 1000, standardFates: 0 },
+      ],
+    });
+    const table = computePrices(makeData([]), config, makeSettings({ asOf: '2020-02-12' }));
+    expect(table.freePullsPerVersion).toBeCloseTo(50, 9);
   });
 
   it('makes a guaranteed copy free', () => {
@@ -65,6 +114,15 @@ describe('squadCost', () => {
     expect(cost.slots[0].character).toBeCloseTo(priceOf(table, 'lim5', 3), 9);
     expect(cost.slots[0].weapon).toBeCloseTo(priceOf(table, 'limw5a', 1), 9);
     expect(cost.total).toBeCloseTo(cost.slots[0].character + cost.slots[0].weapon, 9);
+  });
+
+  it('also reports how rare the whole squad is, whatever the price model', () => {
+    const data = makeData([banner('character', '2020-01-01', '2020-02-12', ['lim5'])]);
+    const slots = [{ characterId: 'lim5', constellation: 1, refinement: 1 }];
+    const rarity = computePrices(data, makeConfig(), makeSettings({ weaponShare: 0 }));
+    const wishes = computePrices(data, makeConfig(), makeSettings({ weaponShare: 0, priceModel: 'wishes' }));
+    expect(squadCost(wishes, slots).bits).toBeCloseTo(priceOf(rarity, 'lim5', 2), 9);
+    expect(squadCost(wishes, slots).total).toBeCloseTo(priceOf(wishes, 'lim5', 2), 9);
   });
 
   it('ignores empty slots', () => {

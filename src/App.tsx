@@ -1,11 +1,11 @@
 import { Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text } from '@mantine/core';
 import { IconChartBar, IconSettings, IconUsersGroup } from '@tabler/icons-react';
 import { useCallback, useEffect, useState } from 'react';
-import { gameData } from './data/genshin';
 import { dictionaries, useL, type Lang } from './i18n';
 import { decodeSquad } from './state/share';
 import { newSquad, useStore } from './state/store';
 import { usePrices } from './state/usePrices';
+import { useVersion } from './state/useVersion';
 import { ModelView } from './ui/ModelView';
 import { PricesView } from './ui/PricesView';
 import { SquadsView } from './ui/SquadsView';
@@ -65,6 +65,7 @@ export function App() {
   useSharedSquadImport(showSquads);
   useDocumentLanguage();
   const { table, stale } = usePrices();
+  const asOf = useVersion();
   const s = table.settings;
 
   return (
@@ -88,8 +89,8 @@ export function App() {
             <Badge variant="outline" color="gold">
               {t.app.budget[s.extraPullsPerVersion] ?? t.app.extraPulls(s.extraPullsPerVersion)}
             </Badge>
-            <Badge variant="outline" color="gray">
-              {t.app.data(gameData.latestVersion)}
+            <Badge variant="outline" color={asOf.latest ? 'gray' : 'gold'}>
+              {t.app.version(asOf.version, asOf.latest)}
             </Badge>
           </Group>
         </Stack>

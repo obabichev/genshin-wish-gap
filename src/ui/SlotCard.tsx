@@ -3,7 +3,8 @@ import { useMemo } from 'react';
 import { useL } from '../i18n';
 import type { PriceTable, SquadSlot } from '../model/pricing';
 import { useStore } from '../state/store';
-import { characterById, charactersFor, ELEMENT_COLORS, weaponById, weaponsFor } from './catalog';
+import { CharacterPicker } from './CharacterPicker';
+import { characterById, ELEMENT_COLORS, weaponById, weaponsFor } from './catalog';
 import { ItemFacts } from './ItemFacts';
 import { ItemIcon } from './ItemIcon';
 import { ItemPicker } from './ItemPicker';
@@ -67,14 +68,7 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
       </div>
 
       <Stack gap="xs" p="sm">
-        <ItemPicker
-          label={t.slot.character}
-          placeholder={t.slot.searchName}
-          items={charactersFor(lang)}
-          value={slot.characterId}
-          onChange={setCharacter}
-          table={table}
-        />
+        <CharacterPicker label={t.slot.character} placeholder={t.slot.searchName} value={slot.characterId} onChange={setCharacter} table={table} />
         <SegmentedControl
           size="xs"
           fullWidth
@@ -114,7 +108,7 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
               {t.slot.slotTotal}
             </Text>
             <Text fw={800} c="gold.4">
-              {fmt.price(cost.total)}
+              {fmt.cost(cost.total, table.settings.priceModel).value}
             </Text>
           </div>
         </div>
@@ -130,7 +124,7 @@ function CostPart(props: { label: string; value: number; id?: string; copies: nu
       <Text size="xs" c="dimmed">
         {props.label}
       </Text>
-      <Text fw={700}>{props.id ? fmt.price(props.value) : '—'}</Text>
+      <Text fw={700}>{props.id ? fmt.cost(props.value, props.table.settings.priceModel).value : '—'}</Text>
     </div>
   );
   if (!props.id) return body;

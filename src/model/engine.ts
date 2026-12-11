@@ -21,6 +21,23 @@ const RATE = {
 const CHAR4_FEATURED = featuredShareWithGuarantee(0.5);
 const WEAPON4_FEATURED = featuredShareWithGuarantee(0.75);
 
+/**
+ * Pulls one copy of an item costs when a player pulls for it on a rate-up banner:
+ * a 5★ character with the 50/50, a 5★ weapon with Epitomized Path, a rate-up 4★ (3 per character
+ * banner, 5 per weapon banner). Standard items get the same value: they cannot be targeted, so a
+ * missing copy is worth what a copy of the player's choice would cost.
+ */
+export function pullsPerCopy(kind: 'character' | 'weapon', rarity: number, rules: RuleSet): number {
+  if (kind === 'character') {
+    return rarity >= 5 ? 1 / (RATE.char5 * featuredShareWithGuarantee(rules.charWin)) : 1 / (RATE.char4 * (CHAR4_FEATURED / 3));
+  }
+  if (rarity >= 5) {
+    const target = weaponPathShares({ featuredChance: rules.weaponFeaturedChance, fatePoints: rules.weaponFatePoints }).target;
+    return 1 / (RATE.weapon5 * target);
+  }
+  return 1 / (RATE.weapon4 * (WEAPON4_FEATURED / 5));
+}
+
 /** Things derived from the data once and reused for every player cohort. */
 export interface World {
   data: GameData;

@@ -1,14 +1,16 @@
-import { Accordion, Anchor, Button, Group, NumberInput, SegmentedControl, SimpleGrid, Slider, Stack, Table, Text, TextInput } from '@mantine/core';
+import { Accordion, Anchor, Button, Group, NumberInput, SegmentedControl, Select, SimpleGrid, Slider, Stack, Table, Text } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { gameData, genshinConfig } from '../data/genshin';
 import { useL } from '../i18n';
-import { todayIso } from '../model/dates';
 import type { PriceTable } from '../model/pricing';
 import type { CohortMode, PriceModel } from '../model/types';
 import { useStore } from '../state/store';
+import { useVersion, VERSIONS_NEWEST_FIRST } from '../state/useVersion';
 
 const BUDGETS = [0, 24, 32];
+/** Select value for "follow the latest version" (stored as an empty version). */
+const LATEST = 'latest';
 
 export function ModelView({ table }: { table: PriceTable }) {
   return (
@@ -62,7 +64,9 @@ function CommitSlider(props: { value: number; onCommit: (v: number) => void; min
 }
 
 function SettingsPanel({ table }: { table: PriceTable }) {
-  const { t } = useL();
+  const { t, fmt } = useL();
+  const version = useVersion();
+  const range = `${fmt.date(version.range.start)} – ${fmt.date(version.range.end)}`;
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
   const resetSettings = useStore((s) => s.resetSettings);
@@ -77,15 +81,29 @@ function SettingsPanel({ table }: { table: PriceTable }) {
         </Button>
       </Group>
       <Stack gap="lg">
+        <Field
+          label={t.model.asOf}
+          hint={
+            settings.version
+              ? t.model.asOfHint(range)
+              : t.model.latestHint(version.version, range)
+          }
+        >
+          <Select
+            value={settings.version || LATEST}
+            onChange={(v) => setSettings({ version: !v || v === LATEST ? '' : v })}
+            allowDeselect={false}
+            maxDropdownHeight={280}
+            data={[{ value: LATEST, label: t.model.latestOption(VERSIONS_NEWEST_FIRST[0]) }, ...VERSIONS_NEWEST_FIRST]}
+          />
+        </Field>
+
         <Field label={t.model.formula} hint={t.model.formulaHint[settings.priceModel]}>
           <SegmentedControl
             fullWidth
             value={settings.priceModel}
             onChange={(v) => setSettings({ priceModel: v as PriceModel })}
-            data={[
-              { value: 'logp', label: t.model.formulaOptions.logp },
-              { value: 'inverse', label: t.model.formulaOptions.inverse },
-            ]}
+            data={(['wishes', 'logp', 'inverse'] as const).map((m) => ({ value: m, label: t.model.formulaOptions[m] }))}
           />
         </Field>
 
@@ -138,29 +156,15 @@ function SettingsPanel({ table }: { table: PriceTable }) {
               data={(['all', 'veteran', 'since'] as const).map((m) => ({ value: m, label: t.model.playersOptions[m] }))}
             />
             {settings.cohortMode === 'since' && (
-              <TextInput
-                type="date"
-                value={settings.cohortStart}
-                min={genshinConfig.launchDate}
-                onChange={(e) => e.currentTarget.value && setSettings({ cohortStart: e.currentTarget.value })}
+              <Select
+                value={settings.cohortVersion}
+                onChange={(v) => v && setSettings({ cohortVersion: v })}
+                allowDeselect={false}
+                maxDropdownHeight={280}
+                data={VERSIONS_NEWEST_FIRST}
               />
             )}
           </Stack>
-        </Field>
-
-        <Field label={t.model.asOf} hint={t.model.asOfHint}>
-          <Group gap="sm" wrap="nowrap">
-            <TextInput
-              style={{ flex: 1 }}
-              type="date"
-              value={settings.asOf || todayIso()}
-              min={genshinConfig.launchDate}
-              onChange={(e) => setSettings({ asOf: e.currentTarget.value === todayIso() ? '' : e.currentTarget.value })}
-            />
-            <Button variant="light" disabled={!settings.asOf} onClick={() => setSettings({ asOf: '' })}>
-              {t.model.today}
-            </Button>
-          </Group>
         </Field>
 
         <Field label={t.model.oneTime} hint={t.model.oneTimeHint}>

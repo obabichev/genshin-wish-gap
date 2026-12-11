@@ -104,6 +104,15 @@ function extractExport(source, name) {
 const tail = (marker) => (typeof marker === 'string' ? marker.split('.').pop() : null);
 const day = (s) => s.slice(0, 10);
 
+const ELEMENTS_RU = { Anemo: 'Анемо', Geo: 'Гео', Electro: 'Электро', Dendro: 'Дендро', Hydro: 'Гидро', Pyro: 'Пиро', Cryo: 'Крио' };
+
+/** Russian name from the paimon.moe locale; Traveler elements missing there are named by pattern. */
+function russianName(name, ru) {
+  if (ru[name] && !ru[name].includes('#{')) return ru[name];
+  const traveler = name.match(/^Traveler \((\w+)\)$/);
+  return traveler && ELEMENTS_RU[traveler[1]] ? `Путешественник (${ELEMENTS_RU[traveler[1]]})` : undefined;
+}
+
 async function main() {
   console.log(offline ? 'Using cached files…' : 'Downloading from paimon.moe repo…');
   const [bannersSrc, charactersSrc, weaponsSrc, ruSrc] = await Promise.all([
@@ -123,7 +132,7 @@ async function main() {
     .map((c) => ({
       id: c.id,
       name: c.name,
-      nameRu: ru[c.name] && !ru[c.name].includes('#{') ? ru[c.name] : undefined,
+      nameRu: russianName(c.name, ru),
       rarity: c.rarity,
       element: tail(c.element),
       weapon: tail(c.weapon),

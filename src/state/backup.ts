@@ -31,7 +31,7 @@ export function backupFileName(date = new Date()): string {
 const clampInt = (v: unknown, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(Number(v) || 0)));
 const clampNum = (v: unknown, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number(v) || 0));
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const isDate = (v: unknown) => typeof v === 'string' && (v === '' || /^\d{4}-\d{2}-\d{2}$/.test(v));
+const isVersion = (v: unknown): v is string => typeof v === 'string' && /^\d+\.\d+$/.test(v);
 
 function parseSlot(raw: unknown): SquadSlot {
   const s = isObject(raw) ? raw : {};
@@ -47,14 +47,14 @@ function parseSlot(raw: unknown): SquadSlot {
 function parseSettings(raw: unknown): Partial<SettingsState> {
   if (!isObject(raw)) return {};
   const out: Partial<SettingsState> = {};
-  if (isDate(raw.asOf)) out.asOf = raw.asOf as string;
+  if (raw.version === '' || isVersion(raw.version)) out.version = raw.version as string;
   if (typeof raw.weaponShare === 'number') out.weaponShare = clampNum(raw.weaponShare, 0, 1);
   if (typeof raw.extraPullsPerVersion === 'number') out.extraPullsPerVersion = clampNum(raw.extraPullsPerVersion, 0, 1000);
   if (raw.cohortMode === 'all' || raw.cohortMode === 'veteran' || raw.cohortMode === 'since') out.cohortMode = raw.cohortMode;
-  if (isDate(raw.cohortStart) && raw.cohortStart) out.cohortStart = raw.cohortStart as string;
+  if (isVersion(raw.cohortVersion)) out.cohortVersion = raw.cohortVersion as string;
   if (typeof raw.oneTimeShare === 'number') out.oneTimeShare = clampNum(raw.oneTimeShare, 0, 1);
   if (typeof raw.catchUpDays === 'number') out.catchUpDays = clampInt(raw.catchUpDays, 1, 1000);
-  if (raw.priceModel === 'logp' || raw.priceModel === 'inverse') out.priceModel = raw.priceModel;
+  if (raw.priceModel === 'wishes' || raw.priceModel === 'logp' || raw.priceModel === 'inverse') out.priceModel = raw.priceModel;
   return out;
 }
 

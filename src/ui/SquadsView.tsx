@@ -5,6 +5,7 @@ import { useL } from '../i18n';
 import { squadCost, type PriceTable } from '../model/pricing';
 import { encodeSquad } from '../state/share';
 import { useStore, type Squad } from '../state/store';
+import { useVersion } from '../state/useVersion';
 import { BackupControls } from './BackupControls';
 import { ItemIcon } from './ItemIcon';
 import { SlotCard } from './SlotCard';
@@ -38,7 +39,7 @@ function SquadList({
   const setActive = useStore((s) => s.setActive);
   const addSquad = useStore((s) => s.addSquad);
   const max = Math.max(1e-9, ...[...costs.values()].map((c) => (Number.isFinite(c.total) ? c.total : 0)));
-  const unit = t.units[table.settings.priceModel];
+  const model = table.settings.priceModel;
 
   return (
     <div className="gi-panel squad-list">
@@ -53,6 +54,7 @@ function SquadList({
       <Stack gap={6}>
         {squads.map((q) => {
           const total = costs.get(q.id)?.total ?? 0;
+          const price = fmt.cost(total, model);
           return (
             <button key={q.id} className={`squad-row ${q.id === activeId ? 'is-active' : ''}`} onClick={() => setActive(q.id)}>
               <Group justify="space-between" wrap="nowrap" gap="xs">
@@ -60,7 +62,7 @@ function SquadList({
                   {q.name || t.squads.untitled}
                 </Text>
                 <Text size="sm" fw={800} c="gold.4" style={{ whiteSpace: 'nowrap' }}>
-                  {fmt.price(total)} <span className="unit">{unit}</span>
+                  {price.value} <span className="unit">{price.unit}</span>
                 </Text>
               </Group>
               <Group gap={4} mt={6} wrap="nowrap">
@@ -86,6 +88,9 @@ function SquadEditor({ squad, table, cost }: { squad: Squad; table: PriceTable; 
   const duplicateSquad = useStore((s) => s.duplicateSquad);
   const removeSquad = useStore((s) => s.removeSquad);
   const model = table.settings.priceModel;
+  const price = fmt.cost(cost.total, model);
+  const asOf = useVersion();
+  const versions = table.freePullsPerVersion > 0 ? cost.total / table.freePullsPerVersion : 0;
   const shareUrl = `${location.href.split('#')[0]}#s=${encodeSquad(squad)}`;
 
   return (
@@ -121,12 +126,20 @@ function SquadEditor({ squad, table, cost }: { squad: Squad; table: PriceTable; 
           </Group>
         </div>
         <div className="squad-total">
-          <Text className="squad-total__value">
-            {fmt.price(cost.total)}
-            <span className="unit"> {t.units[model]}</span>
+          <Text size="xs" c="dimmed" tt="uppercase" fw={700} lts={0.5}>
+            {t.squads.asOfVersion(asOf.version, asOf.latest)}
           </Text>
+          <Text className="squad-total__value">
+            {price.value}
+            <span className="unit"> {price.unit}</span>
+          </Text>
+          {model === 'wishes' && versions >= 0.1 && (
+            <Text size="sm" c="gold.2">
+              {t.squads.incomeEquivalent(fmt.versions(versions))}
+            </Text>
+          )}
           <Text size="sm" c="dimmed">
-            {model === 'logp' ? t.squads.ownedBy(fmt.oneIn(cost.total)) : t.squads.inverseTotal}
+            {model === 'inverse' ? t.squads.inverseTotal : t.squads.ownedBy(fmt.oneIn(cost.bits))}
           </Text>
         </div>
       </div>

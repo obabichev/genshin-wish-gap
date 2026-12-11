@@ -1,5 +1,5 @@
 import { toDay } from './dates';
-import { expectedCopies, prepareWorld } from './engine';
+import { expectedCopies, prepareWorld, pullsPerCopy, rulesAt } from './engine';
 import { poissonTail } from './poisson';
 import type { GameConfig, GameData, ModelSettings } from './types';
 
@@ -7,6 +7,8 @@ export const MAX_COPIES = 7;
 /** Probabilities below this are clamped, so the logp price is at most 40 bits. */
 const P_FLOOR = 2 ** -40;
 const COHORT_STEP_DAYS = 30;
+/** Versions averaged for the "versions of free pulls" yardstick: roughly the last year. */
+const INCOME_VERSIONS = 8;
 
 export type ItemStatus = 'priced' | 'free' | 'unavailable';
 
@@ -22,12 +24,16 @@ export interface ItemPrice {
   featuredCount: number;
   lastFeatured?: { date: string; version: string | null };
   standard: boolean;
+  /** Pulls one copy costs on a rate-up banner (the wishes price of a missing copy). */
+  pullsPerCopy: number;
 }
 
 export interface PriceTable {
   settings: ModelSettings;
   cohorts: number;
   items: Map<string, ItemPrice>;
+  /** Average free event pulls per version over the last versions before the as-of date. */
+  freePullsPerVersion: number;
 }
 
 export function cohortStartDays(config: GameConfig, settings: ModelSettings): number[] {
@@ -81,6 +87,7 @@ export function computePrices(data: GameData, config: GameConfig, settings: Mode
     ...config.launchPool4,
   ]);
   const giftIds = new Set(config.gifts.flatMap((g) => g.options));
+  const rules = rulesAt(world, asOf - 1);
   const freeIds = new Set(config.freeItems);
 
   const items = new Map<string, ItemPrice>();
@@ -100,12 +107,25 @@ export function computePrices(data: GameData, config: GameConfig, settings: Mode
       featuredCount: f?.count ?? 0,
       lastFeatured: f ? { date: f.date, version: f.version } : undefined,
       standard: standardIds.has(id),
+      pullsPerCopy: pullsPerCopy(kind, rarity, rules),
     });
   };
   for (const c of data.characters) add(c.id, 'character', c.rarity);
   for (const w of data.weapons) add(w.id, 'weapon', w.rarity);
 
-  return { settings, cohorts: cohorts.length, items };
+  const recent = [...config.versions]
+    .filter((v) => toDay(v.start) < asOf)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .slice(-INCOME_VERSIONS);
+  const freePullsPerVersion = recent.length ? recent.reduce((sum, v) => sum + v.eventFates, 0) / recent.length : 0;
+
+  return { settings, cohorts: cohorts.length, items, freePullsPerVersion };
+}
+
+/** −log2 P(owning `copies` copies): how rare the item is among players, in bits. */
+function rarityBits(item: ItemPrice, k: number): number {
+  const bits = -Math.log2(Math.max(item.atLeast[k], P_FLOOR));
+  return bits > 0 ? bits : 0; // avoid -0 and float noise just below 0
 }
 
 /** Price of owning `copies` copies of an item. */
@@ -113,11 +133,25 @@ export function priceOf(table: PriceTable, id: string, copies: number): number {
   const item = table.items.get(id);
   if (!item || item.status !== 'priced' || copies <= 0) return 0;
   const k = Math.min(copies, MAX_COPIES);
-  if (table.settings.priceModel === 'inverse') {
-    return item.expected > 0 ? k / item.expected : Infinity;
+  switch (table.settings.priceModel) {
+    case 'inverse':
+      return item.expected > 0 ? k / item.expected : Infinity;
+    case 'logp':
+      return rarityBits(item, k);
+    case 'wishes': {
+      // Expected missing copies: E[(k − X)+] = Σ_{j=1..k} P(X < j).
+      let missing = 0;
+      for (let j = 1; j <= k; j++) missing += 1 - item.atLeast[j];
+      return missing > 0 ? missing * item.pullsPerCopy : 0;
+    }
   }
-  const bits = -Math.log2(Math.max(item.atLeast[k], P_FLOOR));
-  return bits > 0 ? bits : 0; // avoid -0 and float noise just below 0
+}
+
+/** How rare owning `copies` copies is, in bits, regardless of the selected price model. */
+export function bitsOf(table: PriceTable, id: string, copies: number): number {
+  const item = table.items.get(id);
+  if (!item || item.status !== 'priced' || copies <= 0) return 0;
+  return rarityBits(item, Math.min(copies, MAX_COPIES));
 }
 
 export interface SquadSlot {
@@ -131,6 +165,8 @@ export interface SquadSlot {
 
 export interface SquadCost {
   total: number;
+  /** −log2 of the chance to own the whole squad (items treated as independent). */
+  bits: number;
   slots: { character: number; weapon: number; total: number }[];
 }
 
@@ -140,5 +176,10 @@ export function squadCost(table: PriceTable, slots: SquadSlot[]): SquadCost {
     const weapon = s.weaponId ? priceOf(table, s.weaponId, s.refinement) : 0;
     return { character, weapon, total: character + weapon };
   });
-  return { total: out.reduce((a, s) => a + s.total, 0), slots: out };
+  const bits = slots.reduce(
+    (sum, s) =>
+      sum + (s.characterId ? bitsOf(table, s.characterId, s.constellation + 1) : 0) + (s.weaponId ? bitsOf(table, s.weaponId, s.refinement) : 0),
+    0,
+  );
+  return { total: out.reduce((a, s) => a + s.total, 0), bits, slots: out };
 }

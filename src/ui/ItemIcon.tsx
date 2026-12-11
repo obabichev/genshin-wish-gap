@@ -31,7 +31,7 @@ export function ItemIcon({ id, size = 56, badge }: Props) {
 
 function initials(name: string): string {
   return name
-    .split(/[\s:-]+/)
+    .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean)
     .slice(0, 2)
     .map((w) => w[0])
