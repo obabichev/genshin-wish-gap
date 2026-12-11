@@ -214,6 +214,7 @@ function MethodPanel() {
 
 function DataPanel() {
   const { lang, t, fmt, nameOf } = useL();
+  const asOf = useVersion().range.end;
   return (
     <div className="gi-panel">
       <Text className="section-title" mb="xs">
@@ -281,6 +282,39 @@ function DataPanel() {
                     </Text>
                   </div>
                 ))}
+            </Stack>
+          </Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="constellations">
+          <Accordion.Control>{t.model.constellationsTitle}</Accordion.Control>
+          <Accordion.Panel>
+            <Text size="xs" c="dimmed" mb="xs">
+              {t.model.constellationsHint}
+            </Text>
+            <Stack gap={6}>
+              {genshinConfig.constellationSeasons.map((s, i, all) => {
+                const before = i > 0 ? new Set(all[i - 1].pool) : null;
+                const added = before ? s.pool.filter((id) => !before.has(id)) : s.pool;
+                return (
+                  <div key={s.number}>
+                    <Text size="xs" fw={700}>
+                      {t.model.season(s.number, fmt.date(s.start), fmt.date(s.end), s.pool.length)}
+                      {s.end > asOf && (
+                        <Text span size="xs" fw={400} c="dimmed">
+                          {' '}
+                          · {t.model.seasonPending}
+                        </Text>
+                      )}
+                    </Text>
+                    {added.length > 0 && (
+                      <Text size="xs" c="dimmed">
+                        {before ? t.model.seasonAdded(s.number) : t.model.seasonPool(s.number)}
+                        {added.map(nameOf).join(', ')}
+                      </Text>
+                    )}
+                  </div>
+                );
+              })}
             </Stack>
           </Accordion.Panel>
         </Accordion.Item>

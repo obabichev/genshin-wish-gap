@@ -18,6 +18,7 @@ export function makeConfig(overrides: Partial<GameConfig> = {}): GameConfig {
     gifts: [],
     freeItems: [],
     characterReleases: {},
+    constellationSeasons: [],
     ...overrides,
   };
 }

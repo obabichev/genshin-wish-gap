@@ -48,6 +48,7 @@ export const en = {
     banners: (n: number, last?: string) => `Featured on banners: ${n} ${n === 1 ? 'time' : 'times'}${last ? `, last in ${last}` : ''}`,
     neverFeatured: 'Never featured on a rate-up banner',
     standard: 'In the standard pool',
+    freeConstellations: 'In the pool of free constellations for daily commissions',
     expected: (e: string) => `Expected copies per player: ${e}`,
     atLeastOne: (p: string) => `Owns at least one copy: ${p}`,
     perCopy: (cost: string) => `One copy on a rate-up banner: ≈ ${cost}`,
@@ -106,7 +107,7 @@ export const en = {
     method: [
       '1. Take all free pulls a player got while playing: standard ones go to the standard banner, event ones are spread evenly over the character and weapon banners running at the time (by the weapon share). Chronicled Wishes are not used.',
       '2. For each banner compute how many copies of each item dropped on average: pity (a 5★ every ≈ 62 pulls, a 4★ every ≈ 7.6), the 50/50 and Capturing Radiance since 5.0, Epitomized Path, rate-up 4★ and the general 4★ pool.',
-      '3. Sum over all banners to get the expected number of copies of each item. The more copies the game handed out, the cheaper the item. Old 4★ are almost free, standard 5★ are cheaper than limited ones, reruns make items cheaper.',
+      '3. Sum over all banners to get the expected number of copies of each item. The more copies the game handed out, the cheaper the item. Old 4★ are almost free, standard 5★ are cheaper than limited ones, reruns make items cheaper. Free characters (gifts, selectors) and free constellations for daily commissions are added on top; a free constellation only goes to players who already own the character.',
       '4. Copies are treated as Poisson-distributed, which gives the chance of owning each copy (C0 = 1 copy, C6 = 7; R1 = 1, R5 = 5). The price is how many wishes the player is still missing on average: every missing copy costs what one copy takes on a rate-up banner (≈ 90 for a 5★ character, ≈ 87 for a 5★ weapon with Epitomized Path, ≈ 34 for a rate-up 4★ character, ≈ 46 for a 4★ weapon). A squad costs the sum of its slots. For scale, it is also shown as how long a F2P player takes to save that many pulls (the average free event pulls of the last 8 versions, ≈ 42 days each).',
       '5. Players started at different times, so the result is averaged over “cohorts”: players who started in each month since launch.',
     ],
@@ -126,6 +127,13 @@ export const en = {
     giftsHint: 'Permanent sources go to every player, time-limited ones only to those already playing. A “choose one” selector counts as an equal chance for each option.',
     permanent: 'permanent',
     choose: 'choose one: ',
+    constellationsTitle: 'Free constellations',
+    constellationsHint:
+      '“To Temper Thyself and Journey Far”: finish 8 of the 12 weeks of a season (commissions and 120 resin on 5 days a week) and get a constellation for a 5★ from the pool you already own, once per character. Every player is assumed to finish every season since they started and to pick evenly among their pool characters. Only season 5 is documented; earlier seasons are reconstructed back to back from it, without the characters season 5 added.',
+    season: (n: number, start: string, end: string, size: number) => `Season ${n} · ${start} – ${end} · ${size} characters`,
+    seasonPool: (n: number) => `Pool of season ${n}: `,
+    seasonAdded: (n: number) => `Added in season ${n}: `,
+    seasonPending: 'not counted: ends after the chosen version',
   },
   backup: {
     export: 'Export',

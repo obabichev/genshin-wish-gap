@@ -16,6 +16,7 @@ export function ItemFacts({ table, id, copies, copiesLabel }: { table: PriceTabl
     <Stack gap={2}>
       <Text size="xs">{item.featuredCount > 0 ? t.facts.banners(item.featuredCount, last) : t.facts.neverFeatured}</Text>
       {item.standard && <Text size="xs">{t.facts.standard}</Text>}
+      {item.freeConstellations && <Text size="xs">{t.facts.freeConstellations}</Text>}
       <Text size="xs">{t.facts.expected(fmt.copies(item.expected))}</Text>
       <Text size="xs">{t.facts.atLeastOne(fmt.percent(item.atLeast[1]))}</Text>
       {perCopy && <Text size="xs">{t.facts.perCopy(`${perCopy.value} ${perCopy.unit}`)}</Text>}

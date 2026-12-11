@@ -1,6 +1,7 @@
 // Hand-maintained Genshin Impact facts that are not part of the paimon.moe data.
 // Update `versions` (and, rarely, the other lists) after each patch.
 import paimon from './generated/paimon.json';
+import { fromDay, toDay } from '../model/dates';
 import type { Character, GameConfig, GameData, Localized, VersionIncome } from '../model/types';
 
 /** Characters the game has but paimon.moe does not list yet; the paimon.moe entry wins once it appears. */
@@ -8,16 +9,44 @@ const EXTRA_CHARACTERS: Character[] = [
   { id: 'traveler_cryo', name: 'Traveler (Cryo)', nameRu: 'Путешественник (Крио)', rarity: 5, element: 'cryo', weapon: 'sword' },
 ];
 
-/** Characters left out of the app on purpose: Aloy is a crossover character nobody plays. */
-const REMOVED_CHARACTERS = new Set(['aloy']);
+/** Items left out of the app on purpose: Aloy is a crossover character nobody plays, Predator is her bow. */
+const REMOVED_ITEMS = new Set(['aloy', 'predator']);
 
 const generated = paimon as GameData & { latestVersion: string; generatedAt: string; source: string };
 export const gameData: typeof generated = {
   ...generated,
   characters: [...generated.characters, ...EXTRA_CHARACTERS.filter((x) => !generated.characters.some((c) => c.id === x.id))].filter(
-    (c) => !REMOVED_CHARACTERS.has(c.id),
+    (c) => !REMOVED_ITEMS.has(c.id),
   ),
+  weapons: generated.weapons.filter((w) => !REMOVED_ITEMS.has(w.id)),
 };
+
+/**
+ * "To Temper Thyself and Journey Far": 12-week seasons; finishing 8 weeks of commissions + 120 resin
+ * on 5 days gives one constellation for an owned 5★ from the pool, at most once per character.
+ * Only season 5 is documented (start 2026-08-10, 9 characters added to the pool; allthings.how,
+ * retrieved 2026-12-11). Earlier seasons are assumed to run back to back from it with the pool
+ * minus those 9; season 6 is assumed to keep the season 5 pool. Add each new season here.
+ */
+const CONSTELLATION_POOL_BEFORE_5 = [
+  // Limited 5★
+  'klee', 'albedo', 'mona', 'nilou', 'baizhu', 'hu_tao', 'yae_miko', 'xiao', 'kamisato_ayaka', 'shenhe',
+  'ganyu', 'wanderer', 'cyno', 'arataki_itto', 'sangonomiya_kokomi', 'kamisato_ayato', 'yoimiya', 'tartaglia', 'eula',
+  // Standard 5★
+  'jean', 'diluc', 'keqing', 'qiqi', 'tighnari', 'dehya',
+];
+const CONSTELLATION_POOL_ADDED_5 = ['lyney', 'wriothesley', 'navia', 'xianyun', 'chiori', 'sigewinne', 'clorinde', 'emilie', 'yumemizuki_mizuki'];
+const SEASON_DAYS = 84;
+const SEASON_5_START = '2026-08-10';
+const constellationSeasons = Array.from({ length: 6 }, (_, i) => {
+  const start = fromDay(toDay(SEASON_5_START) + (i - 4) * SEASON_DAYS);
+  return {
+    number: i + 1,
+    start,
+    end: fromDay(toDay(start) + SEASON_DAYS),
+    pool: i < 4 ? CONSTELLATION_POOL_BEFORE_5 : [...CONSTELLATION_POOL_BEFORE_5, ...CONSTELLATION_POOL_ADDED_5],
+  };
+});
 
 /** Version start dates come from the banner data; income is set per version below. */
 const versionStarts: Record<string, string> = {};
@@ -244,6 +273,7 @@ export const genshinConfig: GameConfig = {
     'traveler_pyro',
     'traveler_cryo',
   ],
+  constellationSeasons,
   // The Traveler gets an element with each new nation's version.
   characterReleases: {
     traveler_electro: '2.0',

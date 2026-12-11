@@ -1,4 +1,5 @@
 import { toDay } from './dates';
+import { freeConstellationChances } from './constellations';
 import { expectedCopies, prepareWorld, pullsPerCopy, rulesAt } from './engine';
 import { poissonTail } from './poisson';
 import type { GameConfig, GameData, ModelSettings } from './types';
@@ -26,6 +27,8 @@ export interface ItemPrice {
   standard: boolean;
   /** Pulls one copy costs on a rate-up banner (the wishes price of a missing copy). */
   pullsPerCopy: number;
+  /** In the pool of a free constellation season that ended by the as-of date. */
+  freeConstellations: boolean;
 }
 
 export interface PriceTable {
@@ -59,12 +62,24 @@ export function computePrices(data: GameData, config: GameConfig, settings: Mode
   };
   for (const day of cohorts) {
     const copies = expectedCopies(data, config, settings, day, world);
+    const own = (id: string) => {
+      const c = copies.get(id);
+      return c ? poissonTail(c.lambda, 1 - c.fixed) : 0;
+    };
+    const bonus = freeConstellationChances(config.constellationSeasons, own, day, asOf);
     for (const [id, c] of copies) {
       const s = sumFor(id);
-      s.expected += (c.fixed + c.lambda) / cohorts.length;
-      for (let k = 0; k <= MAX_COPIES; k++) s.atLeast[k] += poissonTail(c.lambda, k - c.fixed) / cohorts.length;
+      const free = bonus.get(id) ?? 0; // chance an owner got one free copy
+      const tail = (k: number) => poissonTail(c.lambda, k - c.fixed);
+      s.expected += (c.fixed + c.lambda + free * tail(1)) / cohorts.length;
+      for (let k = 0; k <= MAX_COPIES; k++) {
+        // The free copy lifts owners with exactly k − 1 ≥ 1 copies to k.
+        const lifted = k >= 2 ? free * (tail(k - 1) - tail(k)) : 0;
+        s.atLeast[k] += (tail(k) + lifted) / cohorts.length;
+      }
     }
   }
+  const constellationPool = new Set(config.constellationSeasons.filter((s) => toDay(s.end) <= asOf).flatMap((s) => s.pool));
 
   // Facts used to explain a price.
   const featured = new Map<string, { count: number; date: string; version: string | null }>();
@@ -108,6 +123,7 @@ export function computePrices(data: GameData, config: GameConfig, settings: Mode
       lastFeatured: f ? { date: f.date, version: f.version } : undefined,
       standard: standardIds.has(id),
       pullsPerCopy: pullsPerCopy(kind, rarity, rules),
+      freeConstellations: constellationPool.has(id),
     });
   };
   for (const c of data.characters) add(c.id, 'character', c.rarity);

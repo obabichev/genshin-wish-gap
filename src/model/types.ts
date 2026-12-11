@@ -94,6 +94,17 @@ export interface GameConfig {
   freeItems: string[];
   /** Release version of characters that never had a banner, e.g. each Traveler element. */
   characterReleases: Record<string, string>;
+  /** Free constellation seasons for owned 5★ characters, oldest first. */
+  constellationSeasons: ConstellationSeason[];
+}
+
+/** A season of "To Temper Thyself and Journey Far": one free constellation for an owned pool 5★. */
+export interface ConstellationSeason {
+  number: number;
+  start: string;
+  /** Exclusive; the reward counts from this date. */
+  end: string;
+  pool: string[];
 }
 
 export type CohortMode = 'all' | 'veteran' | 'since';

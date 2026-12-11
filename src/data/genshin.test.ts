@@ -18,6 +18,7 @@ describe('genshin config', () => {
       ...genshinConfig.gifts.flatMap((g) => g.options),
       ...genshinConfig.freeItems,
       ...Object.keys(genshinConfig.characterReleases),
+      ...genshinConfig.constellationSeasons.flatMap((s) => s.pool),
     ];
     expect(ids.filter((id) => !known.has(id))).toEqual([]);
   });
@@ -27,8 +28,21 @@ describe('genshin config', () => {
     expect(Object.values(genshinConfig.characterReleases).filter((v) => !versions.has(v))).toEqual([]);
   });
 
+  it('runs free constellation seasons back to back, 12 weeks each', () => {
+    const seasons = genshinConfig.constellationSeasons;
+    expect(seasons.length).toBeGreaterThan(4);
+    for (const [i, s] of seasons.entries()) {
+      expect(s.number).toBe(i + 1);
+      expect((Date.parse(s.end) - Date.parse(s.start)) / 86_400_000).toBe(84);
+      if (i > 0) expect(s.start).toBe(seasons[i - 1].end);
+    }
+    expect(seasons[4].start).toBe('2026-08-10');
+    expect(seasons[4].pool).toHaveLength(34);
+  });
+
   it('leaves out characters removed from the app', () => {
     expect(gameData.characters.some((c) => c.id === 'aloy')).toBe(false);
+    expect(gameData.weapons.some((w) => w.id === 'predator')).toBe(false);
   });
 
   it('has every Traveler element, free and with a Russian name', () => {

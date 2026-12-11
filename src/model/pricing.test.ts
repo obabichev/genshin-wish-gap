@@ -70,6 +70,22 @@ describe('computePrices', () => {
     expect(table.freePullsPerVersion).toBeCloseTo(50, 9);
   });
 
+  it('adds a free constellation only to players who own the character', () => {
+    // Everyone owns lim5 (permanent gift); nobody can pull lim5b. One season with both in the pool.
+    const seasons = [{ number: 1, start: '2020-01-10', end: '2020-02-01', pool: ['lim5', 'lim5b'] }];
+    const gift = [{ date: '2020-01-05', options: ['lim5'], permanent: true, note: { en: '', ru: '' } }];
+    const config = { ...noIncome(gift), constellationSeasons: seasons };
+    const table = computePrices(makeData([]), config, makeSettings({ priceModel: 'wishes' }));
+    const lim5 = table.items.get('lim5')!;
+    expect(lim5.atLeast[2]).toBeCloseTo(1, 9);
+    expect(lim5.atLeast[3]).toBeCloseTo(0, 9);
+    expect(lim5.expected).toBeCloseTo(2, 9);
+    expect(lim5.freeConstellations).toBe(true);
+    expect(priceOf(table, 'lim5', 2)).toBe(0);
+    expect(table.items.get('lim5b')!.atLeast[1]).toBe(0);
+    expect(table.items.get('lim5b')!.atLeast[2]).toBe(0);
+  });
+
   it('makes a guaranteed copy free', () => {
     const config = noIncome([{ date: '2020-01-05', options: ['lim5'], permanent: true, note: { en: '', ru: '' } }]);
     const table = computePrices(makeData([]), config, makeSettings());
