@@ -42,6 +42,16 @@ describe('computePrices', () => {
     expect(table.items.get('lim5')!.atLeast[1]).toBeCloseTo(0.5, 9);
     expect(priceOf(table, 'lim5', 1)).toBeCloseTo(1, 9);
   });
+
+  it('does not count chronicled appearances as banners of an item', () => {
+    const data = makeData([
+      banner('character', '2020-01-01', '2020-01-20', ['lim5']),
+      banner('chronicled', '2020-01-20', '2020-02-10', ['lim5']),
+    ]);
+    const table = computePrices(data, makeConfig(), makeSettings());
+    expect(table.items.get('lim5')!.featuredCount).toBe(1);
+    expect(table.items.get('lim5')!.lastFeatured?.date).toBe('2020-01-01');
+  });
 });
 
 describe('squadCost', () => {

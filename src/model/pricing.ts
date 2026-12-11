@@ -18,7 +18,7 @@ export interface ItemPrice {
   expected: number;
   /** atLeast[k] = P(player has >= k copies), k = 0..MAX_COPIES, averaged over cohorts. */
   atLeast: number[];
-  /** Times featured on a banner (5★ or 4★ rate-up), up to the as-of date. */
+  /** Times featured on a character or weapon event banner (5★ or 4★ rate-up), up to the as-of date. */
   featuredCount: number;
   lastFeatured?: { date: string; version: string | null };
   standard: boolean;
@@ -63,7 +63,7 @@ export function computePrices(data: GameData, config: GameConfig, settings: Mode
   // Facts used to explain a price.
   const featured = new Map<string, { count: number; date: string; version: string | null }>();
   for (const b of data.banners) {
-    if (toDay(b.start) >= asOf) continue;
+    if (b.type === 'chronicled' || toDay(b.start) >= asOf) continue;
     for (const id of [...b.featured5, ...b.featured4]) {
       const f = featured.get(id) ?? { count: 0, date: b.start, version: b.version };
       f.count += 1;

@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { squadCost, type PriceTable } from '../model/pricing';
 import { encodeSquad } from '../state/share';
 import { useStore, type Squad } from '../state/store';
+import { BackupControls } from './BackupControls';
 import { formatPrice, oneIn, unit } from './format';
 import { ItemIcon } from './ItemIcon';
 import { SlotCard } from './SlotCard';
@@ -73,6 +74,7 @@ function SquadList({
           );
         })}
       </Stack>
+      <BackupControls />
     </div>
   );
 }

@@ -143,14 +143,6 @@ function applySlot(world: World, tally: Tally, slot: Slot) {
       offBanner4(drops4 * (1 - share), f4);
       break;
     }
-    case 'chronicled': {
-      // Charting every featured item equally gives each the same share.
-      tally.spread(banner!.featured5, n * RATE.char5);
-      const chars4 = banner!.featured4.filter((id) => world.characterIds.has(id));
-      const weapons4 = banner!.featured4.filter((id) => !world.characterIds.has(id));
-      tally.spreadHalf(chars4, weapons4, n * RATE.char4);
-      break;
-    }
     case 'standard': {
       tally.spreadHalf(std5At(world, slot.day), config.standardWeapons5, n * RATE.char5);
       tally.spreadHalf(pool4At(world, slot.day, []), config.standardWeapons4, n * RATE.char4);

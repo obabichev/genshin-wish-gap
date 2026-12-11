@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { SquadSlot } from '../model/pricing';
 import type { ModelSettings } from '../model/types';
+import { newSquadsFrom } from './backup';
+import type { SharedSquad } from './share';
 
 export const SLOTS_PER_SQUAD = 4;
 
@@ -46,6 +48,8 @@ interface State {
   renameSquad: (id: string, name: string) => void;
   updateSlot: (id: string, index: number, patch: Partial<SquadSlot>) => void;
   clearSlot: (id: string, index: number) => void;
+  /** Adds squads that are not present yet and applies settings; returns the number of squads added. */
+  importBackup: (squads: SharedSquad[], settings: Partial<SettingsState>) => number;
 }
 
 const first = newSquad('Мой отряд');
@@ -83,6 +87,15 @@ export const useStore = create<State>()(
             q.id === id ? { ...q, slots: q.slots.map((slot, i) => (i === index ? { ...slot, ...patch } : slot)) } : q,
           ),
         })),
+      importBackup: (incoming, settings) => {
+        const added = newSquadsFrom(get().squads, incoming).map((q) => newSquad(q.name || 'Отряд', q.slots));
+        set((s) => ({
+          squads: [...s.squads, ...added],
+          activeId: added[0]?.id ?? s.activeId,
+          settings: { ...s.settings, ...settings },
+        }));
+        return added.length;
+      },
       clearSlot: (id, index) =>
         set((s) => ({
           squads: s.squads.map((q) => (q.id === id ? { ...q, slots: q.slots.map((slot, i) => (i === index ? emptySlot() : slot)) } : q)),

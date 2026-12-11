@@ -1,7 +1,7 @@
 import { toDay } from './dates';
 import type { GameConfig, GameData, ModelSettings } from './types';
 
-export type SlotKind = 'char' | 'weapon' | 'chronicled' | 'standard';
+export type SlotKind = 'char' | 'weapon' | 'standard';
 
 /** Pulls a player spent on one banner (or on one featured character of a dual banner). */
 export interface Slot {
@@ -49,8 +49,9 @@ export function dailyIncome(config: GameConfig, endDay: number): IncomeDay[] {
 
 /**
  * Spreads a player's free pulls over the banners that ran while they played.
- * Event pulls are split between the character side (incl. chronicled) and the
- * weapon side by `weaponShare`, then evenly between banners running that day.
+ * Event pulls are split between character event banners and the weapon banner
+ * by `weaponShare`, then evenly between banners running that day. Chronicled
+ * Wish banners are ignored: the modelled player never pulls on them.
  * Pulls earned on a day without an open banner carry over to the next one.
  */
 export function allocatePulls(data: GameData, config: GameConfig, settings: ModelSettings, cohortStartDay: number): Slot[] {
@@ -86,10 +87,7 @@ export function allocatePulls(data: GameData, config: GameConfig, settings: Mode
         slots.push({ kind: 'char', bannerIndex, featured, day: from, pulls: 0 });
         open(charByDay, slots.length - 1, from, to);
       }
-    } else if (b.type === 'chronicled') {
-      slots.push({ kind: 'chronicled', bannerIndex, day: from, pulls: 0 });
-      open(charByDay, slots.length - 1, from, to);
-    } else {
+    } else if (b.type === 'weapon') {
       slots.push({ kind: 'weapon', bannerIndex, day: from, pulls: 0 });
       open(weaponByDay, slots.length - 1, from, to);
     }

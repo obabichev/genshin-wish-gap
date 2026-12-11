@@ -54,11 +54,12 @@ describe('expectedCopies', () => {
     expect(lambda(m, 'new4')).toBeCloseTo(drops4 * (2 / 3) + drops4 * (1 / 12), 9);
   });
 
-  it('splits chronicled 5★ drops evenly between its featured items', () => {
-    const data = makeData([banner('chronicled', '2020-01-01', '2020-02-12', ['lim5', 'limw5a'])]);
+  it('ignores chronicled banners: nobody pulls on them', () => {
+    const data = makeData([banner('chronicled', '2020-01-01', '2020-02-12', ['lim5', 'limw5a'], ['new4'])]);
     const m = expectedCopies(data, makeConfig(), makeSettings({ weaponShare: 0 }), LAUNCH);
-    expect(lambda(m, 'lim5')).toBeCloseTo(42 * r5c * 0.5, 9);
-    expect(lambda(m, 'limw5a')).toBeCloseTo(42 * r5c * 0.5, 9);
+    expect(lambda(m, 'lim5')).toBe(0);
+    expect(lambda(m, 'limw5a')).toBe(0);
+    expect(lambda(m, 'new4')).toBe(0);
   });
 
   it('splits standard banner 5★ drops between standard characters and weapons', () => {

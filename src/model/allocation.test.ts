@@ -68,6 +68,16 @@ describe('allocatePulls', () => {
     expect(pullsOf(slots, 'char')).toBeCloseTo(84, 9);
   });
 
+  it('gives character pulls only to character event banners, never to a concurrent chronicled banner', () => {
+    const data = makeData([
+      banner('character', '2020-01-01', '2020-02-12', ['lim5']),
+      banner('chronicled', '2020-01-01', '2020-02-12', ['lim5b']),
+    ]);
+    const slots = allocatePulls(data, makeConfig(), makeSettings({ weaponShare: 0 }), LAUNCH);
+    expect(pullsOf(slots, 'char', 'lim5')).toBeCloseTo(42, 9);
+    expect(slots.every((s) => data.banners[s.bannerIndex]?.type !== 'chronicled')).toBe(true);
+  });
+
   it('ignores banners after the as-of date', () => {
     const data = makeData([banner('character', '2020-03-01', '2020-03-20', ['lim5'])]);
     const slots = allocatePulls(data, makeConfig(), makeSettings({ weaponShare: 0 }), LAUNCH);
