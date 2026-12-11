@@ -43,7 +43,7 @@ export const EXAMPLE_SQUADS: ExampleSquad[] = [
   {
     id: 'national',
     name: { en: 'National team', ru: 'Национальная команда' },
-    note: { en: 'Popular 4★ characters at C6 with 4★ weapons at R1.', ru: 'Популярные 4★ персонажи на C6 с 4★ оружием R1.' },
+    note: { en: 'Popular 4★ characters at C6 with 4★ weapons (R5 only for the free The Catch).', ru: 'Популярные 4★ персонажи на C6 с 4★ оружием (R5 только у бесплатного «Улова»).' },
     slots: [
       slot('xiangling', 6, 'the_catch', 5),
       slot('bennett', 6, 'favonius_sword', 1),
