@@ -1,0 +1,144 @@
+import { toDay } from './dates';
+import { expectedCopies, prepareWorld } from './engine';
+import { poissonTail } from './poisson';
+import type { GameConfig, GameData, ModelSettings } from './types';
+
+export const MAX_COPIES = 7;
+/** Probabilities below this are clamped, so the logp price is at most 40 bits. */
+const P_FLOOR = 2 ** -40;
+const COHORT_STEP_DAYS = 30;
+
+export type ItemStatus = 'priced' | 'free' | 'unavailable';
+
+export interface ItemPrice {
+  id: string;
+  kind: 'character' | 'weapon';
+  status: ItemStatus;
+  /** Expected copies, averaged over player cohorts. */
+  expected: number;
+  /** atLeast[k] = P(player has >= k copies), k = 0..MAX_COPIES, averaged over cohorts. */
+  atLeast: number[];
+  /** Times featured on a banner (5★ or 4★ rate-up), up to the as-of date. */
+  featuredCount: number;
+  lastFeatured?: { date: string; version: string | null };
+  standard: boolean;
+}
+
+export interface PriceTable {
+  settings: ModelSettings;
+  cohorts: number;
+  items: Map<string, ItemPrice>;
+}
+
+export function cohortStartDays(config: GameConfig, settings: ModelSettings): number[] {
+  const launch = toDay(config.launchDate);
+  const asOf = toDay(settings.asOf);
+  if (settings.cohortMode === 'veteran') return [launch];
+  if (settings.cohortMode === 'since') return [Math.max(launch, Math.min(toDay(settings.cohortStart), asOf - 1))];
+  const days: number[] = [];
+  for (let d = launch; d < asOf; d += COHORT_STEP_DAYS) days.push(d);
+  return days.length ? days : [launch];
+}
+
+export function computePrices(data: GameData, config: GameConfig, settings: ModelSettings): PriceTable {
+  const world = prepareWorld(data, config);
+  const asOf = toDay(settings.asOf);
+  const cohorts = cohortStartDays(config, settings);
+
+  const sums = new Map<string, { expected: number; atLeast: number[] }>();
+  const sumFor = (id: string) => {
+    let s = sums.get(id);
+    if (!s) sums.set(id, (s = { expected: 0, atLeast: new Array(MAX_COPIES + 1).fill(0) }));
+    return s;
+  };
+  for (const day of cohorts) {
+    const copies = expectedCopies(data, config, settings, day, world);
+    for (const [id, c] of copies) {
+      const s = sumFor(id);
+      s.expected += (c.fixed + c.lambda) / cohorts.length;
+      for (let k = 0; k <= MAX_COPIES; k++) s.atLeast[k] += poissonTail(c.lambda, k - c.fixed) / cohorts.length;
+    }
+  }
+
+  // Facts used to explain a price.
+  const featured = new Map<string, { count: number; date: string; version: string | null }>();
+  for (const b of data.banners) {
+    if (toDay(b.start) >= asOf) continue;
+    for (const id of [...b.featured5, ...b.featured4]) {
+      const f = featured.get(id) ?? { count: 0, date: b.start, version: b.version };
+      f.count += 1;
+      if (b.start >= f.date) {
+        f.date = b.start;
+        f.version = b.version;
+      }
+      featured.set(id, f);
+    }
+  }
+  const standardIds = new Set([
+    ...config.standardChars5.filter((s) => toDay(s.from) < asOf).map((s) => s.id),
+    ...config.standardWeapons5,
+    ...config.standardWeapons4,
+    ...config.launchPool4,
+  ]);
+  const giftIds = new Set(config.gifts.flatMap((g) => g.options));
+  const freeIds = new Set(config.freeItems);
+
+  const items = new Map<string, ItemPrice>();
+  const add = (id: string, kind: ItemPrice['kind'], rarity: number) => {
+    const s = sums.get(id) ?? { expected: 0, atLeast: [1, ...new Array(MAX_COPIES).fill(0)] };
+    const f = featured.get(id);
+    const obtainable = Boolean(f) || standardIds.has(id) || giftIds.has(id);
+    let status: ItemStatus = 'priced';
+    if (freeIds.has(id) || (kind === 'weapon' && (rarity <= 3 || !obtainable))) status = 'free';
+    else if (!obtainable) status = 'unavailable';
+    items.set(id, {
+      id,
+      kind,
+      status,
+      expected: s.expected,
+      atLeast: s.atLeast,
+      featuredCount: f?.count ?? 0,
+      lastFeatured: f ? { date: f.date, version: f.version } : undefined,
+      standard: standardIds.has(id),
+    });
+  };
+  for (const c of data.characters) add(c.id, 'character', c.rarity);
+  for (const w of data.weapons) add(w.id, 'weapon', w.rarity);
+
+  return { settings, cohorts: cohorts.length, items };
+}
+
+/** Price of owning `copies` copies of an item. */
+export function priceOf(table: PriceTable, id: string, copies: number): number {
+  const item = table.items.get(id);
+  if (!item || item.status !== 'priced' || copies <= 0) return 0;
+  const k = Math.min(copies, MAX_COPIES);
+  if (table.settings.priceModel === 'inverse') {
+    return item.expected > 0 ? k / item.expected : Infinity;
+  }
+  const bits = -Math.log2(Math.max(item.atLeast[k], P_FLOOR));
+  return bits > 0 ? bits : 0; // avoid -0 and float noise just below 0
+}
+
+export interface SquadSlot {
+  characterId?: string;
+  /** 0..6 */
+  constellation: number;
+  weaponId?: string;
+  /** 1..5 */
+  refinement: number;
+}
+
+export interface SquadCost {
+  total: number;
+  slots: { character: number; weapon: number; total: number }[];
+}
+
+export function squadCost(table: PriceTable, slots: SquadSlot[]): SquadCost {
+  const out = slots.map((s) => {
+    const character = s.characterId ? priceOf(table, s.characterId, s.constellation + 1) : 0;
+    const weapon = s.weaponId ? priceOf(table, s.weaponId, s.refinement) : 0;
+    return { character, weapon, total: character + weapon };
+  });
+  return { total: out.reduce((a, s) => a + s.total, 0), slots: out };
+}

@@ -1,0 +1,7190 @@
+{
+ "source": "https://github.com/MadeBaruna/paimon-moe",
+ "generatedAt": "2026-12-11",
+ "latestVersion": "7.2",
+ "characters": [
+  {
+   "id": "aino",
+   "name": "Aino",
+   "nameRu": "Айно",
+   "rarity": 4,
+   "element": "hydro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "albedo",
+   "name": "Albedo",
+   "nameRu": "Альбедо",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "sword"
+  },
+  {
+   "id": "alhaitham",
+   "name": "Alhaitham",
+   "nameRu": "Аль-Хайтам",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "sword"
+  },
+  {
+   "id": "aloy",
+   "name": "Aloy",
+   "nameRu": "Элой",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "bow"
+  },
+  {
+   "id": "alyosha",
+   "name": "Alyosha",
+   "nameRu": "Алёша",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "amber",
+   "name": "Amber",
+   "nameRu": "Эмбер",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "bow"
+  },
+  {
+   "id": "arataki_itto",
+   "name": "Arataki Itto",
+   "nameRu": "Итто",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "arlecchino",
+   "name": "Arlecchino",
+   "nameRu": "Арлекино",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "baizhu",
+   "name": "Baizhu",
+   "nameRu": "Бай Чжу",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "barbara",
+   "name": "Barbara",
+   "nameRu": "Барбара",
+   "rarity": 4,
+   "element": "hydro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "beidou",
+   "name": "Beidou",
+   "nameRu": "Бэй Доу",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "bennett",
+   "name": "Bennett",
+   "nameRu": "Беннет",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "sword"
+  },
+  {
+   "id": "candace",
+   "name": "Candace",
+   "nameRu": "Кандакия",
+   "rarity": 4,
+   "element": "hydro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "charlotte",
+   "name": "Charlotte",
+   "nameRu": "Шарлотта",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "chasca",
+   "name": "Chasca",
+   "nameRu": "Часка",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "bow"
+  },
+  {
+   "id": "chevreuse",
+   "name": "Chevreuse",
+   "nameRu": "Шеврёз",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "chiori",
+   "name": "Chiori",
+   "nameRu": "Тиори",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "sword"
+  },
+  {
+   "id": "chongyun",
+   "name": "Chongyun",
+   "nameRu": "Чун Юнь",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "citlali",
+   "name": "Citlali",
+   "nameRu": "Ситлали",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "clorinde",
+   "name": "Clorinde",
+   "nameRu": "Клоринда",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "sword"
+  },
+  {
+   "id": "collei",
+   "name": "Collei",
+   "nameRu": "Коллеи",
+   "rarity": 4,
+   "element": "dendro",
+   "weapon": "bow"
+  },
+  {
+   "id": "columbina",
+   "name": "Columbina",
+   "nameRu": "Коломбина",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "cyno",
+   "name": "Cyno",
+   "nameRu": "Сайно",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "dahlia",
+   "name": "Dahlia",
+   "nameRu": "Далия",
+   "rarity": 4,
+   "element": "hydro",
+   "weapon": "sword"
+  },
+  {
+   "id": "dehya",
+   "name": "Dehya",
+   "nameRu": "Дэхья",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "diluc",
+   "name": "Diluc",
+   "nameRu": "Дилюк",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "diona",
+   "name": "Diona",
+   "nameRu": "Диона",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "bow"
+  },
+  {
+   "id": "dori",
+   "name": "Dori",
+   "nameRu": "Дори",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "durin",
+   "name": "Durin",
+   "nameRu": "Дурин",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "sword"
+  },
+  {
+   "id": "emilie",
+   "name": "Emilie",
+   "nameRu": "Эмилия",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "escoffier",
+   "name": "Escoffier",
+   "nameRu": "Эскофье",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "eula",
+   "name": "Eula",
+   "nameRu": "Эола",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "faruzan",
+   "name": "Faruzan",
+   "nameRu": "Фарузан",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "bow"
+  },
+  {
+   "id": "fischl",
+   "name": "Fischl",
+   "nameRu": "Фишль",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "bow"
+  },
+  {
+   "id": "flins",
+   "name": "Flins",
+   "nameRu": "Флинс",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "freminet",
+   "name": "Freminet",
+   "nameRu": "Фремине",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "furina",
+   "name": "Furina",
+   "nameRu": "Фурина",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "sword"
+  },
+  {
+   "id": "gaming",
+   "name": "Gaming",
+   "nameRu": "Ка Мин",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "ganyu",
+   "name": "Ganyu",
+   "nameRu": "Гань Юй",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "bow"
+  },
+  {
+   "id": "gorou",
+   "name": "Gorou",
+   "nameRu": "Горо",
+   "rarity": 4,
+   "element": "geo",
+   "weapon": "bow"
+  },
+  {
+   "id": "hu_tao",
+   "name": "Hu Tao",
+   "nameRu": "Ху Тао",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "iansan",
+   "name": "Iansan",
+   "nameRu": "Иансан",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "ifa",
+   "name": "Ifa",
+   "nameRu": "Ифа",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "illuga",
+   "name": "Illuga",
+   "nameRu": "Иллуги",
+   "rarity": 4,
+   "element": "geo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "ineffa",
+   "name": "Ineffa",
+   "nameRu": "Инеффа",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "jahoda",
+   "name": "Jahoda",
+   "nameRu": "Ягода",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "bow"
+  },
+  {
+   "id": "jean",
+   "name": "Jean",
+   "nameRu": "Джинн",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "sword"
+  },
+  {
+   "id": "kachina",
+   "name": "Kachina",
+   "nameRu": "Качина",
+   "rarity": 4,
+   "element": "geo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "kaedehara_kazuha",
+   "name": "Kaedehara Kazuha",
+   "nameRu": "Кадзуха",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "sword"
+  },
+  {
+   "id": "kaeya",
+   "name": "Kaeya",
+   "nameRu": "Кэйа",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "sword"
+  },
+  {
+   "id": "kamisato_ayaka",
+   "name": "Kamisato Ayaka",
+   "nameRu": "Аяка",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "sword"
+  },
+  {
+   "id": "kamisato_ayato",
+   "name": "Kamisato Ayato",
+   "nameRu": "Аято",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "sword"
+  },
+  {
+   "id": "kaveh",
+   "name": "Kaveh",
+   "nameRu": "Кавех",
+   "rarity": 4,
+   "element": "dendro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "keqing",
+   "name": "Keqing",
+   "nameRu": "Кэ Цин",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "sword"
+  },
+  {
+   "id": "kinich",
+   "name": "Kinich",
+   "nameRu": "Кинич",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "kirara",
+   "name": "Kirara",
+   "nameRu": "Кирара",
+   "rarity": 4,
+   "element": "dendro",
+   "weapon": "sword"
+  },
+  {
+   "id": "klee",
+   "name": "Klee",
+   "nameRu": "Кли",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "kujou_sara",
+   "name": "Kujou Sara",
+   "nameRu": "Сара",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "bow"
+  },
+  {
+   "id": "kuki_shinobu",
+   "name": "Kuki Shinobu",
+   "nameRu": "Синобу",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "sword"
+  },
+  {
+   "id": "lan_yan",
+   "name": "Lan Yan",
+   "nameRu": "Лань Янь",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "lauma",
+   "name": "Lauma",
+   "nameRu": "Лаума",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "layla",
+   "name": "Layla",
+   "nameRu": "Лайла",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "sword"
+  },
+  {
+   "id": "linnea",
+   "name": "Linnea",
+   "nameRu": "Линнея",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "bow"
+  },
+  {
+   "id": "lisa",
+   "name": "Lisa",
+   "nameRu": "Лиза",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "lohen",
+   "name": "Lohen",
+   "nameRu": "Лоэн",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "lynette",
+   "name": "Lynette",
+   "nameRu": "Линетт",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "sword"
+  },
+  {
+   "id": "lyney",
+   "name": "Lyney",
+   "nameRu": "Лини",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "bow"
+  },
+  {
+   "id": "mavuika",
+   "name": "Mavuika",
+   "nameRu": "Мавуика",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "mika",
+   "name": "Mika",
+   "nameRu": "Мика",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "mitya",
+   "name": "Mitya",
+   "nameRu": "Митя",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "mona",
+   "name": "Mona",
+   "nameRu": "Мона",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "mualani",
+   "name": "Mualani",
+   "nameRu": "Муалани",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "nahida",
+   "name": "Nahida",
+   "nameRu": "Нахида",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "navia",
+   "name": "Navia",
+   "nameRu": "Навия",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "nefer",
+   "name": "Nefer",
+   "nameRu": "Нефер",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "neuvillette",
+   "name": "Neuvillette",
+   "nameRu": "Нёвиллет",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "nicole",
+   "name": "Nicole",
+   "nameRu": "Николь",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "nilou",
+   "name": "Nilou",
+   "nameRu": "Нилу",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "sword"
+  },
+  {
+   "id": "ningguang",
+   "name": "Ningguang",
+   "nameRu": "Нин Гуан",
+   "rarity": 4,
+   "element": "geo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "noelle",
+   "name": "Noelle",
+   "nameRu": "Ноэлль",
+   "rarity": 4,
+   "element": "geo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "odette",
+   "name": "Odette",
+   "nameRu": "Одетта",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "sword"
+  },
+  {
+   "id": "ororon",
+   "name": "Ororon",
+   "nameRu": "Оророн",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "bow"
+  },
+  {
+   "id": "prune",
+   "name": "Prune",
+   "nameRu": "Прюн",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "qiqi",
+   "name": "Qiqi",
+   "nameRu": "Ци Ци",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "sword"
+  },
+  {
+   "id": "raiden_shogun",
+   "name": "Raiden Shogun",
+   "nameRu": "Райдэн",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "razor",
+   "name": "Razor",
+   "nameRu": "Рэйзор",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "rosaria",
+   "name": "Rosaria",
+   "nameRu": "Розария",
+   "rarity": 4,
+   "element": "cryo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "sandrone",
+   "name": "Sandrone",
+   "nameRu": "Сандроне",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "sangonomiya_kokomi",
+   "name": "Sangonomiya Kokomi",
+   "nameRu": "Кокоми",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "sayu",
+   "name": "Sayu",
+   "nameRu": "Саю",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "sethos",
+   "name": "Sethos",
+   "nameRu": "Сетос",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "bow"
+  },
+  {
+   "id": "shenhe",
+   "name": "Shenhe",
+   "nameRu": "Шэнь Хэ",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "shikanoin_heizou",
+   "name": "Shikanoin Heizou",
+   "nameRu": "Хэйдзо",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "sigewinne",
+   "name": "Sigewinne",
+   "nameRu": "Сиджвин",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "bow"
+  },
+  {
+   "id": "skirk",
+   "name": "Skirk",
+   "nameRu": "Скирк",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "sword"
+  },
+  {
+   "id": "sucrose",
+   "name": "Sucrose",
+   "nameRu": "Сахароза",
+   "rarity": 4,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "tartaglia",
+   "name": "Tartaglia",
+   "nameRu": "Тарталья",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "bow"
+  },
+  {
+   "id": "thoma",
+   "name": "Thoma",
+   "nameRu": "Тома",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "tighnari",
+   "name": "Tighnari",
+   "nameRu": "Тигнари",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "bow"
+  },
+  {
+   "id": "traveler_anemo",
+   "name": "Traveler (Anemo)",
+   "nameRu": "Путешественник (Анемо)",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "sword"
+  },
+  {
+   "id": "traveler_dendro",
+   "name": "Traveler (Dendro)",
+   "nameRu": "Путешественник (Дендро)",
+   "rarity": 5,
+   "element": "dendro",
+   "weapon": "sword"
+  },
+  {
+   "id": "traveler_electro",
+   "name": "Traveler (Electro)",
+   "nameRu": "Путешественник (Электро)",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "sword"
+  },
+  {
+   "id": "traveler_geo",
+   "name": "Traveler (Geo)",
+   "nameRu": "Путешественник (Гео)",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "sword"
+  },
+  {
+   "id": "traveler_hydro",
+   "name": "Traveler (Hydro)",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "sword"
+  },
+  {
+   "id": "traveler_pyro",
+   "name": "Traveler (Pyro)",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "sword"
+  },
+  {
+   "id": "valeriy",
+   "name": "Valeriy",
+   "nameRu": "Валерий",
+   "rarity": 4,
+   "element": "electro",
+   "weapon": "sword"
+  },
+  {
+   "id": "varesa",
+   "name": "Varesa",
+   "nameRu": "Вареса",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "varka",
+   "name": "Varka",
+   "nameRu": "Варка",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "claymore"
+  },
+  {
+   "id": "venti",
+   "name": "Venti",
+   "nameRu": "Венти",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "bow"
+  },
+  {
+   "id": "vesna",
+   "name": "Vesna",
+   "nameRu": "Весна",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "sword"
+  },
+  {
+   "id": "vodyanitsa",
+   "name": "Vodyanitsa",
+   "nameRu": "Водяница",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "wanderer",
+   "name": "Wanderer",
+   "nameRu": "Странник",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "wriothesley",
+   "name": "Wriothesley",
+   "nameRu": "Ризли",
+   "rarity": 5,
+   "element": "cryo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "xiangling",
+   "name": "Xiangling",
+   "nameRu": "Сян Лин",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "xianyun",
+   "name": "Xianyun",
+   "nameRu": "Сянь Юнь",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "xiao",
+   "name": "Xiao",
+   "nameRu": "Сяо",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "xilonen",
+   "name": "Xilonen",
+   "nameRu": "Шилонен",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "sword"
+  },
+  {
+   "id": "xingqiu",
+   "name": "Xingqiu",
+   "nameRu": "Син Цю",
+   "rarity": 4,
+   "element": "hydro",
+   "weapon": "sword"
+  },
+  {
+   "id": "xinyan",
+   "name": "Xinyan",
+   "nameRu": "Синь Янь",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "claymore"
+  },
+  {
+   "id": "yae_miko",
+   "name": "Yae Miko",
+   "nameRu": "Яэ Мико",
+   "rarity": 5,
+   "element": "electro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "yanfei",
+   "name": "Yanfei",
+   "nameRu": "Янь Фэй",
+   "rarity": 4,
+   "element": "pyro",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "yaoyao",
+   "name": "Yaoyao",
+   "nameRu": "Яо Яо",
+   "rarity": 4,
+   "element": "dendro",
+   "weapon": "polearm"
+  },
+  {
+   "id": "yelan",
+   "name": "Yelan",
+   "nameRu": "Е Лань",
+   "rarity": 5,
+   "element": "hydro",
+   "weapon": "bow"
+  },
+  {
+   "id": "yoimiya",
+   "name": "Yoimiya",
+   "nameRu": "Ёимия",
+   "rarity": 5,
+   "element": "pyro",
+   "weapon": "bow"
+  },
+  {
+   "id": "yumemizuki_mizuki",
+   "name": "Yumemizuki Mizuki",
+   "nameRu": "Мидзуки",
+   "rarity": 5,
+   "element": "anemo",
+   "weapon": "catalyst"
+  },
+  {
+   "id": "yun_jin",
+   "name": "Yun Jin",
+   "nameRu": "Юнь Цзинь",
+   "rarity": 4,
+   "element": "geo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "zhongli",
+   "name": "Zhongli",
+   "nameRu": "Чжун Ли",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "polearm"
+  },
+  {
+   "id": "zibai",
+   "name": "Zibai",
+   "nameRu": "Цзы Бай",
+   "rarity": 5,
+   "element": "geo",
+   "weapon": "sword"
+  }
+ ],
+ "weapons": [
+  {
+   "id": "a_teaspoon_of_transcendence",
+   "name": "A Teaspoon of Transcendence",
+   "nameRu": "Чайная ложка трансцендентности",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "Wish"
+  },
+  {
+   "id": "a_thousand_blazing_suns",
+   "name": "A Thousand Blazing Suns",
+   "nameRu": "Тысяча ослепительных солнц",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "a_thousand_floating_dreams",
+   "name": "A Thousand Floating Dreams",
+   "nameRu": "Сновидения тысячи ночей",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "absolution",
+   "name": "Absolution",
+   "nameRu": "Отпущение грехов",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "akuoumaru",
+   "name": "Akuoumaru",
+   "nameRu": "Акуомару",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "alley_hunter",
+   "name": "Alley Hunter",
+   "nameRu": "Охотник во тьме",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "amenoma_kageuchi",
+   "name": "Amenoma Kageuchi",
+   "nameRu": "Амэнома Кагэути",
+   "rarity": 4,
+   "type": "sword",
+   "source": "forging"
+  },
+  {
+   "id": "amos_bow",
+   "name": "Amos' Bow",
+   "nameRu": "Лук Амос",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "angelos_heptades",
+   "name": "Angelos' Heptades",
+   "nameRu": "Гептада ангела",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "apprentices_notes",
+   "name": "Apprentice's Notes",
+   "nameRu": "Записи ученика",
+   "rarity": 1,
+   "type": "catalyst",
+   "source": "chests"
+  },
+  {
+   "id": "aqua_simulacra",
+   "name": "Aqua Simulacra",
+   "nameRu": "Аква симулякрум",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "aquila_favonia",
+   "name": "Aquila Favonia",
+   "nameRu": "Меч Сокола",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "ash-graven_drinking_horn",
+   "name": "Ash-Graven Drinking Horn",
+   "nameRu": "Пепельный рог",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "astral_vultures_crimson_plumage",
+   "name": "Astral Vulture's Crimson Plumage",
+   "nameRu": "Алое перо звёздного грифа",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "athame_artis",
+   "name": "Athame Artis",
+   "nameRu": "Атаме артис",
+   "rarity": 5,
+   "type": "sword",
+   "source": "Wish"
+  },
+  {
+   "id": "azurelight",
+   "name": "Azurelight",
+   "nameRu": "Лазурное сияние",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "ballad_of_the_boundless_blue",
+   "name": "Ballad of the Boundless Blue",
+   "nameRu": "Песнь необъятной лазури",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "ballad_of_the_fjords",
+   "name": "Ballad of the Fjords",
+   "nameRu": "Баллада фьордов",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "unknown"
+  },
+  {
+   "id": "beacon_of_the_reed_sea",
+   "name": "Beacon of the Reed Sea",
+   "nameRu": "Маяк тростникового моря",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "Wish"
+  },
+  {
+   "id": "beginners_protector",
+   "name": "Beginner's Protector",
+   "nameRu": "Копьё новичка",
+   "rarity": 1,
+   "type": "polearm",
+   "source": "chests"
+  },
+  {
+   "id": "beyond_the_chrysalis",
+   "name": "Beyond the Chrysalis",
+   "nameRu": "За пределами кокона",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "black_tassel",
+   "name": "Black Tassel",
+   "nameRu": "Чёрная кисть",
+   "rarity": 3,
+   "type": "polearm",
+   "source": "wish, from orban"
+  },
+  {
+   "id": "blackcliff_agate",
+   "name": "Blackcliff Agate",
+   "nameRu": "Черногорский агат",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "blackcliff_longsword",
+   "name": "Blackcliff Longsword",
+   "nameRu": "Черногорский длинный меч",
+   "rarity": 4,
+   "type": "sword",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "blackcliff_pole",
+   "name": "Blackcliff Pole",
+   "nameRu": "Черногорская пика",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "blackcliff_slasher",
+   "name": "Blackcliff Slasher",
+   "nameRu": "Черногорская бритва",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "blackcliff_warbow",
+   "name": "Blackcliff Warbow",
+   "nameRu": "Черногорский боевой лук",
+   "rarity": 4,
+   "type": "bow",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "blackmarrow_lantern",
+   "name": "Blackmarrow Lantern",
+   "nameRu": "Фонарь чёрной сердцевины",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "blade_of_atonement",
+   "name": "Blade of Atonement",
+   "nameRu": "Клинок искупления",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "bloodsoaked_ruins",
+   "name": "Bloodsoaked Ruins",
+   "nameRu": "Окровавленные руины",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "Wish"
+  },
+  {
+   "id": "bloodtainted_greatsword",
+   "name": "Bloodtainted Greatsword",
+   "nameRu": "Меч драконьей крови",
+   "rarity": 3,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "breezeborne_refrain",
+   "name": "Breezeborne Refrain",
+   "nameRu": "Напевы нежного ветра",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "calamity_of_eshu",
+   "name": "Calamity of Eshu",
+   "nameRu": "Бедствие Эшу",
+   "rarity": 4,
+   "type": "sword",
+   "source": "event"
+  },
+  {
+   "id": "calamity_queller",
+   "name": "Calamity Queller",
+   "nameRu": "Усмиритель бед",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "cashflow_supervision",
+   "name": "Cashflow Supervision",
+   "nameRu": "Казначейский надзор",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "chain_breaker",
+   "name": "Chain Breaker",
+   "nameRu": "Разбивающий цепи",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "cinnabar_spindle",
+   "name": "Cinnabar Spindle",
+   "nameRu": "Киноварное веретено",
+   "rarity": 4,
+   "type": "sword",
+   "source": "Shadows Amidst Snowstorms Event"
+  },
+  {
+   "id": "clash_of_kings",
+   "name": "Clash of Kings",
+   "nameRu": "Игры королей",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "cloudforged",
+   "name": "Cloudforged",
+   "nameRu": "Выкованный из облаков",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "compound_bow",
+   "name": "Compound Bow",
+   "nameRu": "Составной лук",
+   "rarity": 4,
+   "type": "bow",
+   "source": "forging"
+  },
+  {
+   "id": "cool_steel",
+   "name": "Cool Steel",
+   "nameRu": "Холодное лезвие",
+   "rarity": 3,
+   "type": "sword",
+   "source": "wish, chests"
+  },
+  {
+   "id": "covenant_of_frost_and_snow",
+   "name": "Covenant of Frost and Snow",
+   "nameRu": "Завет льда и снега",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "cranes_echoing_call",
+   "name": "Crane's Echoing Call",
+   "nameRu": "Звонкий клич журавля",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "crescent_pike",
+   "name": "Crescent Pike",
+   "nameRu": "Пика полумесяца",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "forging"
+  },
+  {
+   "id": "crimson_moons_semblance",
+   "name": "Crimson Moon's Semblance",
+   "nameRu": "Очертания алой луны",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "dark_iron_sword",
+   "name": "Dark Iron Sword",
+   "nameRu": "Тёмный железный меч",
+   "rarity": 3,
+   "type": "sword",
+   "source": "from chen the sharp"
+  },
+  {
+   "id": "dawning_frost",
+   "name": "Dawning Frost",
+   "nameRu": "Рассветный иней",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "deathmatch",
+   "name": "Deathmatch",
+   "nameRu": "Смертельный бой",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "battle pass"
+  },
+  {
+   "id": "debate_club",
+   "name": "Debate Club",
+   "nameRu": "Дубина переговоров",
+   "rarity": 3,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "dialogues_of_the_desert_sages",
+   "name": "Dialogues of the Desert Sages",
+   "nameRu": "Диалог пустынных мудрецов",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "Event"
+  },
+  {
+   "id": "disaster_and_remorse",
+   "name": "Disaster and Remorse",
+   "nameRu": "Бедствие и раскаяние",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "dodoco_tales",
+   "name": "Dodoco Tales",
+   "nameRu": "Истории Додоко",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "Midsummer Island Adventure Event"
+  },
+  {
+   "id": "dragons_bane",
+   "name": "Dragon's Bane",
+   "nameRu": "Гроза драконов",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "dragonspine_spear",
+   "name": "Dragonspine Spear",
+   "nameRu": "Копьё Драконьего хребта",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "forging"
+  },
+  {
+   "id": "dull_blade",
+   "name": "Dull Blade",
+   "nameRu": "Тупой меч",
+   "rarity": 1,
+   "type": "sword",
+   "source": "chests"
+  },
+  {
+   "id": "earth_shaker",
+   "name": "Earth Shaker",
+   "nameRu": "Сотрясающий землю",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "echoes_of_the_heart",
+   "name": "Echoes of the Heart",
+   "nameRu": "Отголоски сердца",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "elegy_for_the_end",
+   "name": "Elegy for the End",
+   "nameRu": "Элегия погибели",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "emberwell",
+   "name": "Emberwell",
+   "nameRu": "Источник пламени",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "emerald_orb",
+   "name": "Emerald Orb",
+   "nameRu": "Изумрудный шар",
+   "rarity": 3,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "end_of_the_line",
+   "name": "End of the Line",
+   "nameRu": "Иссушитель",
+   "rarity": 4,
+   "type": "bow",
+   "source": "fishing trade"
+  },
+  {
+   "id": "engulfing_lightning",
+   "name": "Engulfing Lightning",
+   "nameRu": "Сияющая жатва",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "etherlight_spindlelute",
+   "name": "Etherlight Spindlelute",
+   "nameRu": "Лютня ткача света",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "Event"
+  },
+  {
+   "id": "everlasting_moonglow",
+   "name": "Everlasting Moonglow",
+   "nameRu": "Вечное лунное сияние",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "exaiphanes_blade",
+   "name": "Exaiphanes Blade",
+   "nameRu": "Клинок озарения",
+   "rarity": 5,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "eye_of_perception",
+   "name": "Eye of Perception",
+   "nameRu": "Око сознания",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "fading_twilight",
+   "name": "Fading Twilight",
+   "nameRu": "Гаснущие сумерки",
+   "rarity": 4,
+   "type": "bow",
+   "source": "event exclusive"
+  },
+  {
+   "id": "fang_of_the_mountain_king",
+   "name": "Fang of the Mountain King",
+   "nameRu": "Клык Горного короля",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "favonius_codex",
+   "name": "Favonius Codex",
+   "nameRu": "Кодекс Фавония",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "favonius_greatsword",
+   "name": "Favonius Greatsword",
+   "nameRu": "Двуручный меч Фавония",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "favonius_lance",
+   "name": "Favonius Lance",
+   "nameRu": "Копьё Фавония",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "favonius_sword",
+   "name": "Favonius Sword",
+   "nameRu": "Меч Фавония",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "favonius_warbow",
+   "name": "Favonius Warbow",
+   "nameRu": "Боевой лук Фавония",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish, mondstadt archon quest reward"
+  },
+  {
+   "id": "ferrous_shadow",
+   "name": "Ferrous Shadow",
+   "nameRu": "Металлическая тень",
+   "rarity": 3,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "festering_desire",
+   "name": "Festering Desire",
+   "nameRu": "Осквернённое желание",
+   "rarity": 4,
+   "type": "sword",
+   "source": "complete festering desire (quest)"
+  },
+  {
+   "id": "fillet_blade",
+   "name": "Fillet Blade",
+   "nameRu": "Филейный нож",
+   "rarity": 3,
+   "type": "sword",
+   "source": "chests"
+  },
+  {
+   "id": "finale_of_the_deep",
+   "name": "Finale of the Deep",
+   "nameRu": "Грандиозный финал глубин",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "flame-forged_insight",
+   "name": "Flame-Forged Insight",
+   "nameRu": "Выкованное пламенем озарение",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "Event"
+  },
+  {
+   "id": "fleuve_cendre_ferryman",
+   "name": "Fleuve Cendre Ferryman",
+   "nameRu": "Перевозчик Флёв Сандр",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "flower-wreathed_feathers",
+   "name": "Flower-Wreathed Feathers",
+   "nameRu": "Украшенные цветами перья",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "flowing_purity",
+   "name": "Flowing Purity",
+   "nameRu": "Сверкание чистых вод",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "flute_of_ezpitzal",
+   "name": "Flute of Ezpitzal",
+   "nameRu": "Флейта Эспицаль",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "footprint_of_the_rainbow",
+   "name": "Footprint of the Rainbow",
+   "nameRu": "След радуги",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "unknown"
+  },
+  {
+   "id": "forest_regalia",
+   "name": "Forest Regalia",
+   "nameRu": "Регалия леса",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "forging"
+  },
+  {
+   "id": "forged_by_the_golden_melody",
+   "name": "Forged by the Golden Melody",
+   "nameRu": "Творение золотой мелодии",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "fractured_halo",
+   "name": "Fractured Halo",
+   "nameRu": "Расколотый ореол",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "freedom-sworn",
+   "name": "Freedom-Sworn",
+   "nameRu": "Клятва свободы",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "frostbearer",
+   "name": "Frostbearer",
+   "nameRu": "Плод вечной мерзлоты",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "forging"
+  },
+  {
+   "id": "frostbreath",
+   "name": "Frostbreath",
+   "nameRu": "Морозное дыхание",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "unknown"
+  },
+  {
+   "id": "fruit_of_fulfillment",
+   "name": "Fruit of Fulfillment",
+   "nameRu": "Плод восполнения",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "forging"
+  },
+  {
+   "id": "fruitful_hook",
+   "name": "Fruitful Hook",
+   "nameRu": "Плодотворный крюк",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "gest_of_the_mighty_wolf",
+   "name": "Gest of the Mighty Wolf",
+   "nameRu": "Подвиг могучего волка",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "Wish"
+  },
+  {
+   "id": "golden_frostbound_oath",
+   "name": "Golden Frostbound Oath",
+   "nameRu": "Золотая клятва льда",
+   "rarity": 5,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "hakushin_ring",
+   "name": "Hakushin Ring",
+   "nameRu": "Кольцо Хакусин",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "forging"
+  },
+  {
+   "id": "halberd",
+   "name": "Halberd",
+   "nameRu": "Алебарда Миллелита",
+   "rarity": 3,
+   "type": "polearm",
+   "source": "chests"
+  },
+  {
+   "id": "hamayumi",
+   "name": "Hamayumi",
+   "nameRu": "Хамаюми",
+   "rarity": 4,
+   "type": "bow",
+   "source": "forging"
+  },
+  {
+   "id": "haran_geppaku_futsu",
+   "name": "Haran Geppaku Futsu",
+   "nameRu": "Харан гэппаку фуцу",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "harbinger_of_dawn",
+   "name": "Harbinger of Dawn",
+   "nameRu": "Предвестник зари",
+   "rarity": 3,
+   "type": "sword",
+   "source": "wish, kaeya's gain"
+  },
+  {
+   "id": "heretics_molten_blade",
+   "name": "Heretic's Molten Blade",
+   "nameRu": "Расплавленный клинок еретика",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "hunters_bow",
+   "name": "Hunter's Bow",
+   "nameRu": "Лук охотника",
+   "rarity": 1,
+   "type": "bow",
+   "source": "chests"
+  },
+  {
+   "id": "hunters_path",
+   "name": "Hunter's Path",
+   "nameRu": "Охотничья тропа",
+   "rarity": 5,
+   "type": "bow",
+   "source": "Wish"
+  },
+  {
+   "id": "hymn_of_the_maelstrom",
+   "name": "Hymn of the Maelstrom",
+   "nameRu": "Ода водоворота",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "ibis_piercer",
+   "name": "Ibis Piercer",
+   "nameRu": "Клюв ибиса",
+   "rarity": 4,
+   "type": "bow",
+   "source": "Duel! The Summoners' Summit! Event"
+  },
+  {
+   "id": "iron_point",
+   "name": "Iron Point",
+   "nameRu": "Железный наконечник",
+   "rarity": 2,
+   "type": "polearm",
+   "source": "chests"
+  },
+  {
+   "id": "iron_sting",
+   "name": "Iron Sting",
+   "nameRu": "Стальное жало",
+   "rarity": 4,
+   "type": "sword",
+   "source": "forging"
+  },
+  {
+   "id": "jade_vista",
+   "name": "Jade Vista",
+   "nameRu": "Поникшая артемизия",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "jadefalls_splendor",
+   "name": "Jadefall's Splendor",
+   "nameRu": "Великолепие лазурного свода",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "kagotsurube_isshin",
+   "name": "Kagotsurube Isshin",
+   "nameRu": "Кагоцурубэ Иссин",
+   "rarity": 4,
+   "type": "sword",
+   "source": "Story Quest"
+  },
+  {
+   "id": "kaguras_verity",
+   "name": "Kagura's Verity",
+   "nameRu": "Истина кагура",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "katsuragikiri_nagamasa",
+   "name": "Katsuragikiri Nagamasa",
+   "nameRu": "Кацурагикири Нагамаса",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "forging"
+  },
+  {
+   "id": "key_of_khaj-nisut",
+   "name": "Key of Khaj-Nisut",
+   "nameRu": "Ключ Хадж-нисут",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "kings_squire",
+   "name": "King's Squire",
+   "nameRu": "Приближённый короля",
+   "rarity": 4,
+   "type": "bow",
+   "source": "forging"
+  },
+  {
+   "id": "kitain_cross_spear",
+   "name": "Kitain Cross Spear",
+   "nameRu": "Крест-копьё Китаин",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "forging"
+  },
+  {
+   "id": "light_of_foliar_incision",
+   "name": "Light of Foliar Incision",
+   "nameRu": "Свет лиственного разреза",
+   "rarity": 5,
+   "type": "sword",
+   "source": "Wish"
+  },
+  {
+   "id": "lightbearing_moonshard",
+   "name": "Lightbearing Moonshard",
+   "nameRu": "Светоносный осколок луны",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "lions_roar",
+   "name": "Lion's Roar",
+   "nameRu": "Драконий рык",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "lithic_blade",
+   "name": "Lithic Blade",
+   "nameRu": "Каменный меч",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "lithic_spear",
+   "name": "Lithic Spear",
+   "nameRu": "Каменное копьё",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "lost_prayer_to_the_sacred_winds",
+   "name": "Lost Prayer to the Sacred Winds",
+   "nameRu": "Молитва святым ветрам",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "lumidouce_elegy",
+   "name": "Lumidouce Elegy",
+   "nameRu": "Элегия Люмидус",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "luxurious_sea-lord",
+   "name": "Luxurious Sea-Lord",
+   "nameRu": "Благодатный владыка вод",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "Moonlight Merriment Event"
+  },
+  {
+   "id": "magic_guide",
+   "name": "Magic Guide",
+   "nameRu": "Руководство по магии",
+   "rarity": 3,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "mailed_flower",
+   "name": "Mailed Flower",
+   "nameRu": "Цветок в латах",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "Windblumes Breath Event"
+  },
+  {
+   "id": "makhaira_aquamarine",
+   "name": "Makhaira Aquamarine",
+   "nameRu": "Аквамарин Махайры",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "mappa_mare",
+   "name": "Mappa Mare",
+   "nameRu": "Морской атлас",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "forging"
+  },
+  {
+   "id": "master_key",
+   "name": "Master Key",
+   "nameRu": "Мастер-ключ",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "memory_of_dust",
+   "name": "Memory of Dust",
+   "nameRu": "Память о пыли",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "messenger",
+   "name": "Messenger",
+   "nameRu": "Посыльный",
+   "rarity": 3,
+   "type": "bow",
+   "source": "chests"
+  },
+  {
+   "id": "missive_windspear",
+   "name": "Missive Windspear",
+   "nameRu": "Копьё послания ветров",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "Of Ballads and Brews Event"
+  },
+  {
+   "id": "mistsplitter_reforged",
+   "name": "Mistsplitter Reforged",
+   "nameRu": "Рассекающий туман",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "mitternachts_waltz",
+   "name": "Mitternachts Waltz",
+   "nameRu": "Вальс Нирваны Ночи",
+   "rarity": 4,
+   "type": "bow",
+   "source": "Wish"
+  },
+  {
+   "id": "moonpiercer",
+   "name": "Moonpiercer",
+   "nameRu": "Пронзающий луну",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "forging"
+  },
+  {
+   "id": "moonweavers_dawn",
+   "name": "Moonweaver's Dawn",
+   "nameRu": "Рассвет прядильщицы луны",
+   "rarity": 4,
+   "type": "sword",
+   "source": "World Quest & Wish"
+  },
+  {
+   "id": "mountain-bracing_bolt",
+   "name": "Mountain-Bracing Bolt",
+   "nameRu": "Крепящий горы шип",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "mouuns_moon",
+   "name": "Mouun's Moon",
+   "nameRu": "Луна Моун",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "new_bough",
+   "name": "New Bough",
+   "nameRu": "Новая ветвь",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "nightweavers_looking_glass",
+   "name": "Nightweaver's Looking Glass",
+   "nameRu": "Зеркало прядильщицы ночи",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "nocturnes_curtain_call",
+   "name": "Nocturne's Curtain Call",
+   "nameRu": "Вызов ноктюрна",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "oathsworn_eye",
+   "name": "Oathsworn Eye",
+   "nameRu": "Око клятвы",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "old_mercs_pal",
+   "name": "Old Merc's Pal",
+   "nameRu": "Лучший друг наёмника",
+   "rarity": 2,
+   "type": "claymore",
+   "source": "chests"
+  },
+  {
+   "id": "otherworldly_story",
+   "name": "Otherworldly Story",
+   "nameRu": "Потусторонняя история",
+   "rarity": 3,
+   "type": "catalyst",
+   "source": "chests"
+  },
+  {
+   "id": "peak_patrol_song",
+   "name": "Peak Patrol Song",
+   "nameRu": "Песнь патруля пиков",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "pocket_grimoire",
+   "name": "Pocket Grimoire",
+   "nameRu": "Карманный гримуар",
+   "rarity": 2,
+   "type": "catalyst",
+   "source": "chests"
+  },
+  {
+   "id": "polar_star",
+   "name": "Polar Star",
+   "nameRu": "Полярная звезда",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "portable_power_saw",
+   "name": "Portable Power Saw",
+   "nameRu": "Переносная мотопила",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "Wish"
+  },
+  {
+   "id": "predator",
+   "name": "Predator",
+   "nameRu": "Хищник",
+   "rarity": 4,
+   "type": "bow",
+   "source": "playstation exclusive"
+  },
+  {
+   "id": "primordial_jade_cutter",
+   "name": "Primordial Jade Cutter",
+   "nameRu": "Драгоценный омут",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "primordial_jade_winged-spear",
+   "name": "Primordial Jade Winged-Spear",
+   "nameRu": "Нефритовый коршун",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "prospectors_drill",
+   "name": "Prospector's Drill",
+   "nameRu": "Бур рудоискателя",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "unknown"
+  },
+  {
+   "id": "prospectors_shovel",
+   "name": "Prospector's Shovel",
+   "nameRu": "Лопата старателя",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "unknown"
+  },
+  {
+   "id": "prototype_amber",
+   "name": "Prototype Amber",
+   "nameRu": "Прототип: Янтарь",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "forging"
+  },
+  {
+   "id": "prototype_archaic",
+   "name": "Prototype Archaic",
+   "nameRu": "Прототип: Архаичный",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "forging"
+  },
+  {
+   "id": "prototype_crescent",
+   "name": "Prototype Crescent",
+   "nameRu": "Прототип: Полумесяц",
+   "rarity": 4,
+   "type": "bow",
+   "source": "forging"
+  },
+  {
+   "id": "prototype_rancour",
+   "name": "Prototype Rancour",
+   "nameRu": "Прототип: Злоба",
+   "rarity": 4,
+   "type": "sword",
+   "source": "adventure rank 10 reward, forging"
+  },
+  {
+   "id": "prototype_starglitter",
+   "name": "Prototype Starglitter",
+   "nameRu": "Прототип: Звёздный блеск",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "forging"
+  },
+  {
+   "id": "rainbow_serpents_rain_bow",
+   "name": "Rainbow Serpent's Rain Bow",
+   "nameRu": "Струны дождя радужного змея",
+   "rarity": 4,
+   "type": "bow",
+   "source": "Event"
+  },
+  {
+   "id": "rainslasher",
+   "name": "Rainslasher",
+   "nameRu": "Дождерез",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "range_gauge",
+   "name": "Range Gauge",
+   "nameRu": "Дальномер",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "raven_bow",
+   "name": "Raven Bow",
+   "nameRu": "Лук ворона",
+   "rarity": 3,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "recurve_bow",
+   "name": "Recurve Bow",
+   "nameRu": "Изогнутый лук",
+   "rarity": 3,
+   "type": "bow",
+   "source": "chests"
+  },
+  {
+   "id": "redhorn_stonethresher",
+   "name": "Redhorn Stonethresher",
+   "nameRu": "Краснорогий камнеруб",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "reliquary_of_truth",
+   "name": "Reliquary of Truth",
+   "nameRu": "Шкатулка истин",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "rightful_reward",
+   "name": "Rightful Reward",
+   "nameRu": "Справедливая награда",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "unknown"
+  },
+  {
+   "id": "ring_of_yaxche",
+   "name": "Ring of Yaxche",
+   "nameRu": "Кольцо Яшче",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "forging"
+  },
+  {
+   "id": "royal_bow",
+   "name": "Royal Bow",
+   "nameRu": "Королевский лук",
+   "rarity": 4,
+   "type": "bow",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "royal_greatsword",
+   "name": "Royal Greatsword",
+   "nameRu": "Королевский двуручный меч",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "royal_grimoire",
+   "name": "Royal Grimoire",
+   "nameRu": "Королевский гримуар",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "royal_longsword",
+   "name": "Royal Longsword",
+   "nameRu": "Меч аристократов",
+   "rarity": 4,
+   "type": "sword",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "royal_spear",
+   "name": "Royal Spear",
+   "nameRu": "Королевское копьё",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "paimon's bargains"
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "nameRu": "Ржавый лук",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "sacrificers_staff",
+   "name": "Sacrificer's Staff",
+   "nameRu": "Посох жертвующей",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "Wish"
+  },
+  {
+   "id": "sacrificial_bow",
+   "name": "Sacrificial Bow",
+   "nameRu": "Церемониальный лук",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "sacrificial_fragments",
+   "name": "Sacrificial Fragments",
+   "nameRu": "Церемониальные мемуары",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "sacrificial_greatsword",
+   "name": "Sacrificial Greatsword",
+   "nameRu": "Церемониальный двуручный меч",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "sacrificial_jade",
+   "name": "Sacrificial Jade",
+   "nameRu": "Жертвенный нефрит",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "unknown"
+  },
+  {
+   "id": "sacrificial_sword",
+   "name": "Sacrificial Sword",
+   "nameRu": "Церемониальный меч",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "sapwood_blade",
+   "name": "Sapwood Blade",
+   "nameRu": "Деревянный клинок",
+   "rarity": 4,
+   "type": "sword",
+   "source": "forging"
+  },
+  {
+   "id": "scion_of_the_blazing_sun",
+   "name": "Scion of the Blazing Sun",
+   "nameRu": "Наследник слепящего солнца",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "seasoned_hunters_bow",
+   "name": "Seasoned Hunter's Bow",
+   "nameRu": "Лук опытного охотника",
+   "rarity": 2,
+   "type": "bow",
+   "source": "chests"
+  },
+  {
+   "id": "sequence_of_solitude",
+   "name": "Sequence of Solitude",
+   "nameRu": "Каденция одиночества",
+   "rarity": 4,
+   "type": "bow",
+   "source": "event"
+  },
+  {
+   "id": "serenitys_call",
+   "name": "Serenity's Call",
+   "nameRu": "Зов безмятежности",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "serpent_spine",
+   "name": "Serpent Spine",
+   "nameRu": "Меч драконьей кости",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "battle pass"
+  },
+  {
+   "id": "sharpshooters_oath",
+   "name": "Sharpshooter's Oath",
+   "nameRu": "Клятва стрелка",
+   "rarity": 3,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "silver_light",
+   "name": "Silver Light",
+   "nameRu": "Серебряный свет",
+   "rarity": 4,
+   "type": "sword",
+   "source": "event"
+  },
+  {
+   "id": "silver_sword",
+   "name": "Silver Sword",
+   "nameRu": "Серебряный меч",
+   "rarity": 2,
+   "type": "sword",
+   "source": "chests"
+  },
+  {
+   "id": "silvershower_heartstrings",
+   "name": "Silvershower Heartstrings",
+   "nameRu": "Сердечные струны дождя",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "skyrider_greatsword",
+   "name": "Skyrider Greatsword",
+   "nameRu": "Большой меч небесного всадника",
+   "rarity": 3,
+   "type": "claymore",
+   "source": "chests"
+  },
+  {
+   "id": "skyrider_sword",
+   "name": "Skyrider Sword",
+   "nameRu": "Меч небесного всадника",
+   "rarity": 3,
+   "type": "sword",
+   "source": "wish, from pan guan'er"
+  },
+  {
+   "id": "skyward_atlas",
+   "name": "Skyward Atlas",
+   "nameRu": "Небесный атлас",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "skyward_blade",
+   "name": "Skyward Blade",
+   "nameRu": "Небесный меч",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "skyward_harp",
+   "name": "Skyward Harp",
+   "nameRu": "Небесное крыло",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "skyward_pride",
+   "name": "Skyward Pride",
+   "nameRu": "Небесное величие",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "skyward_spine",
+   "name": "Skyward Spine",
+   "nameRu": "Небесная ось",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "slingshot",
+   "name": "Slingshot",
+   "nameRu": "Рогатка",
+   "rarity": 3,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "snare_hook",
+   "name": "Snare Hook",
+   "nameRu": "Крюк силка",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "snow-tombed_starsilver",
+   "name": "Snow-Tombed Starsilver",
+   "nameRu": "Заснеженное звёздное серебро",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "forging"
+  },
+  {
+   "id": "solar_pearl",
+   "name": "Solar Pearl",
+   "nameRu": "Солнечная жемчужина",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "battle pass"
+  },
+  {
+   "id": "song_of_broken_pines",
+   "name": "Song of Broken Pines",
+   "nameRu": "Песнь разбитых сосен",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "song_of_stillness",
+   "name": "Song of Stillness",
+   "nameRu": "Мелодия покоя",
+   "rarity": 4,
+   "type": "bow",
+   "source": "unknown"
+  },
+  {
+   "id": "song_of_the_vigil",
+   "name": "Song of the Vigil",
+   "nameRu": "Песнь бдения",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "unknown"
+  },
+  {
+   "id": "splendor_of_tranquil_waters",
+   "name": "Splendor of Tranquil Waters",
+   "nameRu": "Блеск тихих вод",
+   "rarity": 5,
+   "type": "sword",
+   "source": "Wish"
+  },
+  {
+   "id": "staff_of_homa",
+   "name": "Staff of Homa",
+   "nameRu": "Посох Хомы",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "staff_of_the_scarlet_sands",
+   "name": "Staff of the Scarlet Sands",
+   "nameRu": "Посох алых песков",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "starcallers_watch",
+   "name": "Starcaller's Watch",
+   "nameRu": "Бдение взывающего к звёздам",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "starsealed_edict",
+   "name": "Starsealed Edict",
+   "nameRu": "Звёздный указ",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "sturdy_bone",
+   "name": "Sturdy Bone",
+   "nameRu": "Крепкая кость",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "summit_shaper",
+   "name": "Summit Shaper",
+   "nameRu": "Кромсатель пиков",
+   "rarity": 5,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "sunny_morning_sleep-in",
+   "name": "Sunny Morning Sleep-In",
+   "nameRu": "Сон солнечным утром",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "surfs_up",
+   "name": "Surf's Up",
+   "nameRu": "Лови волну",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "sword_of_descension",
+   "name": "Sword of Descension",
+   "nameRu": "Меч нисхождения",
+   "rarity": 4,
+   "type": "sword",
+   "source": "event exclusive"
+  },
+  {
+   "id": "sword_of_narzissenkreuz",
+   "name": "Sword of Narzissenkreuz",
+   "nameRu": "Меч Нарциссенкрейца",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "symphonist_of_scents",
+   "name": "Symphonist of Scents",
+   "nameRu": "Симфонист ароматов",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "talking_stick",
+   "name": "Talking Stick",
+   "nameRu": "Говорящая палица",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "tamayuratei_no_ohanashi",
+   "name": "Tamayuratei no Ohanashi",
+   "nameRu": "Тамаюратэй но оханаси",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "event"
+  },
+  {
+   "id": "the_alley_flash",
+   "name": "The Alley Flash",
+   "nameRu": "Вспышка во тьме",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "the_bell",
+   "name": "The Bell",
+   "nameRu": "Меч-колокол",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "the_black_sword",
+   "name": "The Black Sword",
+   "nameRu": "Чёрный меч",
+   "rarity": 4,
+   "type": "sword",
+   "source": "battle pass"
+  },
+  {
+   "id": "the_catch",
+   "name": "\"The Catch\"",
+   "nameRu": "«Улов»",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "fishing trade"
+  },
+  {
+   "id": "the_daybreak_chronicles",
+   "name": "The Daybreak Chronicles",
+   "nameRu": "Хроники рассвета",
+   "rarity": 5,
+   "type": "bow",
+   "source": "Wish"
+  },
+  {
+   "id": "the_dockhands_assistant",
+   "name": "The Dockhand's Assistant",
+   "nameRu": "Верфь",
+   "rarity": 4,
+   "type": "sword",
+   "source": "Wish"
+  },
+  {
+   "id": "the_first_great_magic",
+   "name": "The First Great Magic",
+   "nameRu": "Первый великий фокус",
+   "rarity": 5,
+   "type": "bow",
+   "source": "Wish"
+  },
+  {
+   "id": "the_flute",
+   "name": "The Flute",
+   "nameRu": "Меч-флейта",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  },
+  {
+   "id": "the_stringless",
+   "name": "The Stringless",
+   "nameRu": "Бесструнный",
+   "rarity": 4,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "the_unforged",
+   "name": "The Unforged",
+   "nameRu": "Некованый",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "the_viridescent_hunt",
+   "name": "The Viridescent Hunt",
+   "nameRu": "Зелёный лук",
+   "rarity": 4,
+   "type": "bow",
+   "source": "battle pass"
+  },
+  {
+   "id": "the_widsith",
+   "name": "The Widsith",
+   "nameRu": "Песнь странника",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "thrilling_tales_of_dragon_slayers",
+   "name": "Thrilling Tales of Dragon Slayers",
+   "nameRu": "Эпос о драконоборцах",
+   "rarity": 3,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "thundering_pulse",
+   "name": "Thundering Pulse",
+   "nameRu": "Громовой пульс",
+   "rarity": 5,
+   "type": "bow",
+   "source": "wish"
+  },
+  {
+   "id": "tidal_shadow",
+   "name": "Tidal Shadow",
+   "nameRu": "Тень волны",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "tome_of_the_eternal_flow",
+   "name": "Tome of the Eternal Flow",
+   "nameRu": "Обряд вечного течения",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "toukabou_shigure",
+   "name": "Toukabou Shigure",
+   "nameRu": "Токабо сигурэ",
+   "rarity": 4,
+   "type": "sword",
+   "source": "Akitsu Kimodameshi Event"
+  },
+  {
+   "id": "travelers_handy_sword",
+   "name": "Traveler's Handy Sword",
+   "nameRu": "Меч путешественника",
+   "rarity": 3,
+   "type": "sword",
+   "source": "chests"
+  },
+  {
+   "id": "tulaytullahs_remembrance",
+   "name": "Tulaytullah's Remembrance",
+   "nameRu": "Воспоминания Тулайтуллы",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "Wish"
+  },
+  {
+   "id": "twin_nephrite",
+   "name": "Twin Nephrite",
+   "nameRu": "Парный нефрит",
+   "rarity": 3,
+   "type": "catalyst",
+   "source": "chests"
+  },
+  {
+   "id": "ultimate_overlords_mega_magic_sword",
+   "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+   "nameRu": "«Магический супермеч высшего владыки»",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "Event"
+  },
+  {
+   "id": "uraku_misugiri",
+   "name": "Uraku Misugiri",
+   "nameRu": "Ураку мисугири",
+   "rarity": 5,
+   "type": "sword",
+   "source": "Wish"
+  },
+  {
+   "id": "verdict",
+   "name": "Verdict",
+   "nameRu": "Вердикт",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "unknown"
+  },
+  {
+   "id": "vivid_notions",
+   "name": "Vivid Notions",
+   "nameRu": "Переливающиеся чаяния",
+   "rarity": 5,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "vortex_vanquisher",
+   "name": "Vortex Vanquisher",
+   "nameRu": "Покоритель вихря",
+   "rarity": 5,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "wandering_evenstar",
+   "name": "Wandering Evenstar",
+   "nameRu": "Скитающаяся звезда",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "waster_greatsword",
+   "name": "Waster Greatsword",
+   "nameRu": "Двуручный меч богатыря",
+   "rarity": 1,
+   "type": "claymore",
+   "source": "chests"
+  },
+  {
+   "id": "wavebreakers_fin",
+   "name": "Wavebreaker's Fin",
+   "nameRu": "Режущий волны плавник",
+   "rarity": 4,
+   "type": "polearm",
+   "source": "wish"
+  },
+  {
+   "id": "waveriding_whirl",
+   "name": "Waveriding Whirl",
+   "nameRu": "Вихрь на волнах",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "white_iron_greatsword",
+   "name": "White Iron Greatsword",
+   "nameRu": "Меч из белого железа",
+   "rarity": 3,
+   "type": "claymore",
+   "source": "chests"
+  },
+  {
+   "id": "white_tassel",
+   "name": "White Tassel",
+   "nameRu": "Белая кисть",
+   "rarity": 3,
+   "type": "polearm",
+   "source": "chests"
+  },
+  {
+   "id": "whiteblind",
+   "name": "Whiteblind",
+   "nameRu": "Белая тень",
+   "rarity": 4,
+   "type": "claymore",
+   "source": "forging"
+  },
+  {
+   "id": "whitelake_frostfeather",
+   "name": "Whitelake Frostfeather",
+   "nameRu": "Морозное перо белого озера",
+   "rarity": 5,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "windblume_ode",
+   "name": "Windblume Ode",
+   "nameRu": "Ода анемонии",
+   "rarity": 4,
+   "type": "bow",
+   "source": "Invitation of Windblume Event"
+  },
+  {
+   "id": "wine_and_song",
+   "name": "Wine and Song",
+   "nameRu": "Вино и песни",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "currently unobtainable"
+  },
+  {
+   "id": "winters_heavy_heart",
+   "name": "Winter's Heavy Heart",
+   "nameRu": "Застывшее сердце зимы",
+   "rarity": 4,
+   "type": "catalyst",
+   "source": "wish"
+  },
+  {
+   "id": "wolf-fang",
+   "name": "Wolf-Fang",
+   "nameRu": "Волчий клык",
+   "rarity": 4,
+   "type": "sword",
+   "source": "unknown"
+  },
+  {
+   "id": "wolfs_gravestone",
+   "name": "Wolf's Gravestone",
+   "nameRu": "Волчья погибель",
+   "rarity": 5,
+   "type": "claymore",
+   "source": "wish"
+  },
+  {
+   "id": "xiphos_moonlight",
+   "name": "Xiphos' Moonlight",
+   "nameRu": "Лунное сияние ксифоса",
+   "rarity": 4,
+   "type": "sword",
+   "source": "wish"
+  }
+ ],
+ "banners": [
+  {
+   "type": "character",
+   "name": "Ballad in Goblets",
+   "start": "2020-09-28",
+   "end": "2020-10-18",
+   "version": "1.0",
+   "featured5": [
+    "venti"
+   ],
+   "featured4": [
+    "barbara",
+    "fischl",
+    "xiangling"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2020-09-28",
+   "end": "2020-10-18",
+   "version": "1.0",
+   "featured5": [
+    "aquila_favonia",
+    "amos_bow"
+   ],
+   "featured4": [
+    "the_flute",
+    "the_bell",
+    "the_widsith",
+    "the_stringless",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Sparkling Steps",
+   "start": "2020-10-20",
+   "end": "2020-11-10",
+   "version": "1.0",
+   "featured5": [
+    "klee"
+   ],
+   "featured4": [
+    "xingqiu",
+    "sucrose",
+    "noelle"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2020-10-20",
+   "end": "2020-11-10",
+   "version": "1.0",
+   "featured5": [
+    "lost_prayer_to_the_sacred_winds",
+    "wolfs_gravestone"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "sacrificial_bow",
+    "sacrificial_greatsword",
+    "sacrificial_fragments",
+    "dragons_bane"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Farewell of Snezhnaya",
+   "start": "2020-11-11",
+   "end": "2020-12-01",
+   "version": "1.1",
+   "featured5": [
+    "tartaglia"
+   ],
+   "featured4": [
+    "ningguang",
+    "beidou",
+    "diona"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2020-11-11",
+   "end": "2020-12-01",
+   "version": "1.1",
+   "featured5": [
+    "skyward_harp",
+    "memory_of_dust"
+   ],
+   "featured4": [
+    "the_flute",
+    "rainslasher",
+    "eye_of_perception",
+    "rust",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Gentry of Hermitage",
+   "start": "2020-12-01",
+   "end": "2020-12-22",
+   "version": "1.1",
+   "featured5": [
+    "zhongli"
+   ],
+   "featured4": [
+    "xinyan",
+    "razor",
+    "chongyun"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2020-12-01",
+   "end": "2020-12-22",
+   "version": "1.1",
+   "featured5": [
+    "vortex_vanquisher",
+    "the_unforged"
+   ],
+   "featured4": [
+    "lions_roar",
+    "the_bell",
+    "favonius_codex",
+    "favonius_warbow",
+    "dragons_bane"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Secretum Secretorum",
+   "start": "2020-12-23",
+   "end": "2021-01-12",
+   "version": "1.2",
+   "featured5": [
+    "albedo"
+   ],
+   "featured4": [
+    "fischl",
+    "bennett",
+    "sucrose"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2020-12-23",
+   "end": "2021-01-12",
+   "version": "1.2",
+   "featured5": [
+    "summit_shaper",
+    "skyward_atlas"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "favonius_greatsword",
+    "favonius_lance",
+    "sacrificial_fragments",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Adrift in the Harbor",
+   "start": "2021-01-12",
+   "end": "2021-02-02",
+   "version": "1.2",
+   "featured5": [
+    "ganyu"
+   ],
+   "featured4": [
+    "xingqiu",
+    "xiangling",
+    "noelle"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-01-12",
+   "end": "2021-02-02",
+   "version": "1.2",
+   "featured5": [
+    "amos_bow",
+    "skyward_pride"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "the_bell",
+    "dragons_bane",
+    "eye_of_perception",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Invitation to Mundane Life",
+   "start": "2021-02-03",
+   "end": "2021-02-17",
+   "version": "1.3",
+   "featured5": [
+    "xiao"
+   ],
+   "featured4": [
+    "diona",
+    "xinyan",
+    "beidou"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-02-03",
+   "end": "2021-02-23",
+   "version": "1.3",
+   "featured5": [
+    "primordial_jade_winged-spear",
+    "primordial_jade_cutter"
+   ],
+   "featured4": [
+    "the_flute",
+    "sacrificial_greatsword",
+    "rust",
+    "eye_of_perception",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Dance of Lanterns",
+   "start": "2021-02-17",
+   "end": "2021-03-02",
+   "version": "1.3",
+   "featured5": [
+    "keqing"
+   ],
+   "featured4": [
+    "barbara",
+    "bennett",
+    "ningguang"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-02-23",
+   "end": "2021-03-16",
+   "version": "1.3",
+   "featured5": [
+    "wolfs_gravestone",
+    "staff_of_homa"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "lithic_spear",
+    "lions_roar",
+    "sacrificial_bow",
+    "the_widsith"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Moment of Bloom",
+   "start": "2021-03-02",
+   "end": "2021-03-16",
+   "version": "1.3",
+   "featured5": [
+    "hu_tao"
+   ],
+   "featured4": [
+    "xingqiu",
+    "xiangling",
+    "chongyun"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Ballad in Goblets",
+   "start": "2021-03-17",
+   "end": "2021-04-06",
+   "version": "1.4",
+   "featured5": [
+    "venti"
+   ],
+   "featured4": [
+    "sucrose",
+    "razor",
+    "noelle"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-03-17",
+   "end": "2021-04-06",
+   "version": "1.4",
+   "featured5": [
+    "elegy_for_the_end",
+    "skyward_blade"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "wine_and_song",
+    "favonius_greatsword",
+    "favonius_warbow",
+    "dragons_bane"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Farewell of Snezhnaya",
+   "start": "2021-04-06",
+   "end": "2021-04-27",
+   "version": "1.4",
+   "featured5": [
+    "tartaglia"
+   ],
+   "featured4": [
+    "rosaria",
+    "fischl",
+    "barbara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-04-06",
+   "end": "2021-04-27",
+   "version": "1.4",
+   "featured5": [
+    "skyward_harp",
+    "lost_prayer_to_the_sacred_winds"
+   ],
+   "featured4": [
+    "alley_hunter",
+    "favonius_codex",
+    "favonius_lance",
+    "sacrificial_greatsword",
+    "favonius_sword"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Gentry of Hermitage",
+   "start": "2021-04-28",
+   "end": "2021-05-18",
+   "version": "1.5",
+   "featured5": [
+    "zhongli"
+   ],
+   "featured4": [
+    "yanfei",
+    "noelle",
+    "diona"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-04-28",
+   "end": "2021-05-18",
+   "version": "1.5",
+   "featured5": [
+    "summit_shaper",
+    "memory_of_dust"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "lithic_spear",
+    "sacrificial_bow",
+    "eye_of_perception",
+    "the_flute"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Born of Ocean Swell",
+   "start": "2021-05-18",
+   "end": "2021-06-08",
+   "version": "1.5",
+   "featured5": [
+    "eula"
+   ],
+   "featured4": [
+    "xingqiu",
+    "beidou",
+    "xinyan"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-05-18",
+   "end": "2021-06-08",
+   "version": "1.5",
+   "featured5": [
+    "song_of_broken_pines",
+    "aquila_favonia"
+   ],
+   "featured4": [
+    "rust",
+    "sacrificial_fragments",
+    "dragons_bane",
+    "rainslasher",
+    "sacrificial_sword"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Sparkling Steps",
+   "start": "2021-06-09",
+   "end": "2021-06-29",
+   "version": "1.6",
+   "featured5": [
+    "klee"
+   ],
+   "featured4": [
+    "fischl",
+    "sucrose",
+    "barbara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-06-09",
+   "end": "2021-06-29",
+   "version": "1.6",
+   "featured5": [
+    "lost_prayer_to_the_sacred_winds",
+    "skyward_pride"
+   ],
+   "featured4": [
+    "mitternachts_waltz",
+    "lions_roar",
+    "the_bell",
+    "favonius_lance",
+    "the_widsith"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Leaves in the Wind",
+   "start": "2021-06-29",
+   "end": "2021-07-20",
+   "version": "1.6",
+   "featured5": [
+    "kaedehara_kazuha"
+   ],
+   "featured4": [
+    "bennett",
+    "razor",
+    "rosaria"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-06-29",
+   "end": "2021-07-20",
+   "version": "1.6",
+   "featured5": [
+    "freedom-sworn",
+    "skyward_atlas"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "wine_and_song",
+    "alley_hunter",
+    "favonius_greatsword",
+    "dragons_bane"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Herons Court",
+   "start": "2021-07-21",
+   "end": "2021-08-10",
+   "version": "2.0",
+   "featured5": [
+    "kamisato_ayaka"
+   ],
+   "featured4": [
+    "chongyun",
+    "ningguang",
+    "yanfei"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-07-21",
+   "end": "2021-08-10",
+   "version": "2.0",
+   "featured5": [
+    "mistsplitter_reforged",
+    "skyward_spine"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "sacrificial_greatsword",
+    "favonius_lance",
+    "favonius_codex",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Tapestry of Golden Flames",
+   "start": "2021-08-10",
+   "end": "2021-08-31",
+   "version": "2.0",
+   "featured5": [
+    "yoimiya"
+   ],
+   "featured4": [
+    "sayu",
+    "diona",
+    "xinyan"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-08-10",
+   "end": "2021-08-31",
+   "version": "2.0",
+   "featured5": [
+    "thundering_pulse",
+    "skyward_blade"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "rainslasher",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Reign of Serenity",
+   "start": "2021-09-01",
+   "end": "2021-09-21",
+   "version": "2.1",
+   "featured5": [
+    "raiden_shogun"
+   ],
+   "featured4": [
+    "xiangling",
+    "sucrose",
+    "kujou_sara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-09-01",
+   "end": "2021-09-21",
+   "version": "2.1",
+   "featured5": [
+    "engulfing_lightning",
+    "the_unforged"
+   ],
+   "featured4": [
+    "lions_roar",
+    "the_bell",
+    "favonius_lance",
+    "the_widsith",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Drifting Luminescence",
+   "start": "2021-09-21",
+   "end": "2021-10-12",
+   "version": "2.1",
+   "featured5": [
+    "sangonomiya_kokomi"
+   ],
+   "featured4": [
+    "rosaria",
+    "beidou",
+    "xingqiu"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-09-21",
+   "end": "2021-10-12",
+   "version": "2.1",
+   "featured5": [
+    "primordial_jade_cutter",
+    "everlasting_moonglow"
+   ],
+   "featured4": [
+    "the_flute",
+    "favonius_greatsword",
+    "dragons_bane",
+    "favonius_codex",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Farewell of Snezhnaya",
+   "start": "2021-10-13",
+   "end": "2021-11-02",
+   "version": "2.2",
+   "featured5": [
+    "tartaglia"
+   ],
+   "featured4": [
+    "ningguang",
+    "chongyun",
+    "yanfei"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-10-13",
+   "end": "2021-11-02",
+   "version": "2.2",
+   "featured5": [
+    "polar_star",
+    "memory_of_dust"
+   ],
+   "featured4": [
+    "akuoumaru",
+    "favonius_sword",
+    "favonius_lance",
+    "eye_of_perception",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Moment of Bloom",
+   "start": "2021-11-02",
+   "end": "2021-11-23",
+   "version": "2.2",
+   "featured5": [
+    "hu_tao"
+   ],
+   "featured4": [
+    "thoma",
+    "diona",
+    "sayu"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-11-02",
+   "end": "2021-11-23",
+   "version": "2.2",
+   "featured5": [
+    "staff_of_homa",
+    "elegy_for_the_end"
+   ],
+   "featured4": [
+    "wavebreakers_fin",
+    "mouuns_moon",
+    "sacrificial_sword",
+    "rainslasher",
+    "the_widsith"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Secretum Secretorum",
+   "start": "2021-11-24",
+   "end": "2021-12-14",
+   "version": "2.3",
+   "featured5": [
+    "albedo",
+    "eula"
+   ],
+   "featured4": [
+    "rosaria",
+    "noelle",
+    "bennett"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-11-24",
+   "end": "2021-12-14",
+   "version": "2.3",
+   "featured5": [
+    "freedom-sworn",
+    "song_of_broken_pines"
+   ],
+   "featured4": [
+    "wine_and_song",
+    "alley_hunter",
+    "lions_roar",
+    "sacrificial_greatsword",
+    "dragons_bane"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Oni's Royale",
+   "start": "2021-12-14",
+   "end": "2022-01-04",
+   "version": "2.3",
+   "featured5": [
+    "arataki_itto"
+   ],
+   "featured4": [
+    "gorou",
+    "xiangling",
+    "barbara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2021-12-14",
+   "end": "2022-01-04",
+   "version": "2.3",
+   "featured5": [
+    "redhorn_stonethresher",
+    "skyward_harp"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "mitternachts_waltz",
+    "the_bell",
+    "favonius_lance",
+    "sacrificial_fragments"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Transcendent One Returns",
+   "start": "2022-01-05",
+   "end": "2022-01-25",
+   "version": "2.4",
+   "featured5": [
+    "shenhe",
+    "xiao"
+   ],
+   "featured4": [
+    "yun_jin",
+    "ningguang",
+    "chongyun"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-01-05",
+   "end": "2022-01-25",
+   "version": "2.4",
+   "featured5": [
+    "calamity_queller",
+    "primordial_jade_winged-spear"
+   ],
+   "featured4": [
+    "lithic_spear",
+    "the_flute",
+    "favonius_greatsword",
+    "the_widsith",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Gentry of Hermitage",
+   "start": "2022-01-25",
+   "end": "2022-02-15",
+   "version": "2.4",
+   "featured5": [
+    "zhongli",
+    "ganyu"
+   ],
+   "featured4": [
+    "xingqiu",
+    "beidou",
+    "yanfei"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-01-25",
+   "end": "2022-02-15",
+   "version": "2.4",
+   "featured5": [
+    "amos_bow",
+    "vortex_vanquisher"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "favonius_sword",
+    "dragons_bane",
+    "favonius_codex",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Everbloom Violet",
+   "start": "2022-02-16",
+   "end": "2022-03-08",
+   "version": "2.5",
+   "featured5": [
+    "yae_miko"
+   ],
+   "featured4": [
+    "thoma",
+    "diona",
+    "fischl"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-02-16",
+   "end": "2022-03-08",
+   "version": "2.5",
+   "featured5": [
+    "kaguras_verity",
+    "primordial_jade_cutter"
+   ],
+   "featured4": [
+    "wavebreakers_fin",
+    "sacrificial_sword",
+    "rainslasher",
+    "eye_of_perception",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Reign of Serenity",
+   "start": "2022-03-08",
+   "end": "2022-03-29",
+   "version": "2.5",
+   "featured5": [
+    "raiden_shogun",
+    "sangonomiya_kokomi"
+   ],
+   "featured4": [
+    "bennett",
+    "xinyan",
+    "kujou_sara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-03-08",
+   "end": "2022-03-29",
+   "version": "2.5",
+   "featured5": [
+    "engulfing_lightning",
+    "everlasting_moonglow"
+   ],
+   "featured4": [
+    "akuoumaru",
+    "mouuns_moon",
+    "lions_roar",
+    "favonius_lance",
+    "sacrificial_fragments"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Azure Excursion",
+   "start": "2022-03-30",
+   "end": "2022-04-19",
+   "version": "2.6",
+   "featured5": [
+    "kamisato_ayato",
+    "venti"
+   ],
+   "featured4": [
+    "yun_jin",
+    "xiangling",
+    "sucrose"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-03-30",
+   "end": "2022-04-19",
+   "version": "2.6",
+   "featured5": [
+    "haran_geppaku_futsu",
+    "elegy_for_the_end"
+   ],
+   "featured4": [
+    "the_flute",
+    "sacrificial_greatsword",
+    "dragons_bane",
+    "the_widsith",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Herons Court",
+   "start": "2022-04-19",
+   "end": "2022-05-31",
+   "version": "2.6",
+   "featured5": [
+    "kamisato_ayaka"
+   ],
+   "featured4": [
+    "sayu",
+    "razor",
+    "rosaria"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-04-19",
+   "end": "2022-05-31",
+   "version": "2.6",
+   "featured5": [
+    "mistsplitter_reforged",
+    "the_unforged"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "the_bell",
+    "favonius_lance",
+    "favonius_codex",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Discerner of Enigmas",
+   "start": "2022-05-31",
+   "end": "2022-06-21",
+   "version": "2.7",
+   "featured5": [
+    "yelan",
+    "xiao"
+   ],
+   "featured4": [
+    "barbara",
+    "noelle",
+    "yanfei"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-05-31",
+   "end": "2022-06-21",
+   "version": "2.7",
+   "featured5": [
+    "aqua_simulacra",
+    "primordial_jade_winged-spear"
+   ],
+   "featured4": [
+    "lithic_spear",
+    "sacrificial_sword",
+    "favonius_greatsword",
+    "eye_of_perception",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Oni's Royale",
+   "start": "2022-06-21",
+   "end": "2022-07-12",
+   "version": "2.7",
+   "featured5": [
+    "arataki_itto"
+   ],
+   "featured4": [
+    "chongyun",
+    "gorou",
+    "kuki_shinobu"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-06-21",
+   "end": "2022-07-12",
+   "version": "2.7",
+   "featured5": [
+    "redhorn_stonethresher",
+    "memory_of_dust"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "lions_roar",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Leaves in the Wind",
+   "start": "2022-07-13",
+   "end": "2022-08-02",
+   "version": "2.8",
+   "featured5": [
+    "kaedehara_kazuha",
+    "klee"
+   ],
+   "featured4": [
+    "ningguang",
+    "thoma",
+    "shikanoin_heizou"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-07-13",
+   "end": "2022-08-02",
+   "version": "2.8",
+   "featured5": [
+    "freedom-sworn",
+    "lost_prayer_to_the_sacred_winds"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "mitternachts_waltz",
+    "rainslasher",
+    "favonius_lance",
+    "the_widsith"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Tapestry of Golden Flames",
+   "start": "2022-08-02",
+   "end": "2022-08-23",
+   "version": "2.8",
+   "featured5": [
+    "yoimiya"
+   ],
+   "featured4": [
+    "yun_jin",
+    "xinyan",
+    "bennett"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-08-02",
+   "end": "2022-08-23",
+   "version": "2.8",
+   "featured5": [
+    "thundering_pulse",
+    "summit_shaper"
+   ],
+   "featured4": [
+    "wine_and_song",
+    "alley_hunter",
+    "the_flute",
+    "sacrificial_greatsword",
+    "dragons_bane"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Viridescent Vigil",
+   "start": "2022-08-24",
+   "end": "2022-09-09",
+   "version": "3.0",
+   "featured5": [
+    "tighnari",
+    "zhongli"
+   ],
+   "featured4": [
+    "collei",
+    "fischl",
+    "diona"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-08-24",
+   "end": "2022-09-09",
+   "version": "3.0",
+   "featured5": [
+    "hunters_path",
+    "vortex_vanquisher"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "the_bell",
+    "favonius_lance",
+    "favonius_codex",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Adrift in the Harbor",
+   "start": "2022-09-09",
+   "end": "2022-09-27",
+   "version": "3.0",
+   "featured5": [
+    "ganyu",
+    "sangonomiya_kokomi"
+   ],
+   "featured4": [
+    "xingqiu",
+    "sucrose",
+    "dori"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-09-09",
+   "end": "2022-09-27",
+   "version": "3.0",
+   "featured5": [
+    "amos_bow",
+    "everlasting_moonglow"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "favonius_greatsword",
+    "dragons_bane",
+    "eye_of_perception",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Twilight Arbiter",
+   "start": "2022-09-28",
+   "end": "2022-10-14",
+   "version": "3.1",
+   "featured5": [
+    "cyno",
+    "venti"
+   ],
+   "featured4": [
+    "sayu",
+    "candace",
+    "kuki_shinobu"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-09-28",
+   "end": "2022-10-14",
+   "version": "3.1",
+   "featured5": [
+    "staff_of_the_scarlet_sands",
+    "elegy_for_the_end"
+   ],
+   "featured4": [
+    "makhaira_aquamarine",
+    "lions_roar",
+    "favonius_lance",
+    "sacrificial_fragments",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Twirling Lotus",
+   "start": "2022-10-14",
+   "end": "2022-11-01",
+   "version": "3.1",
+   "featured5": [
+    "nilou",
+    "albedo"
+   ],
+   "featured4": [
+    "barbara",
+    "xiangling",
+    "beidou"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-10-14",
+   "end": "2022-11-01",
+   "version": "3.1",
+   "featured5": [
+    "key_of_khaj-nisut",
+    "primordial_jade_cutter"
+   ],
+   "featured4": [
+    "xiphos_moonlight",
+    "wandering_evenstar",
+    "rainslasher",
+    "dragons_bane",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Moongrass' Enlightenment",
+   "start": "2022-11-02",
+   "end": "2022-11-18",
+   "version": "3.2",
+   "featured5": [
+    "nahida",
+    "yoimiya"
+   ],
+   "featured4": [
+    "bennett",
+    "razor",
+    "noelle"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-11-02",
+   "end": "2022-11-18",
+   "version": "3.2",
+   "featured5": [
+    "a_thousand_floating_dreams",
+    "thundering_pulse"
+   ],
+   "featured4": [
+    "the_flute",
+    "sacrificial_greatsword",
+    "favonius_lance",
+    "the_widsith",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Everbloom Violet",
+   "start": "2022-11-18",
+   "end": "2022-12-06",
+   "version": "3.2",
+   "featured5": [
+    "yae_miko",
+    "tartaglia"
+   ],
+   "featured4": [
+    "thoma",
+    "shikanoin_heizou",
+    "layla"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-11-18",
+   "end": "2022-12-06",
+   "version": "3.2",
+   "featured5": [
+    "kaguras_verity",
+    "polar_star"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "the_bell",
+    "dragons_bane",
+    "favonius_codex",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "From Ashes Reborn",
+   "start": "2022-12-07",
+   "end": "2022-12-27",
+   "version": "3.3",
+   "featured5": [
+    "wanderer",
+    "arataki_itto"
+   ],
+   "featured4": [
+    "faruzan",
+    "yanfei",
+    "gorou"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-12-07",
+   "end": "2022-12-27",
+   "version": "3.3",
+   "featured5": [
+    "tulaytullahs_remembrance",
+    "redhorn_stonethresher"
+   ],
+   "featured4": [
+    "wavebreakers_fin",
+    "sacrificial_sword",
+    "favonius_greatsword",
+    "eye_of_perception",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Reign of Serenity",
+   "start": "2022-12-27",
+   "end": "2023-01-17",
+   "version": "3.3",
+   "featured5": [
+    "raiden_shogun",
+    "kamisato_ayato"
+   ],
+   "featured4": [
+    "sayu",
+    "rosaria",
+    "kujou_sara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2022-12-27",
+   "end": "2023-01-17",
+   "version": "3.3",
+   "featured5": [
+    "engulfing_lightning",
+    "haran_geppaku_futsu"
+   ],
+   "featured4": [
+    "akuoumaru",
+    "mouuns_moon",
+    "lions_roar",
+    "favonius_lance",
+    "sacrificial_fragments"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Caution in Confidence",
+   "start": "2023-01-18",
+   "end": "2023-02-07",
+   "version": "3.4",
+   "featured5": [
+    "alhaitham",
+    "xiao"
+   ],
+   "featured4": [
+    "xinyan",
+    "yun_jin",
+    "yaoyao"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-01-18",
+   "end": "2023-02-07",
+   "version": "3.4",
+   "featured5": [
+    "light_of_foliar_incision",
+    "primordial_jade_winged-spear"
+   ],
+   "featured4": [
+    "lithic_spear",
+    "the_flute",
+    "rainslasher",
+    "the_widsith",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Moment of Bloom",
+   "start": "2023-02-07",
+   "end": "2023-02-28",
+   "version": "3.4",
+   "featured5": [
+    "hu_tao",
+    "yelan"
+   ],
+   "featured4": [
+    "beidou",
+    "ningguang",
+    "xingqiu"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-02-07",
+   "end": "2023-02-28",
+   "version": "3.4",
+   "featured5": [
+    "staff_of_homa",
+    "aqua_simulacra"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "favonius_sword",
+    "dragons_bane",
+    "favonius_codex",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Auric Blaze",
+   "start": "2023-03-01",
+   "end": "2023-03-21",
+   "version": "3.5",
+   "featured5": [
+    "dehya",
+    "cyno"
+   ],
+   "featured4": [
+    "bennett",
+    "collei",
+    "barbara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-03-01",
+   "end": "2023-03-21",
+   "version": "3.5",
+   "featured5": [
+    "beacon_of_the_reed_sea",
+    "staff_of_the_scarlet_sands"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "alley_hunter",
+    "sacrificial_greatsword",
+    "dragons_bane",
+    "eye_of_perception"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Transcendent One Returns",
+   "start": "2023-03-21",
+   "end": "2023-04-11",
+   "version": "3.5",
+   "featured5": [
+    "shenhe",
+    "kamisato_ayaka"
+   ],
+   "featured4": [
+    "diona",
+    "sucrose",
+    "mika"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-03-21",
+   "end": "2023-04-11",
+   "version": "3.5",
+   "featured5": [
+    "calamity_queller",
+    "mistsplitter_reforged"
+   ],
+   "featured4": [
+    "wine_and_song",
+    "sacrificial_sword",
+    "the_bell",
+    "favonius_lance",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Moongrass' Enlightenment",
+   "start": "2023-04-12",
+   "end": "2023-05-02",
+   "version": "3.6",
+   "featured5": [
+    "nahida",
+    "nilou"
+   ],
+   "featured4": [
+    "kuki_shinobu",
+    "dori",
+    "layla"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-04-12",
+   "end": "2023-05-02",
+   "version": "3.6",
+   "featured5": [
+    "key_of_khaj-nisut",
+    "a_thousand_floating_dreams"
+   ],
+   "featured4": [
+    "xiphos_moonlight",
+    "favonius_greatsword",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Immaculate Pulse",
+   "start": "2023-05-02",
+   "end": "2023-05-23",
+   "version": "3.6",
+   "featured5": [
+    "baizhu",
+    "ganyu"
+   ],
+   "featured4": [
+    "kaveh",
+    "candace",
+    "fischl"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-05-02",
+   "end": "2023-05-23",
+   "version": "3.6",
+   "featured5": [
+    "jadefalls_splendor",
+    "amos_bow"
+   ],
+   "featured4": [
+    "makhaira_aquamarine",
+    "wandering_evenstar",
+    "lions_roar",
+    "favonius_lance",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Tapestry of Golden Flames",
+   "start": "2023-05-24",
+   "end": "2023-06-13",
+   "version": "3.7",
+   "featured5": [
+    "yoimiya",
+    "yae_miko"
+   ],
+   "featured4": [
+    "kirara",
+    "yun_jin",
+    "chongyun"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-05-24",
+   "end": "2023-06-13",
+   "version": "3.7",
+   "featured5": [
+    "thundering_pulse",
+    "kaguras_verity"
+   ],
+   "featured4": [
+    "akuoumaru",
+    "the_flute",
+    "dragons_bane",
+    "the_widsith",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Caution in Confidence",
+   "start": "2023-06-13",
+   "end": "2023-07-04",
+   "version": "3.7",
+   "featured5": [
+    "alhaitham",
+    "kaedehara_kazuha"
+   ],
+   "featured4": [
+    "yaoyao",
+    "shikanoin_heizou",
+    "xiangling"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-06-13",
+   "end": "2023-07-04",
+   "version": "3.7",
+   "featured5": [
+    "freedom-sworn",
+    "light_of_foliar_incision"
+   ],
+   "featured4": [
+    "wavebreakers_fin",
+    "mouuns_moon",
+    "favonius_sword",
+    "sacrificial_greatsword",
+    "favonius_codex"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Born of Ocean Swell",
+   "start": "2023-07-05",
+   "end": "2023-07-25",
+   "version": "3.8",
+   "featured5": [
+    "eula",
+    "klee"
+   ],
+   "featured4": [
+    "mika",
+    "razor",
+    "thoma"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-07-05",
+   "end": "2023-07-25",
+   "version": "3.8",
+   "featured5": [
+    "song_of_broken_pines",
+    "lost_prayer_to_the_sacred_winds"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "alley_hunter",
+    "rainslasher",
+    "favonius_lance",
+    "eye_of_perception"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Drifting Luminescence",
+   "start": "2023-07-25",
+   "end": "2023-08-15",
+   "version": "3.8",
+   "featured5": [
+    "sangonomiya_kokomi",
+    "wanderer"
+   ],
+   "featured4": [
+    "yanfei",
+    "faruzan",
+    "rosaria"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-07-25",
+   "end": "2023-08-15",
+   "version": "3.8",
+   "featured5": [
+    "everlasting_moonglow",
+    "tulaytullahs_remembrance"
+   ],
+   "featured4": [
+    "wine_and_song",
+    "lions_roar",
+    "the_bell",
+    "dragons_bane",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Conjuring Chiaroscuro",
+   "start": "2023-08-16",
+   "end": "2023-09-05",
+   "version": "4.0",
+   "featured5": [
+    "lyney",
+    "yelan"
+   ],
+   "featured4": [
+    "bennett",
+    "barbara",
+    "lynette"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-08-16",
+   "end": "2023-09-05",
+   "version": "4.0",
+   "featured5": [
+    "the_first_great_magic",
+    "aqua_simulacra"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "favonius_greatsword",
+    "favonius_lance",
+    "sacrificial_fragments",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Gentry of Hermitage",
+   "start": "2023-09-05",
+   "end": "2023-09-26",
+   "version": "4.0",
+   "featured5": [
+    "tartaglia",
+    "zhongli"
+   ],
+   "featured4": [
+    "freminet",
+    "sayu",
+    "noelle"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-09-05",
+   "end": "2023-09-26",
+   "version": "4.0",
+   "featured5": [
+    "polar_star",
+    "vortex_vanquisher"
+   ],
+   "featured4": [
+    "the_flute",
+    "sacrificial_greatsword",
+    "dragons_bane",
+    "the_widsith",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Decree of the Deeps",
+   "start": "2023-09-27",
+   "end": "2023-10-17",
+   "version": "4.1",
+   "featured5": [
+    "neuvillette",
+    "hu_tao"
+   ],
+   "featured4": [
+    "fischl",
+    "xingqiu",
+    "diona"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-09-27",
+   "end": "2023-10-17",
+   "version": "4.1",
+   "featured5": [
+    "tome_of_the_eternal_flow",
+    "staff_of_homa"
+   ],
+   "featured4": [
+    "the_dockhands_assistant",
+    "portable_power_saw",
+    "mitternachts_waltz",
+    "favonius_lance",
+    "favonius_codex"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Tempestuous Destiny",
+   "start": "2023-10-17",
+   "end": "2023-11-07",
+   "version": "4.1",
+   "featured5": [
+    "wriothesley",
+    "venti"
+   ],
+   "featured4": [
+    "chongyun",
+    "thoma",
+    "dori"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-10-17",
+   "end": "2023-11-07",
+   "version": "4.1",
+   "featured5": [
+    "cashflow_supervision",
+    "elegy_for_the_end"
+   ],
+   "featured4": [
+    "prospectors_drill",
+    "range_gauge",
+    "favonius_sword",
+    "rainslasher",
+    "eye_of_perception"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Chanson of Many Waters",
+   "start": "2023-11-08",
+   "end": "2023-11-28",
+   "version": "4.2",
+   "featured5": [
+    "furina",
+    "baizhu"
+   ],
+   "featured4": [
+    "charlotte",
+    "collei",
+    "beidou"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-11-08",
+   "end": "2023-11-28",
+   "version": "4.2",
+   "featured5": [
+    "splendor_of_tranquil_waters",
+    "jadefalls_splendor"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "the_bell",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Twilight Arbiter",
+   "start": "2023-11-28",
+   "end": "2023-12-19",
+   "version": "4.2",
+   "featured5": [
+    "cyno",
+    "kamisato_ayato"
+   ],
+   "featured4": [
+    "kuki_shinobu",
+    "xiangling",
+    "kirara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-11-28",
+   "end": "2023-12-19",
+   "version": "4.2",
+   "featured5": [
+    "staff_of_the_scarlet_sands",
+    "haran_geppaku_futsu"
+   ],
+   "featured4": [
+    "lions_roar",
+    "the_widsith",
+    "favonius_warbow",
+    "favonius_greatsword",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "In the Name of the Rosula",
+   "start": "2023-12-20",
+   "end": "2024-01-09",
+   "version": "4.3",
+   "featured5": [
+    "navia",
+    "kamisato_ayaka"
+   ],
+   "featured4": [
+    "sucrose",
+    "candace",
+    "rosaria"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2023-12-20",
+   "end": "2024-01-09",
+   "version": "4.3",
+   "featured5": [
+    "verdict",
+    "mistsplitter_reforged"
+   ],
+   "featured4": [
+    "akuoumaru",
+    "mouuns_moon",
+    "the_flute",
+    "dragons_bane",
+    "favonius_codex"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Reign of Serenity",
+   "start": "2024-01-09",
+   "end": "2024-01-30",
+   "version": "4.3",
+   "featured5": [
+    "raiden_shogun",
+    "yoimiya"
+   ],
+   "featured4": [
+    "bennett",
+    "kujou_sara",
+    "chevreuse"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-01-09",
+   "end": "2024-01-30",
+   "version": "4.3",
+   "featured5": [
+    "engulfing_lightning",
+    "thundering_pulse"
+   ],
+   "featured4": [
+    "wavebreakers_fin",
+    "favonius_sword",
+    "rainslasher",
+    "eye_of_perception",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Crane Soars Skyward",
+   "start": "2024-01-31",
+   "end": "2024-02-20",
+   "version": "4.4",
+   "featured5": [
+    "xianyun",
+    "nahida"
+   ],
+   "featured4": [
+    "gaming",
+    "faruzan",
+    "noelle"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-01-31",
+   "end": "2024-02-20",
+   "version": "4.4",
+   "featured5": [
+    "cranes_echoing_call",
+    "a_thousand_floating_dreams"
+   ],
+   "featured4": [
+    "lithic_spear",
+    "sacrificial_sword",
+    "sacrificial_greatsword",
+    "sacrificial_fragments",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Invitation to Mundane Life",
+   "start": "2024-02-20",
+   "end": "2024-03-12",
+   "version": "4.4",
+   "featured5": [
+    "xiao",
+    "yae_miko"
+   ],
+   "featured4": [
+    "yaoyao",
+    "xinyan",
+    "ningguang"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-02-20",
+   "end": "2024-03-12",
+   "version": "4.4",
+   "featured5": [
+    "primordial_jade_winged-spear",
+    "kaguras_verity"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "lions_roar",
+    "favonius_lance",
+    "the_widsith",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Of Silken Clouds Woven",
+   "start": "2024-03-13",
+   "end": "2024-04-02",
+   "version": "4.5",
+   "featured5": [
+    "chiori",
+    "arataki_itto"
+   ],
+   "featured4": [
+    "yun_jin",
+    "gorou",
+    "dori"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Ode to the Dawn Breeze",
+   "start": "2024-03-13",
+   "end": "2024-04-02",
+   "version": "4.5",
+   "featured5": [
+    "eula",
+    "mona",
+    "albedo",
+    "klee",
+    "diluc",
+    "jean",
+    "skyward_blade",
+    "aquila_favonia",
+    "beacon_of_the_reed_sea",
+    "song_of_broken_pines",
+    "wolfs_gravestone",
+    "skyward_pride",
+    "skyward_spine",
+    "lost_prayer_to_the_sacred_winds",
+    "skyward_atlas",
+    "hunters_path",
+    "skyward_harp"
+   ],
+   "featured4": [
+    "mika",
+    "rosaria",
+    "sucrose",
+    "diona",
+    "noelle",
+    "bennett",
+    "fischl",
+    "amber",
+    "razor",
+    "kaeya",
+    "barbara",
+    "lisa",
+    "the_alley_flash",
+    "lions_roar",
+    "sacrificial_sword",
+    "the_flute",
+    "favonius_sword",
+    "rainslasher",
+    "sacrificial_greatsword",
+    "the_bell",
+    "favonius_greatsword",
+    "favonius_lance",
+    "dragons_bane",
+    "wine_and_song",
+    "eye_of_perception",
+    "sacrificial_fragments",
+    "the_widsith",
+    "favonius_codex",
+    "mitternachts_waltz",
+    "alley_hunter",
+    "rust",
+    "sacrificial_bow",
+    "the_stringless",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-03-13",
+   "end": "2024-04-02",
+   "version": "4.5",
+   "featured5": [
+    "uraku_misugiri",
+    "redhorn_stonethresher"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "alley_hunter",
+    "the_bell",
+    "dragons_bane",
+    "favonius_codex"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Decree of the Deeps",
+   "start": "2024-04-02",
+   "end": "2024-04-23",
+   "version": "4.5",
+   "featured5": [
+    "neuvillette",
+    "kaedehara_kazuha"
+   ],
+   "featured4": [
+    "barbara",
+    "xingqiu",
+    "yanfei"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-04-02",
+   "end": "2024-04-23",
+   "version": "4.5",
+   "featured5": [
+    "tome_of_the_eternal_flow",
+    "freedom-sworn"
+   ],
+   "featured4": [
+    "wine_and_song",
+    "mitternachts_waltz",
+    "the_flute",
+    "favonius_greatsword",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Hearth's Ashen Shadow",
+   "start": "2024-04-24",
+   "end": "2024-05-14",
+   "version": "4.6",
+   "featured5": [
+    "arlecchino",
+    "lyney"
+   ],
+   "featured4": [
+    "freminet",
+    "lynette",
+    "xiangling"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-04-24",
+   "end": "2024-05-14",
+   "version": "4.6",
+   "featured5": [
+    "crimson_moons_semblance",
+    "the_first_great_magic"
+   ],
+   "featured4": [
+    "the_dockhands_assistant",
+    "portable_power_saw",
+    "dragons_bane",
+    "eye_of_perception",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "From Ashes Reborn",
+   "start": "2024-05-14",
+   "end": "2024-06-04",
+   "version": "4.6",
+   "featured5": [
+    "wanderer",
+    "baizhu"
+   ],
+   "featured4": [
+    "layla",
+    "faruzan",
+    "beidou"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-05-14",
+   "end": "2024-06-04",
+   "version": "4.6",
+   "featured5": [
+    "tulaytullahs_remembrance",
+    "jadefalls_splendor"
+   ],
+   "featured4": [
+    "prospectors_drill",
+    "range_gauge",
+    "favonius_sword",
+    "rainslasher",
+    "sacrificial_fragments"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Illuminating Lightning",
+   "start": "2024-06-05",
+   "end": "2024-06-25",
+   "version": "4.7",
+   "featured5": [
+    "clorinde",
+    "alhaitham"
+   ],
+   "featured4": [
+    "sethos",
+    "bennett",
+    "thoma"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-06-05",
+   "end": "2024-06-25",
+   "version": "4.7",
+   "featured5": [
+    "absolution",
+    "light_of_foliar_incision"
+   ],
+   "featured4": [
+    "lithic_spear",
+    "sacrificial_sword",
+    "sacrificial_greatsword",
+    "the_widsith",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Romaritime Meluserenity",
+   "start": "2024-06-25",
+   "end": "2024-07-16",
+   "version": "4.7",
+   "featured5": [
+    "sigewinne",
+    "furina"
+   ],
+   "featured4": [
+    "noelle",
+    "gaming",
+    "rosaria"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-06-25",
+   "end": "2024-07-16",
+   "version": "4.7",
+   "featured5": [
+    "silvershower_heartstrings",
+    "splendor_of_tranquil_waters"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "lions_roar",
+    "favonius_lance",
+    "favonius_codex",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "In the Name of the Rosula",
+   "start": "2024-07-17",
+   "end": "2024-08-06",
+   "version": "4.8",
+   "featured5": [
+    "navia",
+    "nilou"
+   ],
+   "featured4": [
+    "kirara",
+    "kaveh",
+    "ningguang"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-07-17",
+   "end": "2024-08-06",
+   "version": "4.8",
+   "featured5": [
+    "verdict",
+    "key_of_khaj-nisut"
+   ],
+   "featured4": [
+    "xiphos_moonlight",
+    "the_bell",
+    "dragons_bane",
+    "eye_of_perception",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Ambrosial Essence",
+   "start": "2024-08-06",
+   "end": "2024-08-27",
+   "version": "4.8",
+   "featured5": [
+    "emilie",
+    "yelan"
+   ],
+   "featured4": [
+    "yanfei",
+    "xiangling",
+    "razor"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-08-06",
+   "end": "2024-08-27",
+   "version": "4.8",
+   "featured5": [
+    "lumidouce_elegy",
+    "aqua_simulacra"
+   ],
+   "featured4": [
+    "makhaira_aquamarine",
+    "wandering_evenstar",
+    "the_flute",
+    "favonius_lance",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Sharktacular Surfari",
+   "start": "2024-08-28",
+   "end": "2024-09-17",
+   "version": "5.0",
+   "featured5": [
+    "mualani",
+    "kaedehara_kazuha"
+   ],
+   "featured4": [
+    "kachina",
+    "xinyan",
+    "bennett"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-08-28",
+   "end": "2024-09-17",
+   "version": "5.0",
+   "featured5": [
+    "surfs_up",
+    "freedom-sworn"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "favonius_greatsword",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Seeker of Flame-Wrought Secrets",
+   "start": "2024-09-17",
+   "end": "2024-10-08",
+   "version": "5.0",
+   "featured5": [
+    "kinich",
+    "raiden_shogun"
+   ],
+   "featured4": [
+    "thoma",
+    "kujou_sara",
+    "chevreuse"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-09-17",
+   "end": "2024-10-08",
+   "version": "5.0",
+   "featured5": [
+    "fang_of_the_mountain_king",
+    "engulfing_lightning"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "rainslasher",
+    "favonius_lance",
+    "the_widsith",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Forgefire's Blessing",
+   "start": "2024-10-09",
+   "end": "2024-10-29",
+   "version": "5.1",
+   "featured5": [
+    "xilonen",
+    "chiori"
+   ],
+   "featured4": [
+    "dori",
+    "candace",
+    "collei"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-10-09",
+   "end": "2024-10-29",
+   "version": "5.1",
+   "featured5": [
+    "peak_patrol_song",
+    "uraku_misugiri"
+   ],
+   "featured4": [
+    "sturdy_bone",
+    "mountain-bracing_bolt",
+    "sacrificial_greatsword",
+    "favonius_codex",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Moongrass' Enlightenment",
+   "start": "2024-10-29",
+   "end": "2024-11-19",
+   "version": "5.1",
+   "featured5": [
+    "nahida",
+    "hu_tao"
+   ],
+   "featured4": [
+    "sethos",
+    "xingqiu",
+    "kuki_shinobu"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-10-29",
+   "end": "2024-11-19",
+   "version": "5.1",
+   "featured5": [
+    "a_thousand_floating_dreams",
+    "staff_of_homa"
+   ],
+   "featured4": [
+    "fruitful_hook",
+    "lions_roar",
+    "dragons_bane",
+    "eye_of_perception",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Piercing Shot's Crimson Wake",
+   "start": "2024-11-20",
+   "end": "2024-12-10",
+   "version": "5.2",
+   "featured5": [
+    "chasca",
+    "lyney"
+   ],
+   "featured4": [
+    "ororon",
+    "sucrose",
+    "barbara"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-11-20",
+   "end": "2024-12-10",
+   "version": "5.2",
+   "featured5": [
+    "astral_vultures_crimson_plumage",
+    "the_first_great_magic"
+   ],
+   "featured4": [
+    "waveriding_whirl",
+    "flower-wreathed_feathers",
+    "the_flute",
+    "the_bell",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Decree of the Deeps",
+   "start": "2024-12-10",
+   "end": "2024-12-31",
+   "version": "5.2",
+   "featured5": [
+    "neuvillette",
+    "zhongli"
+   ],
+   "featured4": [
+    "shikanoin_heizou",
+    "fischl",
+    "yaoyao"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2024-12-10",
+   "end": "2024-12-31",
+   "version": "5.2",
+   "featured5": [
+    "tome_of_the_eternal_flow",
+    "vortex_vanquisher"
+   ],
+   "featured4": [
+    "mitternachts_waltz",
+    "favonius_sword",
+    "favonius_greatsword",
+    "dragons_bane",
+    "sacrificial_fragments"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Ancient Flame Ablaze",
+   "start": "2025-01-01",
+   "end": "2025-01-21",
+   "version": "5.3",
+   "featured5": [
+    "mavuika",
+    "citlali"
+   ],
+   "featured4": [
+    "kachina",
+    "bennett",
+    "diona"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-01-01",
+   "end": "2025-01-21",
+   "version": "5.3",
+   "featured5": [
+    "a_thousand_blazing_suns",
+    "starcallers_watch"
+   ],
+   "featured4": [
+    "lithic_blade",
+    "sacrificial_sword",
+    "favonius_lance",
+    "favonius_codex",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Hearth's Ashen Shadow",
+   "start": "2025-01-21",
+   "end": "2025-02-11",
+   "version": "5.3",
+   "featured5": [
+    "arlecchino",
+    "clorinde"
+   ],
+   "featured4": [
+    "lan_yan",
+    "chevreuse",
+    "rosaria"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Remembrance of Jade and Stone",
+   "start": "2025-01-21",
+   "end": "2025-02-11",
+   "version": "5.3",
+   "featured5": [
+    "baizhu",
+    "shenhe",
+    "keqing",
+    "ganyu",
+    "qiqi",
+    "tartaglia",
+    "xiao",
+    "primordial_jade_cutter",
+    "summit_shaper",
+    "the_unforged",
+    "calamity_queller",
+    "primordial_jade_winged-spear",
+    "jadefalls_splendor",
+    "memory_of_dust",
+    "polar_star",
+    "amos_bow"
+   ],
+   "featured4": [
+    "gaming",
+    "yaoyao",
+    "yun_jin",
+    "yanfei",
+    "xinyan",
+    "chongyun",
+    "ningguang",
+    "xingqiu",
+    "beidou",
+    "xiangling",
+    "lions_roar",
+    "sacrificial_sword",
+    "the_flute",
+    "favonius_sword",
+    "lithic_blade",
+    "rainslasher",
+    "sacrificial_greatsword",
+    "the_bell",
+    "favonius_greatsword",
+    "favonius_lance",
+    "lithic_spear",
+    "dragons_bane",
+    "eye_of_perception",
+    "sacrificial_fragments",
+    "the_widsith",
+    "favonius_codex",
+    "rust",
+    "sacrificial_bow",
+    "the_stringless",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-01-21",
+   "end": "2025-02-11",
+   "version": "5.3",
+   "featured5": [
+    "crimson_moons_semblance",
+    "absolution"
+   ],
+   "featured4": [
+    "lithic_spear",
+    "lions_roar",
+    "rainslasher",
+    "the_widsith",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Dawn's Drifting Reverie",
+   "start": "2025-02-12",
+   "end": "2025-03-04",
+   "version": "5.4",
+   "featured5": [
+    "yumemizuki_mizuki",
+    "sigewinne"
+   ],
+   "featured4": [
+    "gorou",
+    "sayu",
+    "xiangling"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-02-12",
+   "end": "2025-03-04",
+   "version": "5.4",
+   "featured5": [
+    "sunny_morning_sleep-in",
+    "silvershower_heartstrings"
+   ],
+   "featured4": [
+    "akuoumaru",
+    "wavebreakers_fin",
+    "mouuns_moon",
+    "the_flute",
+    "eye_of_perception"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Tempestuous Destiny",
+   "start": "2025-03-04",
+   "end": "2025-03-25",
+   "version": "5.4",
+   "featured5": [
+    "wriothesley",
+    "furina"
+   ],
+   "featured4": [
+    "charlotte",
+    "chongyun",
+    "mika"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-03-04",
+   "end": "2025-03-25",
+   "version": "5.4",
+   "featured5": [
+    "splendor_of_tranquil_waters",
+    "cashflow_supervision"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "sacrificial_greatsword",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Cornucopia of Contention",
+   "start": "2025-03-26",
+   "end": "2025-04-15",
+   "version": "5.5",
+   "featured5": [
+    "varesa",
+    "xianyun"
+   ],
+   "featured4": [
+    "iansan",
+    "chevreuse",
+    "gaming"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-03-26",
+   "end": "2025-04-15",
+   "version": "5.5",
+   "featured5": [
+    "vivid_notions",
+    "cranes_echoing_call"
+   ],
+   "featured4": [
+    "sturdy_bone",
+    "fruitful_hook",
+    "mountain-bracing_bolt",
+    "waveriding_whirl",
+    "flower-wreathed_feathers"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Forgefire's Blessing",
+   "start": "2025-04-15",
+   "end": "2025-05-06",
+   "version": "5.5",
+   "featured5": [
+    "xilonen",
+    "venti"
+   ],
+   "featured4": [
+    "faruzan",
+    "beidou",
+    "yanfei"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-04-15",
+   "end": "2025-05-06",
+   "version": "5.5",
+   "featured5": [
+    "peak_patrol_song",
+    "elegy_for_the_end"
+   ],
+   "featured4": [
+    "sacrificial_sword",
+    "the_bell",
+    "favonius_lance",
+    "favonius_codex",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "La Chanson Cerise",
+   "start": "2025-05-07",
+   "end": "2025-05-27",
+   "version": "5.6",
+   "featured5": [
+    "escoffier",
+    "navia"
+   ],
+   "featured4": [
+    "ifa",
+    "ororon",
+    "layla"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-05-07",
+   "end": "2025-05-27",
+   "version": "5.6",
+   "featured5": [
+    "symphonist_of_scents",
+    "verdict"
+   ],
+   "featured4": [
+    "the_dockhands_assistant",
+    "portable_power_saw",
+    "prospectors_drill",
+    "range_gauge",
+    "the_widsith"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Seeker of Flame-Wrought Secrets",
+   "start": "2025-05-27",
+   "end": "2025-06-17",
+   "version": "5.6",
+   "featured5": [
+    "kinich",
+    "raiden_shogun"
+   ],
+   "featured4": [
+    "thoma",
+    "kujou_sara",
+    "lynette"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Thunder Rends the Plains on High",
+   "start": "2025-05-27",
+   "end": "2025-06-17",
+   "version": "5.6",
+   "featured5": [
+    "kamisato_ayaka",
+    "kamisato_ayato",
+    "yoimiya",
+    "chiori",
+    "yae_miko",
+    "arataki_itto",
+    "sangonomiya_kokomi",
+    "kaedehara_kazuha",
+    "uraku_misugiri",
+    "haran_geppaku_futsu",
+    "mistsplitter_reforged",
+    "freedom-sworn",
+    "redhorn_stonethresher",
+    "kaguras_verity",
+    "everlasting_moonglow",
+    "thundering_pulse"
+   ],
+   "featured4": [
+    "kuki_shinobu",
+    "kirara",
+    "shikanoin_heizou",
+    "kujou_sara",
+    "gorou",
+    "sayu",
+    "thoma",
+    "lions_roar",
+    "sacrificial_sword",
+    "the_flute",
+    "favonius_sword",
+    "akuoumaru",
+    "rainslasher",
+    "sacrificial_greatsword",
+    "the_bell",
+    "favonius_greatsword",
+    "wavebreakers_fin",
+    "favonius_lance",
+    "dragons_bane",
+    "eye_of_perception",
+    "sacrificial_fragments",
+    "the_widsith",
+    "favonius_codex",
+    "mouuns_moon",
+    "rust",
+    "sacrificial_bow",
+    "the_stringless",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-05-27",
+   "end": "2025-06-17",
+   "version": "5.6",
+   "featured5": [
+    "fang_of_the_mountain_king",
+    "engulfing_lightning"
+   ],
+   "featured4": [
+    "lions_roar",
+    "favonius_greatsword",
+    "dragons_bane",
+    "eye_of_perception",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Void Star's Advent",
+   "start": "2025-06-18",
+   "end": "2025-07-08",
+   "version": "5.7",
+   "featured5": [
+    "skirk",
+    "shenhe"
+   ],
+   "featured4": [
+    "dahlia",
+    "candace",
+    "diona"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-06-18",
+   "end": "2025-07-08",
+   "version": "5.7",
+   "featured5": [
+    "azurelight",
+    "calamity_queller"
+   ],
+   "featured4": [
+    "xiphos_moonlight",
+    "makhaira_aquamarine",
+    "wandering_evenstar",
+    "favonius_lance",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Ancient Flame Ablaze",
+   "start": "2025-07-08",
+   "end": "2025-07-29",
+   "version": "5.7",
+   "featured5": [
+    "mavuika",
+    "emilie"
+   ],
+   "featured4": [
+    "iansan",
+    "yaoyao",
+    "xiangling"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-07-08",
+   "end": "2025-07-29",
+   "version": "5.7",
+   "featured5": [
+    "a_thousand_blazing_suns",
+    "calamity_queller"
+   ],
+   "featured4": [
+    "the_flute",
+    "rainslasher",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Astral Actuation",
+   "start": "2025-07-30",
+   "end": "2025-08-19",
+   "version": "5.8",
+   "featured5": [
+    "ineffa",
+    "citlali"
+   ],
+   "featured4": [
+    "sethos",
+    "xingqiu",
+    "fischl"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-07-30",
+   "end": "2025-08-19",
+   "version": "5.8",
+   "featured5": [
+    "fractured_halo",
+    "starcallers_watch"
+   ],
+   "featured4": [
+    "sturdy_bone",
+    "mountain-bracing_bolt",
+    "sacrificial_greatsword",
+    "favonius_codex",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Sharktacular Surfari",
+   "start": "2025-08-19",
+   "end": "2025-09-09",
+   "version": "5.8",
+   "featured5": [
+    "mualani",
+    "chasca"
+   ],
+   "featured4": [
+    "ifa",
+    "ororon",
+    "bennett"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-08-19",
+   "end": "2025-09-09",
+   "version": "5.8",
+   "featured5": [
+    "surfs_up",
+    "astral_vultures_crimson_plumage"
+   ],
+   "featured4": [
+    "fruitful_hook",
+    "waveriding_whirl",
+    "flower-wreathed_feathers",
+    "favonius_sword",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Moonsong of the Groves",
+   "start": "2025-09-10",
+   "end": "2025-09-30",
+   "version": "6.0",
+   "featured5": [
+    "lauma",
+    "nahida"
+   ],
+   "featured4": [
+    "barbara",
+    "kuki_shinobu",
+    "kaveh"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Roving Chalice of Dewgrass",
+   "start": "2025-09-10",
+   "end": "2025-09-30",
+   "version": "6.0",
+   "featured5": [
+    "dehya",
+    "alhaitham",
+    "wanderer",
+    "cyno",
+    "nilou",
+    "tighnari",
+    "light_of_foliar_incision",
+    "key_of_khaj-nisut",
+    "beacon_of_the_reed_sea",
+    "staff_of_the_scarlet_sands",
+    "tulaytullahs_remembrance",
+    "hunters_path"
+   ],
+   "featured4": [
+    "sethos",
+    "kaveh",
+    "faruzan",
+    "layla",
+    "candace",
+    "dori",
+    "collei",
+    "xiphos_moonlight",
+    "lions_roar",
+    "sacrificial_sword",
+    "the_flute",
+    "favonius_sword",
+    "makhaira_aquamarine",
+    "rainslasher",
+    "sacrificial_greatsword",
+    "the_bell",
+    "favonius_greatsword",
+    "favonius_lance",
+    "dragons_bane",
+    "wandering_evenstar",
+    "eye_of_perception",
+    "sacrificial_fragments",
+    "the_widsith",
+    "favonius_codex",
+    "rust",
+    "sacrificial_bow",
+    "the_stringless",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-09-10",
+   "end": "2025-09-30",
+   "version": "6.0",
+   "featured5": [
+    "nightweavers_looking_glass",
+    "a_thousand_floating_dreams"
+   ],
+   "featured4": [
+    "the_flute",
+    "sacrificial_greatsword",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Lone Light Knocks at Night",
+   "start": "2025-09-30",
+   "end": "2025-10-21",
+   "version": "6.0",
+   "featured5": [
+    "flins",
+    "yelan"
+   ],
+   "featured4": [
+    "aino",
+    "sucrose",
+    "dori"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-09-30",
+   "end": "2025-10-21",
+   "version": "6.0",
+   "featured5": [
+    "bloodsoaked_ruins",
+    "aqua_simulacra"
+   ],
+   "featured4": [
+    "lions_roar",
+    "favonius_greatsword",
+    "favonius_lance",
+    "favonius_codex",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Temptation of the Crimson Sands",
+   "start": "2025-10-22",
+   "end": "2025-11-11",
+   "version": "6.1",
+   "featured5": [
+    "nefer",
+    "furina"
+   ],
+   "featured4": [
+    "xingqiu",
+    "collei",
+    "yaoyao"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-10-22",
+   "end": "2025-11-11",
+   "version": "6.1",
+   "featured5": [
+    "reliquary_of_truth",
+    "splendor_of_tranquil_waters"
+   ],
+   "featured4": [
+    "moonweavers_dawn",
+    "sacrificers_staff",
+    "dawning_frost",
+    "the_bell",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Hearth's Ashen Shadow",
+   "start": "2025-11-11",
+   "end": "2025-12-02",
+   "version": "6.1",
+   "featured5": [
+    "arlecchino",
+    "zhongli"
+   ],
+   "featured4": [
+    "lan_yan",
+    "rosaria",
+    "yun_jin"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-11-11",
+   "end": "2025-12-02",
+   "version": "6.1",
+   "featured5": [
+    "crimson_moons_semblance",
+    "vortex_vanquisher"
+   ],
+   "featured4": [
+    "the_dockhands_assistant",
+    "portable_power_saw",
+    "range_gauge",
+    "dragons_bane",
+    "sacrificial_fragments"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Rubedo, of White Stone Born",
+   "start": "2025-12-03",
+   "end": "2025-12-23",
+   "version": "6.2",
+   "featured5": [
+    "durin",
+    "venti"
+   ],
+   "featured4": [
+    "bennett",
+    "faruzan",
+    "jahoda"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-12-03",
+   "end": "2025-12-23",
+   "version": "6.2",
+   "featured5": [
+    "athame_artis",
+    "the_daybreak_chronicles"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "prospectors_drill",
+    "wine_and_song",
+    "rainslasher",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Cornucopia of Contention",
+   "start": "2025-12-23",
+   "end": "2026-01-13",
+   "version": "6.2",
+   "featured5": [
+    "varesa",
+    "xilonen"
+   ],
+   "featured4": [
+    "iansan",
+    "chevreuse",
+    "gaming"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2025-12-23",
+   "end": "2026-01-13",
+   "version": "6.2",
+   "featured5": [
+    "vivid_notions",
+    "peak_patrol_song"
+   ],
+   "featured4": [
+    "fruitful_hook",
+    "alley_hunter",
+    "favonius_sword",
+    "favonius_lance",
+    "the_widsith"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Somnias a Luna",
+   "start": "2026-01-14",
+   "end": "2026-02-03",
+   "version": "6.3",
+   "featured5": [
+    "columbina",
+    "ineffa"
+   ],
+   "featured4": [
+    "fischl",
+    "sethos",
+    "ifa"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-01-14",
+   "end": "2026-02-03",
+   "version": "6.3",
+   "featured5": [
+    "nocturnes_curtain_call",
+    "fractured_halo"
+   ],
+   "featured4": [
+    "mountain-bracing_bolt",
+    "waveriding_whirl",
+    "mitternachts_waltz",
+    "the_flute",
+    "sacrificial_greatsword"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Harmonious Abundance",
+   "start": "2026-02-03",
+   "end": "2026-02-24",
+   "version": "6.3",
+   "featured5": [
+    "zibai",
+    "neuvillette"
+   ],
+   "featured4": [
+    "illuga",
+    "aino",
+    "gorou"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-02-03",
+   "end": "2026-02-24",
+   "version": "6.3",
+   "featured5": [
+    "lightbearing_moonshard",
+    "tome_of_the_eternal_flow"
+   ],
+   "featured4": [
+    "xiphos_moonlight",
+    "favonius_greatsword",
+    "dragons_bane",
+    "eye_of_perception",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Northerly Wind's Song of Triumph",
+   "start": "2026-02-25",
+   "end": "2026-03-17",
+   "version": "6.4",
+   "featured5": [
+    "varka",
+    "flins"
+   ],
+   "featured4": [
+    "bennett",
+    "xiangling",
+    "sucrose"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Ode to the Dawn Breeze",
+   "start": "2026-02-25",
+   "end": "2026-03-17",
+   "version": "6.0",
+   "featured5": [
+    "eula",
+    "mona",
+    "albedo",
+    "klee",
+    "diluc",
+    "jean",
+    "skyward_blade",
+    "aquila_favonia",
+    "song_of_broken_pines",
+    "wolfs_gravestone",
+    "skyward_pride",
+    "skyward_spine",
+    "lost_prayer_to_the_sacred_winds",
+    "skyward_atlas",
+    "elegy_for_the_end",
+    "skyward_harp"
+   ],
+   "featured4": [
+    "dahlia",
+    "mika",
+    "rosaria",
+    "sucrose",
+    "diona",
+    "noelle",
+    "bennett",
+    "fischl",
+    "amber",
+    "razor",
+    "kaeya",
+    "barbara",
+    "lisa",
+    "the_alley_flash",
+    "lions_roar",
+    "sacrificial_sword",
+    "the_flute",
+    "favonius_sword",
+    "rainslasher",
+    "sacrificial_greatsword",
+    "the_bell",
+    "favonius_greatsword",
+    "favonius_lance",
+    "dragons_bane",
+    "wine_and_song",
+    "eye_of_perception",
+    "sacrificial_fragments",
+    "the_widsith",
+    "favonius_codex",
+    "mitternachts_waltz",
+    "alley_hunter",
+    "rust",
+    "sacrificial_bow",
+    "the_stringless",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-02-25",
+   "end": "2026-03-17",
+   "version": "6.4",
+   "featured5": [
+    "gest_of_the_mighty_wolf",
+    "bloodsoaked_ruins"
+   ],
+   "featured4": [
+    "sacrificers_staff",
+    "favonius_sword",
+    "favonius_greatsword",
+    "sacrificial_fragments",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Void Star's Advent",
+   "start": "2026-03-17",
+   "end": "2026-04-07",
+   "version": "6.4",
+   "featured5": [
+    "skirk",
+    "escoffier"
+   ],
+   "featured4": [
+    "dahlia",
+    "candace",
+    "charlotte"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-03-17",
+   "end": "2026-04-07",
+   "version": "6.4",
+   "featured5": [
+    "azurelight",
+    "symphonist_of_scents"
+   ],
+   "featured4": [
+    "the_flute",
+    "the_bell",
+    "favonius_lance",
+    "favonius_codex",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Ya-hoho! Compendium",
+   "start": "2026-04-08",
+   "end": "2026-04-28",
+   "version": "6.5",
+   "featured5": [
+    "linnea",
+    "chasca"
+   ],
+   "featured4": [
+    "illuga",
+    "aino",
+    "noelle"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-04-08",
+   "end": "2026-04-28",
+   "version": "6.5",
+   "featured5": [
+    "golden_frostbound_oath",
+    "astral_vultures_crimson_plumage"
+   ],
+   "featured4": [
+    "flower-wreathed_feathers",
+    "lions_roar",
+    "sacrificial_greatsword",
+    "dragons_bane",
+    "eye_of_perception"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Moonsong of the Groves",
+   "start": "2026-04-28",
+   "end": "2026-05-19",
+   "version": "6.5",
+   "featured5": [
+    "lauma",
+    "nefer"
+   ],
+   "featured4": [
+    "xingqiu",
+    "kirara",
+    "jahoda"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Dewlit Tranquility",
+   "start": "2026-04-28",
+   "end": "2026-05-19",
+   "version": "6.5",
+   "featured5": [
+    "emilie",
+    "clorinde",
+    "sigewinne",
+    "navia",
+    "lyney",
+    "absolution",
+    "verdict",
+    "lumidouce_elegy",
+    "silvershower_heartstrings",
+    "the_first_great_magic"
+   ],
+   "featured4": [
+    "chevreuse",
+    "charlotte",
+    "freminet",
+    "lynette",
+    "the_dockhands_assistant",
+    "lions_roar",
+    "sacrificial_sword",
+    "the_flute",
+    "favonius_sword",
+    "portable_power_saw",
+    "rainslasher",
+    "sacrificial_greatsword",
+    "the_bell",
+    "favonius_greatsword",
+    "prospectors_drill",
+    "favonius_lance",
+    "dragons_bane",
+    "eye_of_perception",
+    "sacrificial_fragments",
+    "the_widsith",
+    "favonius_codex",
+    "range_gauge",
+    "rust",
+    "sacrificial_bow",
+    "the_stringless",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-04-28",
+   "end": "2026-05-19",
+   "version": "6.5",
+   "featured5": [
+    "nightweavers_looking_glass",
+    "reliquary_of_truth"
+   ],
+   "featured4": [
+    "dawning_frost",
+    "sacrificial_sword",
+    "rainslasher",
+    "favonius_lance",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Angel's Reverie",
+   "start": "2026-05-20",
+   "end": "2026-06-09",
+   "version": "6.6",
+   "featured5": [
+    "nicole",
+    "durin"
+   ],
+   "featured4": [
+    "prune",
+    "fischl",
+    "razor"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-05-20",
+   "end": "2026-06-09",
+   "version": "6.6",
+   "featured5": [
+    "angelos_heptades",
+    "athame_artis"
+   ],
+   "featured4": [
+    "moonweavers_dawn",
+    "mitternachts_waltz",
+    "the_bell",
+    "dragons_bane",
+    "the_widsith"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Frostedge Nocturne",
+   "start": "2026-06-09",
+   "end": "2026-06-30",
+   "version": "6.6",
+   "featured5": [
+    "lohen",
+    "mavuika"
+   ],
+   "featured4": [
+    "mika",
+    "xiangling",
+    "bennett"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-06-09",
+   "end": "2026-06-30",
+   "version": "6.6",
+   "featured5": [
+    "disaster_and_remorse",
+    "a_thousand_blazing_suns"
+   ],
+   "featured4": [
+    "the_alley_flash",
+    "wine_and_song",
+    "alley_hunter",
+    "rainslasher",
+    "favonius_lance"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "To the Looking-Glass the Mademoiselle Said",
+   "start": "2026-07-01",
+   "end": "2026-07-21",
+   "version": "6.7",
+   "featured5": [
+    "sandrone",
+    "citlali"
+   ],
+   "featured4": [
+    "beidou",
+    "diona",
+    "freminet"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Heavenlit Prophecy",
+   "start": "2026-07-01",
+   "end": "2026-07-21",
+   "version": "6.7",
+   "featured5": [
+    "yumemizuki_mizuki",
+    "wriothesley",
+    "cyno",
+    "yae_miko",
+    "qiqi",
+    "sunny_morning_sleep-in",
+    "cashflow_supervision",
+    "staff_of_the_scarlet_sands",
+    "kaguras_verity",
+    "skyward_blade"
+   ],
+   "featured4": [
+    "aino",
+    "amber",
+    "barbara",
+    "beidou",
+    "bennett",
+    "candace",
+    "charlotte",
+    "chevreuse",
+    "chongyun",
+    "collei",
+    "dahlia",
+    "diona",
+    "dori",
+    "faruzan",
+    "fischl",
+    "freminet",
+    "gaming",
+    "gorou",
+    "iansan",
+    "ifa",
+    "illuga",
+    "jahoda",
+    "kachina",
+    "kaeya",
+    "kaveh",
+    "kirara",
+    "kujou_sara",
+    "kuki_shinobu",
+    "lan_yan",
+    "layla",
+    "lisa",
+    "lynette",
+    "mika",
+    "ningguang",
+    "noelle",
+    "ororon",
+    "prune",
+    "razor",
+    "rosaria",
+    "sayu",
+    "sethos",
+    "shikanoin_heizou",
+    "sucrose",
+    "thoma",
+    "xiangling",
+    "xingqiu",
+    "xinyan",
+    "yanfei",
+    "yaoyao",
+    "yun_jin",
+    "favonius_sword",
+    "the_flute",
+    "sacrificial_sword",
+    "lions_roar",
+    "favonius_greatsword",
+    "the_bell",
+    "sacrificial_greatsword",
+    "rainslasher",
+    "dragons_bane",
+    "favonius_lance",
+    "favonius_codex",
+    "the_widsith",
+    "sacrificial_fragments",
+    "eye_of_perception",
+    "favonius_warbow",
+    "the_stringless",
+    "sacrificial_bow",
+    "rust"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-07-01",
+   "end": "2026-07-21",
+   "version": "6.7",
+   "featured5": [
+    "a_teaspoon_of_transcendence",
+    "starcallers_watch"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "rainslasher",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Somnias a Luna",
+   "start": "2026-07-21",
+   "end": "2026-08-11",
+   "version": "6.7",
+   "featured5": [
+    "columbina",
+    "raiden_shogun"
+   ],
+   "featured4": [
+    "jahoda",
+    "ororon",
+    "sethos"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-07-21",
+   "end": "2026-08-11",
+   "version": "6.7",
+   "featured5": [
+    "nocturnes_curtain_call",
+    "engulfing_lightning"
+   ],
+   "featured4": [
+    "waveriding_whirl",
+    "sacrificial_sword",
+    "the_bell",
+    "favonius_lance",
+    "favonius_warbow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Swan's Shadow in Silken Ice",
+   "start": "2026-08-12",
+   "end": "2026-09-01",
+   "version": "7.0",
+   "featured5": [
+    "odette",
+    "arlecchino"
+   ],
+   "featured4": [
+    "alyosha",
+    "sucrose",
+    "lynette"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-08-12",
+   "end": "2026-09-01",
+   "version": "7.0",
+   "featured5": [
+    "whitelake_frostfeather",
+    "crimson_moons_semblance"
+   ],
+   "featured4": [
+    "favonius_sword",
+    "the_bell",
+    "dragons_bane",
+    "sacrificial_fragments",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "The Lone Light Knocks at Night",
+   "start": "2026-09-01",
+   "end": "2026-09-22",
+   "version": "7.0",
+   "featured5": [
+    "flins",
+    "ineffa"
+   ],
+   "featured4": [
+    "aino",
+    "iansan",
+    "lan_yan"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-09-01",
+   "end": "2026-09-22",
+   "version": "7.0",
+   "featured5": [
+    "bloodsoaked_ruins",
+    "fractured_halo"
+   ],
+   "featured4": [
+    "the_flute",
+    "favonius_greatsword",
+    "favonius_lance",
+    "eye_of_perception",
+    "the_stringless"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "When Warm Winds Cavort",
+   "start": "2026-09-23",
+   "end": "2026-10-13",
+   "version": "7.1",
+   "featured5": [
+    "vesna",
+    "vodyanitsa"
+   ],
+   "featured4": [
+    "diona",
+    "faruzan",
+    "chongyun"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-09-23",
+   "end": "2026-10-13",
+   "version": "7.1",
+   "featured5": [
+    "beyond_the_chrysalis",
+    "hymn_of_the_maelstrom"
+   ],
+   "featured4": [
+    "new_bough",
+    "winters_heavy_heart",
+    "breezeborne_refrain",
+    "favonius_greatsword",
+    "dragons_bane"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Void Star's Advent",
+   "start": "2026-10-13",
+   "end": "2026-11-03",
+   "version": "7.1",
+   "featured5": [
+    "skirk",
+    "escoffier"
+   ],
+   "featured4": [
+    "dahlia",
+    "candace",
+    "mika"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-10-13",
+   "end": "2026-11-03",
+   "version": "7.1",
+   "featured5": [
+    "azurelight",
+    "symphonist_of_scents"
+   ],
+   "featured4": [
+    "sturdy_bone",
+    "sacrificial_greatsword",
+    "favonius_lance",
+    "the_widsith",
+    "sacrificial_bow"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Myriad Patterns Unfold",
+   "start": "2026-11-04",
+   "end": "2026-11-24",
+   "version": "7.2",
+   "featured5": [
+    "mitya",
+    "furina"
+   ],
+   "featured4": [
+    "valeriy",
+    "charlotte",
+    "rosaria"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-11-04",
+   "end": "2026-11-24",
+   "version": "7.2",
+   "featured5": [
+    "starsealed_edict",
+    "splendor_of_tranquil_waters"
+   ],
+   "featured4": [
+    "the_dockhands_assistant",
+    "prospectors_drill",
+    "dawning_frost",
+    "rainslasher",
+    "rust"
+   ]
+  },
+  {
+   "type": "character",
+   "name": "Harmonious Abundance",
+   "start": "2026-11-24",
+   "end": "2026-12-15",
+   "version": "7.2",
+   "featured5": [
+    "zibai",
+    "linnea"
+   ],
+   "featured4": [
+    "illuga",
+    "aino",
+    "ningguang"
+   ]
+  },
+  {
+   "type": "chronicled",
+   "name": "Names Forged Beneath Blazing Skies",
+   "start": "2026-11-24",
+   "end": "2026-12-15",
+   "version": "7.2",
+   "featured5": [
+    "varesa",
+    "chasca",
+    "xilonen",
+    "mualani",
+    "kinich",
+    "vivid_notions",
+    "astral_vultures_crimson_plumage",
+    "peak_patrol_song",
+    "surfs_up",
+    "fang_of_the_mountain_king"
+   ],
+   "featured4": [
+    "ifa",
+    "iansan",
+    "ororon",
+    "kachina",
+    "flower-wreathed_feathers",
+    "waveriding_whirl",
+    "mountain-bracing_bolt",
+    "fruitful_hook",
+    "sturdy_bone",
+    "rust",
+    "sacrificial_bow",
+    "the_stringless",
+    "favonius_warbow",
+    "eye_of_perception",
+    "sacrificial_fragments",
+    "the_widsith",
+    "favonius_codex",
+    "favonius_lance",
+    "dragons_bane",
+    "rainslasher",
+    "sacrificial_greatsword",
+    "the_bell",
+    "favonius_greatsword",
+    "lions_roar",
+    "sacrificial_sword",
+    "the_flute",
+    "favonius_sword"
+   ]
+  },
+  {
+   "type": "weapon",
+   "name": "Epitome Invocation",
+   "start": "2026-11-24",
+   "end": "2026-12-15",
+   "version": "7.2",
+   "featured5": [
+    "lightbearing_moonshard",
+    "golden_frostbound_oath"
+   ],
+   "featured4": [
+    "portable_power_saw",
+    "range_gauge",
+    "sacrificial_sword",
+    "favonius_lance",
+    "eye_of_perception"
+   ]
+  }
+ ]
+}
