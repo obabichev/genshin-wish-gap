@@ -18,11 +18,31 @@ export interface Formatters {
   cost: (value: number, model: PriceModel) => { value: string; unit: string };
   /** "7.4 versions". */
   versions: (n: number) => string;
+  /** A rough duration: "5 days", "4 weeks", "1.5 months", "3 years". */
+  duration: (days: number) => string;
 }
 
 const WORDS = {
-  en: { wishes: ['wish', 'wishes'], versions: ['version', 'versions'], logp: 'bits', inverse: 'pts' },
-  ru: { wishes: ['крутка', 'крутки', 'круток'], versions: ['версия', 'версии', 'версий'], logp: 'бит', inverse: 'у.е.' },
+  en: {
+    wishes: ['wish', 'wishes'],
+    versions: ['version', 'versions'],
+    days: ['day', 'days'],
+    weeks: ['week', 'weeks'],
+    months: ['month', 'months'],
+    years: ['year', 'years'],
+    logp: 'bits',
+    inverse: 'pts',
+  },
+  ru: {
+    wishes: ['крутка', 'крутки', 'круток'],
+    versions: ['версия', 'версии', 'версий'],
+    days: ['день', 'дня', 'дней'],
+    weeks: ['неделя', 'недели', 'недель'],
+    months: ['месяц', 'месяца', 'месяцев'],
+    years: ['год', 'года', 'лет'],
+    logp: 'бит',
+    inverse: 'у.е.',
+  },
 };
 
 export function makeFormatters(lang: Lang): Formatters {
@@ -78,6 +98,18 @@ export function makeFormatters(lang: Lang): Formatters {
     },
     versions: (n) => {
       const { text, word } = counted(n, words.versions);
+      return `${text} ${word}`;
+    },
+    duration: (days) => {
+      const [n, forms] =
+        days < 14
+          ? [Math.round(days), words.days]
+          : days < 45
+            ? [Math.round(days / 7), words.weeks]
+            : days < 730
+              ? [days / 30.44, words.months]
+              : [days / 365.25, words.years];
+      const { text, word } = counted(n, forms);
       return `${text} ${word}`;
     },
     price,

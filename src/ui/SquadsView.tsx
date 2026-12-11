@@ -1,6 +1,7 @@
 import { ActionIcon, Button, CopyButton, Group, SimpleGrid, Stack, Text, TextInput, Tooltip } from '@mantine/core';
 import { IconCheck, IconCopy, IconLink, IconPlus, IconTrash } from '@tabler/icons-react';
 import { useMemo } from 'react';
+import { genshinConfig } from '../data/genshin';
 import { useL } from '../i18n';
 import { squadCost, type PriceTable } from '../model/pricing';
 import { encodeSquad } from '../state/share';
@@ -135,7 +136,7 @@ function SquadEditor({ squad, table, cost }: { squad: Squad; table: PriceTable; 
           </Text>
           {model === 'wishes' && versions >= 0.1 && (
             <Text size="sm" c="gold.2">
-              {t.squads.incomeEquivalent(fmt.versions(versions))}
+              {t.squads.incomeEquivalent(fmt.versions(versions), fmt.duration(versions * genshinConfig.versionDays))}
             </Text>
           )}
           <Text size="sm" c="dimmed">

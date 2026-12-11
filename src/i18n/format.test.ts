@@ -42,6 +42,22 @@ describe('formatters', () => {
     expect(ru.versions(21)).toBe('21 версия');
   });
 
+  it('turns days into a rough duration', () => {
+    expect(en.duration(5)).toBe('5 days');
+    expect(en.duration(1)).toBe('1 day');
+    expect(en.duration(25)).toBe('4 weeks');
+    expect(en.duration(122)).toBe('4 months');
+    expect(en.duration(46)).toBe('1.5 months');
+    expect(en.duration(1100)).toBe('3 years');
+    expect(ru.duration(122)).toBe('4 месяца');
+    expect(ru.duration(46)).toBe('1,5 месяца');
+    expect(ru.duration(25)).toBe('4 недели');
+    expect(ru.duration(5)).toBe('5 дней');
+    expect(ru.duration(1100)).toBe('3 года');
+    expect(ru.duration(2000)).toBe('5,5 года');
+    expect(ru.duration(1830)).toBe('5 лет');
+  });
+
   it('turns bits into "1 in N" in both languages', () => {
     expect(en.oneIn(0)).toBe('almost all players');
     expect(en.oneIn(Infinity)).toBe('no players');
