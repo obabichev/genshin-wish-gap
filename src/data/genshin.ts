@@ -8,10 +8,15 @@ const EXTRA_CHARACTERS: Character[] = [
   { id: 'traveler_cryo', name: 'Traveler (Cryo)', nameRu: 'Путешественник (Крио)', rarity: 5, element: 'cryo', weapon: 'sword' },
 ];
 
+/** Characters left out of the app on purpose: Aloy is a crossover character nobody plays. */
+const REMOVED_CHARACTERS = new Set(['aloy']);
+
 const generated = paimon as GameData & { latestVersion: string; generatedAt: string; source: string };
 export const gameData: typeof generated = {
   ...generated,
-  characters: [...generated.characters, ...EXTRA_CHARACTERS.filter((x) => !generated.characters.some((c) => c.id === x.id))],
+  characters: [...generated.characters, ...EXTRA_CHARACTERS.filter((x) => !generated.characters.some((c) => c.id === x.id))].filter(
+    (c) => !REMOVED_CHARACTERS.has(c.id),
+  ),
 };
 
 /** Version start dates come from the banner data; income is set per version below. */
@@ -172,7 +177,6 @@ export const genshinConfig: GameConfig = {
     { date: '2020-09-28', options: ['barbara'], permanent: true, note: { en: 'Free for everyone', ru: 'Бесплатно для всех' } },
     { date: '2020-09-28', options: ['xiangling'], permanent: true, note: { en: 'Spiral Abyss 1-3', ru: 'Витая бездна 1-3' } },
     { date: '2020-11-27', options: ['fischl'], permanent: false, note: { en: 'Unreconciled Stars event (1.1)', ru: 'Ивент «Невоссоединённые звёзды» (1.1)' } },
-    { date: '2021-09-01', options: ['aloy'], permanent: false, note: { en: 'Gift in 2.1–2.2', ru: 'Подарок 2.1–2.2' } },
     // Lantern Rite "choose a Liyue 4★". Only the 5.3 list is confirmed; the others are approximate.
     {
       date: '2022-01-21',

@@ -7,6 +7,8 @@ import type { Lang } from '../i18n/format';
 import { ru } from '../i18n/ru';
 import { translateDefaultName } from '../i18n/squadNames';
 import { newSquadsFrom } from './backup';
+import { gameData } from '../data/genshin';
+import { forgetUnknownItems } from './known';
 import { migrateState, STORE_VERSION } from './migrate';
 import type { SharedSquad } from './share';
 
@@ -34,10 +36,13 @@ export const DEFAULT_SETTINGS: SettingsState = {
 
 const emptySlot = (): SquadSlot => ({ constellation: 0, refinement: 1 });
 const newId = () => Math.random().toString(36).slice(2, 10);
+const knownIds = new Set([...gameData.characters.map((c) => c.id), ...gameData.weapons.map((w) => w.id)]);
+const isKnown = (id: string) => knownIds.has(id);
+
 export const newSquad = (name: string, slots?: SquadSlot[]): Squad => ({
   id: newId(),
   name,
-  slots: Array.from({ length: SLOTS_PER_SQUAD }, (_, i) => slots?.[i] ?? emptySlot()),
+  slots: Array.from({ length: SLOTS_PER_SQUAD }, (_, i) => (slots?.[i] ? forgetUnknownItems(slots[i], isKnown) : emptySlot())),
 });
 
 const dict = (lang: Lang) => (lang === 'ru' ? ru : en);
@@ -127,7 +132,8 @@ export const useStore = create<State>()(
       migrate: (persisted, version) => migrateState(persisted, version) as State,
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<State>;
-        return { ...current, ...p, settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) } };
+        const squads = p.squads?.map((q) => ({ ...q, slots: q.slots.map((slot) => forgetUnknownItems(slot, isKnown)) }));
+        return { ...current, ...p, ...(squads ? { squads } : {}), settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) } };
       },
     },
   ),

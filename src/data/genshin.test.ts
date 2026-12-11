@@ -27,6 +27,10 @@ describe('genshin config', () => {
     expect(Object.values(genshinConfig.characterReleases).filter((v) => !versions.has(v))).toEqual([]);
   });
 
+  it('leaves out characters removed from the app', () => {
+    expect(gameData.characters.some((c) => c.id === 'aloy')).toBe(false);
+  });
+
   it('has every Traveler element, free and with a Russian name', () => {
     const travelers = gameData.characters.filter((c) => c.id.startsWith('traveler_'));
     expect(travelers.map((c) => c.element).sort()).toEqual(['anemo', 'cryo', 'dendro', 'electro', 'geo', 'hydro', 'pyro']);
