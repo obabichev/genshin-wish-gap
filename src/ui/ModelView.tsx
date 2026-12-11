@@ -6,6 +6,7 @@ import { todayIso } from '../model/dates';
 import type { PriceTable } from '../model/pricing';
 import type { CohortMode, PriceModel } from '../model/types';
 import { useStore } from '../state/store';
+import { itemName } from './catalog';
 import { formatDate } from './format';
 
 const BUDGETS = [
@@ -60,7 +61,7 @@ function CommitSlider(props: { value: number; onCommit: (v: number) => void; min
         { value: (props.min + props.max) / 2, label: props.format((props.min + props.max) / 2) },
         { value: props.max, label: props.format(props.max) },
       ]}
-      mb="md"
+      mb="lg"
     />
   );
 }
@@ -241,7 +242,11 @@ function DataPanel() {
         <Anchor href={gameData.source} target="_blank" rel="noreferrer">
           paimon.moe
         </Anchor>
-        , доход по версиям — оценки сообщества.
+        . Доход по версиям — «Genshin Bookkeeping» (sectoidfodder) по данным{' '}
+        <Anchor href="https://astravoy.net/genshin/pull-income" target="_blank" rel="noreferrer">
+          AstraVoy
+        </Anchor>
+        : эвентовые = примогемы / 160 + переплетающиеся судьбы, включая исследование, сюжет, ивенты и бездну, без Луны и БП.
       </Text>
       <Accordion variant="contained" radius="md">
         <Accordion.Item value="income">
@@ -255,6 +260,7 @@ function DataPanel() {
                     <Table.Th>Начало</Table.Th>
                     <Table.Th ta="right">Эвентовые</Table.Th>
                     <Table.Th ta="right">Стандартные</Table.Th>
+                    <Table.Th />
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
@@ -264,11 +270,35 @@ function DataPanel() {
                       <Table.Td>{formatDate(v.start)}</Table.Td>
                       <Table.Td ta="right">{v.eventFates}</Table.Td>
                       <Table.Td ta="right">{v.standardFates}</Table.Td>
+                      <Table.Td c="dimmed">{v.note}</Table.Td>
                     </Table.Tr>
                   ))}
                 </Table.Tbody>
               </Table>
             </Table.ScrollContainer>
+          </Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="gifts">
+          <Accordion.Control>Бесплатные персонажи</Accordion.Control>
+          <Accordion.Panel>
+            <Text size="xs" c="dimmed" mb="xs">
+              Постоянные источники достаются любому игроку, временные — только тем, кто уже играл. «На выбор» считается как равный шанс каждого варианта.
+            </Text>
+            <Stack gap={6}>
+              {[...genshinConfig.gifts]
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .map((g, i) => (
+                  <div key={i}>
+                    <Text size="xs" fw={700}>
+                      {formatDate(g.date)} · {g.note} {g.permanent ? '· постоянно' : ''}
+                    </Text>
+                    <Text size="xs" c="dimmed">
+                      {g.options.length > 1 ? 'на выбор: ' : ''}
+                      {g.options.map(itemName).join(', ')}
+                    </Text>
+                  </div>
+                ))}
+            </Stack>
           </Accordion.Panel>
         </Accordion.Item>
       </Accordion>

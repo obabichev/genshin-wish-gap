@@ -11,25 +11,93 @@ for (const b of gameData.banners) {
   if (b.version && (!versionStarts[b.version] || b.start < versionStarts[b.version])) versionStarts[b.version] = b.start;
 }
 
+export interface Income {
+  /** Intertwined Fate equivalents: primogems / 160 + Intertwined Fates. */
+  event: number;
+  /** Acquaint Fates. */
+  standard: number;
+  note?: string;
+}
+
+/** Acquaint Fates per version where no per-version tally is available. */
+const STANDARD_DEFAULT = 12;
+
 /**
- * Free Intertwined / Acquaint Fates per version for a F2P player.
- * Values are rough community estimates (see `note`), refine as better data appears.
+ * Free F2P income per version, including exploration, quests, events, endgame,
+ * codes, compensation and Paimon's Bargains; excluding Welkin and the paid BP.
+ * Source: "Genshin Bookkeeping" by sectoidfodder as charted by AstraVoy
+ * (https://astravoy.net/genshin/pull-income), retrieved 2026-12-11.
+ * Acquaint Fates are tallied only for 6.5+; older versions use STANDARD_DEFAULT.
+ * Add a line for every new version (a test fails otherwise).
  */
-const INCOME: Record<string, { event: number; standard: number; note?: string }> = {
-  '1.0': { event: 70, standard: 15, note: 'launch: AR rewards, many one-time sources' },
+export const INCOME: Record<string, Income> = {
+  '1.0': { event: 92, standard: STANDARD_DEFAULT },
+  '1.1': { event: 69, standard: STANDARD_DEFAULT },
+  '1.2': { event: 69, standard: STANDARD_DEFAULT },
+  '1.3': { event: 66, standard: STANDARD_DEFAULT },
+  '1.4': { event: 60, standard: STANDARD_DEFAULT },
+  '1.5': { event: 61, standard: STANDARD_DEFAULT },
+  '1.6': { event: 69, standard: STANDARD_DEFAULT },
+  '2.0': { event: 86, standard: STANDARD_DEFAULT },
+  '2.1': { event: 95, standard: STANDARD_DEFAULT },
+  '2.2': { event: 68, standard: STANDARD_DEFAULT },
+  '2.3': { event: 74, standard: STANDARD_DEFAULT },
+  '2.4': { event: 83, standard: STANDARD_DEFAULT },
+  '2.5': { event: 56, standard: STANDARD_DEFAULT },
+  '2.6': { event: 101, standard: STANDARD_DEFAULT },
+  '2.7': { event: 57, standard: STANDARD_DEFAULT },
+  '2.8': { event: 68, standard: STANDARD_DEFAULT },
+  '3.0': { event: 88, standard: STANDARD_DEFAULT },
+  '3.1': { event: 93, standard: STANDARD_DEFAULT },
+  '3.2': { event: 61, standard: STANDARD_DEFAULT },
+  '3.3': { event: 69, standard: STANDARD_DEFAULT },
+  '3.4': { event: 87, standard: STANDARD_DEFAULT },
+  '3.5': { event: 78, standard: STANDARD_DEFAULT },
+  '3.6': { event: 76, standard: STANDARD_DEFAULT },
+  '3.7': { event: 55, standard: STANDARD_DEFAULT },
+  '3.8': { event: 61, standard: STANDARD_DEFAULT },
+  '4.0': { event: 88, standard: STANDARD_DEFAULT },
+  '4.1': { event: 100, standard: STANDARD_DEFAULT },
+  '4.2': { event: 85, standard: STANDARD_DEFAULT },
+  '4.3': { event: 63, standard: STANDARD_DEFAULT },
+  '4.4': { event: 89, standard: STANDARD_DEFAULT },
+  '4.5': { event: 56, standard: STANDARD_DEFAULT },
+  '4.6': { event: 69, standard: STANDARD_DEFAULT },
+  '4.7': { event: 67, standard: STANDARD_DEFAULT },
+  '4.8': { event: 74, standard: STANDARD_DEFAULT },
+  '5.0': { event: 131, standard: STANDARD_DEFAULT },
+  '5.1': { event: 70, standard: STANDARD_DEFAULT },
+  '5.2': { event: 92, standard: STANDARD_DEFAULT },
+  '5.3': { event: 87, standard: STANDARD_DEFAULT },
+  '5.4': { event: 59, standard: STANDARD_DEFAULT },
+  '5.5': { event: 84, standard: STANDARD_DEFAULT },
+  '5.6': { event: 61, standard: STANDARD_DEFAULT },
+  '5.7': { event: 62, standard: STANDARD_DEFAULT },
+  '5.8': { event: 78, standard: STANDARD_DEFAULT },
+  '6.0': { event: 125, standard: STANDARD_DEFAULT },
+  '6.1': { event: 67, standard: STANDARD_DEFAULT },
+  '6.2': { event: 72, standard: STANDARD_DEFAULT },
+  '6.3': { event: 111, standard: STANDARD_DEFAULT },
+  '6.4': { event: 64, standard: STANDARD_DEFAULT },
+  '6.5': { event: 79, standard: 16 },
+  '6.6': { event: 68, standard: 12 },
+  '6.7': { event: 83, standard: 16 },
+  '7.0': { event: 102, standard: 20 },
+  '7.1': { event: 89, standard: 12, note: 'оценка' },
+  '7.2': { event: 90, standard: 16, note: 'оценка' },
 };
-const DEFAULT_INCOME = (version: string) => {
-  const major = Number(version.split('.')[0]);
-  if (major <= 1) return { event: 58, standard: 8 };
-  if (major <= 3) return { event: 63, standard: 8 };
-  if (major === 4) return { event: 68, standard: 8 };
-  return { event: 75, standard: 8 };
-};
+
+/** Fallback for a version without an INCOME line: average of the last 4 known versions. */
+function fallbackIncome(): Income {
+  const last = Object.values(INCOME).slice(-4);
+  const avg = (f: (i: Income) => number) => Math.round(last.reduce((a, i) => a + f(i), 0) / last.length);
+  return { event: avg((i) => i.event), standard: avg((i) => i.standard), note: 'нет данных, среднее последних версий' };
+}
 
 export const versions: VersionIncome[] = Object.entries(versionStarts)
   .sort((a, b) => a[1].localeCompare(b[1]))
   .map(([version, start]) => {
-    const inc = INCOME[version] ?? DEFAULT_INCOME(version);
+    const inc = INCOME[version] ?? fallbackIncome();
     return { version, start, eventFates: inc.event, standardFates: inc.standard, note: inc.note };
   });
 
@@ -94,7 +162,65 @@ export const genshinConfig: GameConfig = {
     { date: '2020-09-28', options: ['noelle'], permanent: true, note: 'Молитва новичка' },
     { date: '2020-09-28', options: ['barbara'], permanent: true, note: 'Бесплатно для всех' },
     { date: '2020-09-28', options: ['xiangling'], permanent: true, note: 'Витая бездна 1-3' },
+    { date: '2020-11-27', options: ['fischl'], permanent: false, note: 'Ивент «Невоссоединённые звёзды» (1.1)' },
     { date: '2021-09-01', options: ['aloy'], permanent: false, note: 'Подарок 2.1–2.2' },
+    // Lantern Rite "choose a Liyue 4★". Only the 5.3 list is confirmed; the others are approximate.
+    {
+      date: '2022-01-21',
+      options: ['xiangling', 'xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin'],
+      permanent: false,
+      note: 'Праздник морских фонарей 2.4 (состав примерный)',
+    },
+    {
+      date: '2023-01-18',
+      options: ['xiangling', 'xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin'],
+      permanent: false,
+      note: 'Праздник морских фонарей 3.4 (состав примерный)',
+    },
+    {
+      date: '2024-02-02',
+      options: ['xiangling', 'xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin', 'yaoyao'],
+      permanent: false,
+      note: 'Праздник морских фонарей 4.4 (состав примерный)',
+    },
+    {
+      date: '2025-01-24',
+      options: ['xingqiu', 'gaming', 'beidou', 'chongyun', 'lan_yan', 'ningguang'],
+      permanent: false,
+      note: 'Праздник морских фонарей 5.3',
+    },
+    {
+      date: '2026-01-30',
+      options: ['xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin', 'yaoyao', 'gaming', 'lan_yan'],
+      permanent: false,
+      note: 'Праздник морских фонарей 6.3 (состав примерный)',
+    },
+    { date: '2024-08-28', options: ['kachina'], permanent: false, note: 'Ивент 5.0' },
+    // Anniversary selectors: one standard 5★ of choice (from the 4th anniversary on).
+    {
+      date: '2024-08-28',
+      options: ['diluc', 'jean', 'keqing', 'mona', 'qiqi', 'tighnari', 'dehya'],
+      permanent: false,
+      note: 'Годовщина 5.0: стандартный 5★ на выбор',
+    },
+    {
+      date: '2025-09-10',
+      options: ['diluc', 'jean', 'keqing', 'mona', 'qiqi', 'tighnari', 'dehya', 'yumemizuki_mizuki'],
+      permanent: false,
+      note: 'Годовщина 6.0: стандартный 5★ на выбор',
+    },
+    {
+      date: '2026-09-23',
+      options: ['diluc', 'jean', 'keqing', 'mona', 'qiqi', 'tighnari', 'dehya', 'yumemizuki_mizuki'],
+      permanent: false,
+      note: 'Годовщина 7.1: стандартный 5★ на выбор',
+    },
+    {
+      date: '2026-09-23',
+      options: ['baizhu', 'tartaglia', 'nilou', 'varesa', 'chiori', 'clorinde'],
+      permanent: false,
+      note: 'Годовщина 7.1: лимитный 5★ на выбор (за сюжетное задание)',
+    },
   ],
   freeItems: [
     'traveler_anemo',
