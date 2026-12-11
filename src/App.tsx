@@ -1,16 +1,14 @@
-import { Badge, Group, Loader, Tabs, Text } from '@mantine/core';
+import { Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text } from '@mantine/core';
 import { IconChartBar, IconSettings, IconUsersGroup } from '@tabler/icons-react';
 import { useCallback, useEffect, useState } from 'react';
 import { gameData } from './data/genshin';
+import { dictionaries, useL, type Lang } from './i18n';
 import { decodeSquad } from './state/share';
 import { newSquad, useStore } from './state/store';
 import { usePrices } from './state/usePrices';
-import { unit } from './ui/format';
 import { ModelView } from './ui/ModelView';
 import { PricesView } from './ui/PricesView';
 import { SquadsView } from './ui/SquadsView';
-
-const BUDGET_LABEL: Record<number, string> = { 0: 'F2P', 24: 'Луна', 32: 'Луна + БП' };
 
 /** Imports a squad from a "#s=..." share link (on load or when the hash changes), then clears the hash. */
 function useSharedSquadImport(onImport: () => void) {
@@ -21,7 +19,8 @@ function useSharedSquadImport(onImport: () => void) {
       if (!match) return;
       const shared = decodeSquad(match[1]);
       if (shared) {
-        addSquad(newSquad(shared.name || 'Отряд по ссылке', shared.slots));
+        const t = dictionaries[useStore.getState().lang];
+        addSquad(newSquad(shared.name || t.squads.fromLink, shared.slots));
         onImport();
       }
       history.replaceState(null, '', location.pathname + location.search);
@@ -32,10 +31,39 @@ function useSharedSquadImport(onImport: () => void) {
   }, [addSquad, onImport]);
 }
 
+/** Keeps <html lang> and the tab title in sync with the chosen language. */
+function useDocumentLanguage() {
+  const { lang, t } = useL();
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t.docTitle;
+  }, [lang, t]);
+}
+
+function LanguageSwitch() {
+  const { lang, t } = useL();
+  const setLang = useStore((s) => s.setLang);
+  return (
+    <SegmentedControl
+      size="xs"
+      radius="xl"
+      aria-label={t.app.language}
+      value={lang}
+      onChange={(v) => setLang(v as Lang)}
+      data={[
+        { value: 'en', label: 'EN' },
+        { value: 'ru', label: 'RU' },
+      ]}
+    />
+  );
+}
+
 export function App() {
+  const { t } = useL();
   const [tab, setTab] = useState<string | null>('squads');
   const showSquads = useCallback(() => setTab('squads'), []);
   useSharedSquadImport(showSquads);
+  useDocumentLanguage();
   const { table, stale } = usePrices();
   const s = table.settings;
 
@@ -44,37 +72,39 @@ export function App() {
       <header className="app-header">
         <div>
           <h1 className="app-title">
-            <span className="app-title__star">✦</span> Цена отряда
+            <span className="app-title__star">✦</span> {t.app.title}
           </h1>
           <Text size="sm" c="dimmed">
-            Genshin Impact · сколько стоит отряд, если цена предмета обратна тому, сколько его раздала игра
+            {t.app.subtitle}
           </Text>
         </div>
-        <Group gap={6}>
-          {stale && <Loader size="xs" color="gold" />}
-          <Badge variant="outline" color="gold">
-            {s.priceModel === 'logp' ? 'редкость, ' : 'обратный вес, '}
-            {unit(s.priceModel)}
-          </Badge>
-          <Badge variant="outline" color="gold">
-            {BUDGET_LABEL[s.extraPullsPerVersion] ?? `+${s.extraPullsPerVersion} круток`}
-          </Badge>
-          <Badge variant="outline" color="gray">
-            данные {gameData.latestVersion}
-          </Badge>
-        </Group>
+        <Stack gap={8} align="flex-end" className="app-header__side">
+          <LanguageSwitch />
+          <Group gap={6}>
+            {stale && <Loader size="xs" color="gold" />}
+            <Badge variant="outline" color="gold">
+              {t.app.badgeModel[s.priceModel]}
+            </Badge>
+            <Badge variant="outline" color="gold">
+              {t.app.budget[s.extraPullsPerVersion] ?? t.app.extraPulls(s.extraPullsPerVersion)}
+            </Badge>
+            <Badge variant="outline" color="gray">
+              {t.app.data(gameData.latestVersion)}
+            </Badge>
+          </Group>
+        </Stack>
       </header>
 
       <Tabs value={tab} onChange={setTab} variant="pills" radius="xl" keepMounted={false} className="app-tabs">
         <Tabs.List mb="md">
           <Tabs.Tab value="squads" leftSection={<IconUsersGroup size={16} />}>
-            Отряды
+            {t.app.tabs.squads}
           </Tabs.Tab>
           <Tabs.Tab value="prices" leftSection={<IconChartBar size={16} />}>
-            Цены
+            {t.app.tabs.prices}
           </Tabs.Tab>
           <Tabs.Tab value="model" leftSection={<IconSettings size={16} />}>
-            Модель
+            {t.app.tabs.model}
           </Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="squads">
@@ -88,9 +118,7 @@ export function App() {
         </Tabs.Panel>
       </Tabs>
 
-      <footer className="app-footer">
-        Фанатский инструмент, не связан с HoYoverse. Изображения — paimon.moe. Отряды и настройки хранятся только в этом браузере.
-      </footer>
+      <footer className="app-footer">{t.app.footer}</footer>
     </div>
   );
 }

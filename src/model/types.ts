@@ -39,6 +39,12 @@ export interface GameData {
   banners: Banner[];
 }
 
+/** A display string in every UI language. */
+export interface Localized {
+  en: string;
+  ru: string;
+}
+
 /** Free pulls a F2P player gets during a game version. */
 export interface VersionIncome {
   version: string;
@@ -48,7 +54,7 @@ export interface VersionIncome {
   eventFates: number;
   /** Acquaint Fates. */
   standardFates: number;
-  note?: string;
+  note?: Localized;
 }
 
 /** Gacha rules that changed over time; each entry applies from `from` onwards. */
@@ -68,7 +74,7 @@ export interface Gift {
   options: string[];
   /** Permanent sources can be obtained by any player who starts later. */
   permanent: boolean;
-  note: string;
+  note: Localized;
 }
 
 export interface GameConfig {

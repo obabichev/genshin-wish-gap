@@ -71,9 +71,9 @@ describe('expectedCopies', () => {
 
   describe('gifts', () => {
     const gifts = [
-      { date: '2020-01-10', options: ['lim5'], permanent: false, note: 'limited' },
-      { date: '2020-01-10', options: ['pool4'], permanent: true, note: 'permanent' },
-      { date: '2020-01-10', options: ['lim5b', 'new4'], permanent: false, note: 'choice' },
+      { date: '2020-01-10', options: ['lim5'], permanent: false, note: { en: 'limited', ru: 'limited' } },
+      { date: '2020-01-10', options: ['pool4'], permanent: true, note: { en: 'permanent', ru: 'permanent' } },
+      { date: '2020-01-10', options: ['lim5b', 'new4'], permanent: false, note: { en: 'choice', ru: 'choice' } },
     ];
     const noIncome = makeConfig({ gifts, versions: [{ version: '1.0', start: '2020-01-01', eventFates: 0, standardFates: 0 }] });
 

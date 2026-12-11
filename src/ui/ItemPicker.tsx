@@ -1,9 +1,8 @@
 import { Group, Select, Text, type ComboboxItem, type OptionsFilter } from '@mantine/core';
 import { useMemo } from 'react';
+import { useL } from '../i18n';
 import { priceOf, type PriceTable } from '../model/pricing';
 import type { Character, Weapon } from '../model/types';
-import { displayName } from './catalog';
-import { formatPrice } from './format';
 import { ItemIcon } from './ItemIcon';
 import { Stars } from './Stars';
 
@@ -25,15 +24,17 @@ const filter: OptionsFilter = ({ options, search }) => {
 };
 
 export function ItemPicker({ label, placeholder, items, value, onChange, table }: Props) {
+  const { t, fmt, name } = useL();
   const data = useMemo<Option[]>(
     () =>
       items.map((it) => ({
         value: it.id,
-        label: displayName(it),
+        label: name(it),
         rarity: it.rarity,
-        search: `${displayName(it)} ${it.name}`.toLowerCase(),
+        // Search works with both English and Russian names.
+        search: `${it.name} ${it.nameRu ?? ''}`.toLowerCase(),
       })),
-    [items],
+    [items, name],
   );
 
   return (
@@ -46,7 +47,7 @@ export function ItemPicker({ label, placeholder, items, value, onChange, table }
       searchable
       clearable
       filter={filter}
-      nothingFoundMessage="Ничего не найдено"
+      nothingFoundMessage={t.slot.nothingFound}
       maxDropdownHeight={340}
       comboboxProps={{ transitionProps: { transition: 'pop', duration: 120 } }}
       renderOption={({ option }) => {
@@ -61,7 +62,7 @@ export function ItemPicker({ label, placeholder, items, value, onChange, table }
               <Stars count={o.rarity} />
             </div>
             <Text size="xs" c="dimmed" ff="monospace">
-              {formatPrice(priceOf(table, o.value, 1))}
+              {fmt.price(priceOf(table, o.value, 1))}
             </Text>
           </Group>
         );

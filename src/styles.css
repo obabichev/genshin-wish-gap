@@ -218,6 +218,9 @@ body {
   .squad-total {
     text-align: left !important;
   }
+  .app-header__side {
+    align-items: flex-start !important;
+  }
 }
 
 .squad-name-input {

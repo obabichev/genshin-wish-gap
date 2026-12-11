@@ -2,18 +2,13 @@ import { Accordion, Anchor, Button, Group, NumberInput, SegmentedControl, Simple
 import { IconRefresh } from '@tabler/icons-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { gameData, genshinConfig } from '../data/genshin';
+import { useL } from '../i18n';
 import { todayIso } from '../model/dates';
 import type { PriceTable } from '../model/pricing';
 import type { CohortMode, PriceModel } from '../model/types';
 import { useStore } from '../state/store';
-import { itemName } from './catalog';
-import { formatDate } from './format';
 
-const BUDGETS = [
-  { value: '0', label: 'F2P' },
-  { value: '24', label: 'Луна' },
-  { value: '32', label: 'Луна + БП' },
-];
+const BUDGETS = [0, 24, 32];
 
 export function ModelView({ table }: { table: PriceTable }) {
   return (
@@ -67,59 +62,56 @@ function CommitSlider(props: { value: number; onCommit: (v: number) => void; min
 }
 
 function SettingsPanel({ table }: { table: PriceTable }) {
+  const { t } = useL();
   const settings = useStore((s) => s.settings);
   const setSettings = useStore((s) => s.setSettings);
   const resetSettings = useStore((s) => s.resetSettings);
-  const budgetPreset = BUDGETS.some((b) => Number(b.value) === settings.extraPullsPerVersion) ? String(settings.extraPullsPerVersion) : 'custom';
+  const budgetPreset = BUDGETS.includes(settings.extraPullsPerVersion) ? String(settings.extraPullsPerVersion) : 'custom';
 
   return (
     <div className="gi-panel">
       <Group justify="space-between" mb="md">
-        <Text className="section-title">Настройки модели</Text>
+        <Text className="section-title">{t.model.settings}</Text>
         <Button size="compact-sm" variant="subtle" leftSection={<IconRefresh size={14} />} onClick={resetSettings}>
-          По умолчанию
+          {t.model.defaults}
         </Button>
       </Group>
       <Stack gap="lg">
-        <Field
-          label="Формула цены"
-          hint={
-            settings.priceModel === 'logp'
-              ? 'Цена = −log₂ P(есть нужное число копий). Каждый бит — вдвое реже встречается. Цены отряда складываются как вероятность собрать весь отряд.'
-              : 'Цена = копии / ожидаемое число копий (исходная идея: цена обратно пропорциональна «весу»).'
-          }
-        >
+        <Field label={t.model.formula} hint={t.model.formulaHint[settings.priceModel]}>
           <SegmentedControl
             fullWidth
             value={settings.priceModel}
             onChange={(v) => setSettings({ priceModel: v as PriceModel })}
             data={[
-              { value: 'logp', label: 'Редкость, бит' },
-              { value: 'inverse', label: 'Обратный вес' },
+              { value: 'logp', label: t.model.formulaOptions.logp },
+              { value: 'inverse', label: t.model.formulaOptions.inverse },
             ]}
           />
         </Field>
 
-        <Field label="Бюджет игрока" hint="Дополнительные крутки за версию сверх бесплатных: Луна ≈ +24, боевой пропуск ≈ +8.">
+        <Field label={t.model.budget} hint={t.model.budgetHint}>
           <Group gap="sm" wrap="nowrap">
             <SegmentedControl
               style={{ flex: 1 }}
               value={budgetPreset}
               onChange={(v) => v !== 'custom' && setSettings({ extraPullsPerVersion: Number(v) })}
-              data={[...BUDGETS, { value: 'custom', label: 'Свой', disabled: true }]}
+              data={[
+                ...BUDGETS.map((b) => ({ value: String(b), label: t.app.budget[b] })),
+                { value: 'custom', label: t.model.budgetCustom, disabled: true },
+              ]}
             />
             <NumberInput
               w={110}
               min={0}
               max={1000}
-              suffix=" / в."
+              suffix={t.model.perVersion}
               value={settings.extraPullsPerVersion}
               onChange={(v) => setSettings({ extraPullsPerVersion: Math.max(0, Number(v) || 0) })}
             />
           </Group>
         </Field>
 
-        <Field label="Доля эвентовых круток на оружие" hint="Остальное идёт в баннеры персонажей. На оружейном баннере крутки делятся поровну между двумя 5★ (Путь эпитомии на каждое).">
+        <Field label={t.model.weaponShare} hint={t.model.weaponShareHint}>
           <CommitSlider
             value={settings.weaponShare * 100}
             onCommit={(v) => setSettings({ weaponShare: v / 100 })}
@@ -131,13 +123,11 @@ function SettingsPanel({ table }: { table: PriceTable }) {
         </Field>
 
         <Field
-          label="Какие игроки"
+          label={t.model.players}
           hint={
             settings.cohortMode === 'all'
-              ? `Среднее по игрокам, начавшим в любой месяц с релиза (${table.cohorts} групп). Лимитки без реранов дороже: их получили только ранние игроки.`
-              : settings.cohortMode === 'veteran'
-                ? 'Один игрок, который играет с самого релиза.'
-                : 'Один игрок, начавший в указанную дату.'
+              ? t.model.playersHint.all(table.cohorts)
+              : t.model.playersHint[settings.cohortMode]
           }
         >
           <Stack gap="xs">
@@ -145,11 +135,7 @@ function SettingsPanel({ table }: { table: PriceTable }) {
               fullWidth
               value={settings.cohortMode}
               onChange={(v) => setSettings({ cohortMode: v as CohortMode })}
-              data={[
-                { value: 'all', label: 'Все (среднее)' },
-                { value: 'veteran', label: 'С релиза' },
-                { value: 'since', label: 'С даты' },
-              ]}
+              data={(['all', 'veteran', 'since'] as const).map((m) => ({ value: m, label: t.model.playersOptions[m] }))}
             />
             {settings.cohortMode === 'since' && (
               <TextInput
@@ -162,7 +148,7 @@ function SettingsPanel({ table }: { table: PriceTable }) {
           </Stack>
         </Field>
 
-        <Field label="Дата расчёта" hint="Цены привязаны ко времени: баннеры после этой даты не учитываются.">
+        <Field label={t.model.asOf} hint={t.model.asOfHint}>
           <Group gap="sm" wrap="nowrap">
             <TextInput
               style={{ flex: 1 }}
@@ -172,12 +158,12 @@ function SettingsPanel({ table }: { table: PriceTable }) {
               onChange={(e) => setSettings({ asOf: e.currentTarget.value === todayIso() ? '' : e.currentTarget.value })}
             />
             <Button variant="light" disabled={!settings.asOf} onClick={() => setSettings({ asOf: '' })}>
-              Сегодня
+              {t.model.today}
             </Button>
           </Group>
         </Field>
 
-        <Field label="Разовый контент" hint="Часть дохода версии, которую новичок может добрать позже (исследование, сюжет, достижения), и за сколько дней он её соберёт.">
+        <Field label={t.model.oneTime} hint={t.model.oneTimeHint}>
           <Group gap="md" align="flex-start" wrap="nowrap">
             <div style={{ flex: 1 }}>
               <CommitSlider
@@ -193,7 +179,7 @@ function SettingsPanel({ table }: { table: PriceTable }) {
               w={120}
               min={1}
               max={1000}
-              suffix=" дн."
+              suffix={t.model.days}
               value={settings.catchUpDays}
               onChange={(v) => setSettings({ catchUpDays: Math.max(1, Number(v) || 1) })}
             />
@@ -205,72 +191,65 @@ function SettingsPanel({ table }: { table: PriceTable }) {
 }
 
 function MethodPanel() {
+  const { t } = useL();
   return (
     <div className="gi-panel">
       <Text className="section-title" mb="sm">
-        Как считается цена
+        {t.model.methodTitle}
       </Text>
       <Stack gap="xs" className="method-text">
-        <Text size="sm">
-          1. Берём все бесплатные крутки, которые игрок получил за время игры: стандартные идут в стандартный баннер, эвентовые — поровну по баннерам персонажей и оружия, которые шли в это время (с учётом доли на оружие). Хроники молитв не учитываются.
-        </Text>
-        <Text size="sm">
-          2. Для каждого баннера считаем, сколько в среднем выпало каждого предмета: с учётом гаранта (средний шанс 5★ ≈ 1/62 крутки, 4★ ≈ 1/7,6), 50/50 и «Захвата сияния» с 5.0, Пути эпитомии, 4★ на повышенном шансе и общего пула.
-        </Text>
-        <Text size="sm">
-          3. Складываем по всем баннерам — получаем ожидаемое число копий каждого предмета. Чем больше копий «раздала» игра, тем предмет дешевле. Старые 4★ почти бесплатны, стандартные 5★ дешевле лимитных, реран удешевляет.
-        </Text>
-        <Text size="sm">
-          4. Число копий считаем распределённым по Пуассону и находим вероятность иметь нужное количество (C0 = 1 копия, C6 = 7; R1 = 1, R5 = 5). Цена = −log₂ этой вероятности. Цена отряда — сумма цен слотов.
-        </Text>
-        <Text size="sm">
-          5. Чтобы учесть, что игроки начинали в разное время, результат усредняется по «когортам» — игрокам, начавшим в каждый месяц с релиза.
-        </Text>
+        {t.model.method.map((line) => (
+          <Text size="sm" key={line}>
+            {line}
+          </Text>
+        ))}
       </Stack>
     </div>
   );
 }
 
 function DataPanel() {
+  const { lang, t, fmt, nameOf } = useL();
   return (
     <div className="gi-panel">
       <Text className="section-title" mb="xs">
-        Данные
+        {t.model.dataTitle}
       </Text>
       <Text size="sm" mb="sm">
-        Версия игры: <b>{gameData.latestVersion}</b>, баннеров: {gameData.banners.length}, обновлено {formatDate(gameData.generatedAt)}. История баннеров —{' '}
+        {t.model.dataVersion}: <b>{gameData.latestVersion}</b>, {t.model.dataBanners}: {gameData.banners.length}, {t.model.dataUpdated}{' '}
+        {fmt.date(gameData.generatedAt.slice(0, 10))}. {t.model.dataBannerSource}{' '}
         <Anchor href={gameData.source} target="_blank" rel="noreferrer">
           paimon.moe
         </Anchor>
-        . Доход по версиям — «Genshin Bookkeeping» (sectoidfodder) по данным{' '}
+        . {t.model.dataIncomeSource}{' '}
         <Anchor href="https://astravoy.net/genshin/pull-income" target="_blank" rel="noreferrer">
           AstraVoy
         </Anchor>
-        : эвентовые = примогемы / 160 + переплетающиеся судьбы, включая исследование, сюжет, ивенты и бездну, без Луны и БП.
+        : {t.model.dataIncomeNote}
       </Text>
       <Accordion variant="contained" radius="md">
         <Accordion.Item value="income">
-          <Accordion.Control>Бесплатные крутки по версиям</Accordion.Control>
+          <Accordion.Control>{t.model.incomeTitle}</Accordion.Control>
           <Accordion.Panel>
             <Table.ScrollContainer minWidth={360} mah={320}>
               <Table striped withRowBorders={false} verticalSpacing={2} fz="xs">
                 <Table.Thead>
                   <Table.Tr>
-                    <Table.Th>Версия</Table.Th>
-                    <Table.Th>Начало</Table.Th>
-                    <Table.Th ta="right">Эвентовые</Table.Th>
-                    <Table.Th ta="right">Стандартные</Table.Th>
+                    <Table.Th>{t.model.colVersion}</Table.Th>
+                    <Table.Th>{t.model.colStart}</Table.Th>
+                    <Table.Th ta="right">{t.model.colEvent}</Table.Th>
+                    <Table.Th ta="right">{t.model.colStandard}</Table.Th>
                     <Table.Th />
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
                   {genshinConfig.versions.map((v) => (
-                    <Table.Tr key={v.version} title={v.note}>
+                    <Table.Tr key={v.version} title={v.note?.[lang]}>
                       <Table.Td>{v.version}</Table.Td>
-                      <Table.Td>{formatDate(v.start)}</Table.Td>
+                      <Table.Td>{fmt.date(v.start)}</Table.Td>
                       <Table.Td ta="right">{v.eventFates}</Table.Td>
                       <Table.Td ta="right">{v.standardFates}</Table.Td>
-                      <Table.Td c="dimmed">{v.note}</Table.Td>
+                      <Table.Td c="dimmed">{v.note?.[lang]}</Table.Td>
                     </Table.Tr>
                   ))}
                 </Table.Tbody>
@@ -279,10 +258,10 @@ function DataPanel() {
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item value="gifts">
-          <Accordion.Control>Бесплатные персонажи</Accordion.Control>
+          <Accordion.Control>{t.model.giftsTitle}</Accordion.Control>
           <Accordion.Panel>
             <Text size="xs" c="dimmed" mb="xs">
-              Постоянные источники достаются любому игроку, временные — только тем, кто уже играл. «На выбор» считается как равный шанс каждого варианта.
+              {t.model.giftsHint}
             </Text>
             <Stack gap={6}>
               {[...genshinConfig.gifts]
@@ -290,11 +269,11 @@ function DataPanel() {
                 .map((g, i) => (
                   <div key={i}>
                     <Text size="xs" fw={700}>
-                      {formatDate(g.date)} · {g.note} {g.permanent ? '· постоянно' : ''}
+                      {fmt.date(g.date)} · {g.note[lang]} {g.permanent ? `· ${t.model.permanent}` : ''}
                     </Text>
                     <Text size="xs" c="dimmed">
-                      {g.options.length > 1 ? 'на выбор: ' : ''}
-                      {g.options.map(itemName).join(', ')}
+                      {g.options.length > 1 ? t.model.choose : ''}
+                      {g.options.map(nameOf).join(', ')}
                     </Text>
                   </div>
                 ))}

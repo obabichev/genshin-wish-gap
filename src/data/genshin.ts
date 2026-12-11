@@ -1,7 +1,7 @@
 // Hand-maintained Genshin Impact facts that are not part of the paimon.moe data.
 // Update `versions` (and, rarely, the other lists) after each patch.
 import paimon from './generated/paimon.json';
-import type { GameConfig, GameData, VersionIncome } from '../model/types';
+import type { GameConfig, GameData, Localized, VersionIncome } from '../model/types';
 
 export const gameData = paimon as GameData & { latestVersion: string; generatedAt: string; source: string };
 
@@ -16,7 +16,7 @@ export interface Income {
   event: number;
   /** Acquaint Fates. */
   standard: number;
-  note?: string;
+  note?: Localized;
 }
 
 /** Acquaint Fates per version where no per-version tally is available. */
@@ -83,15 +83,15 @@ export const INCOME: Record<string, Income> = {
   '6.6': { event: 68, standard: 12 },
   '6.7': { event: 83, standard: 16 },
   '7.0': { event: 102, standard: 20 },
-  '7.1': { event: 89, standard: 12, note: 'оценка' },
-  '7.2': { event: 90, standard: 16, note: 'оценка' },
+  '7.1': { event: 89, standard: 12, note: { en: 'estimate', ru: 'оценка' } },
+  '7.2': { event: 90, standard: 16, note: { en: 'estimate', ru: 'оценка' } },
 };
 
 /** Fallback for a version without an INCOME line: average of the last 4 known versions. */
 function fallbackIncome(): Income {
   const last = Object.values(INCOME).slice(-4);
   const avg = (f: (i: Income) => number) => Math.round(last.reduce((a, i) => a + f(i), 0) / last.length);
-  return { event: avg((i) => i.event), standard: avg((i) => i.standard), note: 'нет данных, среднее последних версий' };
+  return { event: avg((i) => i.event), standard: avg((i) => i.standard), note: { en: 'no data, average of recent versions', ru: 'нет данных, среднее последних версий' } };
 }
 
 export const versions: VersionIncome[] = Object.entries(versionStarts)
@@ -156,70 +156,70 @@ export const genshinConfig: GameConfig = {
   ],
   launchPool4: ['barbara', 'beidou', 'bennett', 'chongyun', 'fischl', 'ningguang', 'razor', 'sucrose', 'xiangling', 'xingqiu', 'noelle'],
   gifts: [
-    { date: '2020-09-28', options: ['amber'], permanent: true, note: 'Пролог' },
-    { date: '2020-09-28', options: ['kaeya'], permanent: true, note: 'Пролог' },
-    { date: '2020-09-28', options: ['lisa'], permanent: true, note: 'Пролог' },
-    { date: '2020-09-28', options: ['noelle'], permanent: true, note: 'Молитва новичка' },
-    { date: '2020-09-28', options: ['barbara'], permanent: true, note: 'Бесплатно для всех' },
-    { date: '2020-09-28', options: ['xiangling'], permanent: true, note: 'Витая бездна 1-3' },
-    { date: '2020-11-27', options: ['fischl'], permanent: false, note: 'Ивент «Невоссоединённые звёзды» (1.1)' },
-    { date: '2021-09-01', options: ['aloy'], permanent: false, note: 'Подарок 2.1–2.2' },
+    { date: '2020-09-28', options: ['amber'], permanent: true, note: { en: 'Prologue', ru: 'Пролог' } },
+    { date: '2020-09-28', options: ['kaeya'], permanent: true, note: { en: 'Prologue', ru: 'Пролог' } },
+    { date: '2020-09-28', options: ['lisa'], permanent: true, note: { en: 'Prologue', ru: 'Пролог' } },
+    { date: '2020-09-28', options: ['noelle'], permanent: true, note: { en: 'Beginners’ Wish', ru: 'Молитва новичка' } },
+    { date: '2020-09-28', options: ['barbara'], permanent: true, note: { en: 'Free for everyone', ru: 'Бесплатно для всех' } },
+    { date: '2020-09-28', options: ['xiangling'], permanent: true, note: { en: 'Spiral Abyss 1-3', ru: 'Витая бездна 1-3' } },
+    { date: '2020-11-27', options: ['fischl'], permanent: false, note: { en: 'Unreconciled Stars event (1.1)', ru: 'Ивент «Невоссоединённые звёзды» (1.1)' } },
+    { date: '2021-09-01', options: ['aloy'], permanent: false, note: { en: 'Gift in 2.1–2.2', ru: 'Подарок 2.1–2.2' } },
     // Lantern Rite "choose a Liyue 4★". Only the 5.3 list is confirmed; the others are approximate.
     {
       date: '2022-01-21',
       options: ['xiangling', 'xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin'],
       permanent: false,
-      note: 'Праздник морских фонарей 2.4 (состав примерный)',
+      note: { en: 'Lantern Rite 2.4 (approximate list)', ru: 'Праздник морских фонарей 2.4 (состав примерный)' },
     },
     {
       date: '2023-01-18',
       options: ['xiangling', 'xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin'],
       permanent: false,
-      note: 'Праздник морских фонарей 3.4 (состав примерный)',
+      note: { en: 'Lantern Rite 3.4 (approximate list)', ru: 'Праздник морских фонарей 3.4 (состав примерный)' },
     },
     {
       date: '2024-02-02',
       options: ['xiangling', 'xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin', 'yaoyao'],
       permanent: false,
-      note: 'Праздник морских фонарей 4.4 (состав примерный)',
+      note: { en: 'Lantern Rite 4.4 (approximate list)', ru: 'Праздник морских фонарей 4.4 (состав примерный)' },
     },
     {
       date: '2025-01-24',
       options: ['xingqiu', 'gaming', 'beidou', 'chongyun', 'lan_yan', 'ningguang'],
       permanent: false,
-      note: 'Праздник морских фонарей 5.3',
+      note: { en: 'Lantern Rite 5.3', ru: 'Праздник морских фонарей 5.3' },
     },
     {
       date: '2026-01-30',
       options: ['xingqiu', 'beidou', 'ningguang', 'chongyun', 'xinyan', 'yanfei', 'yun_jin', 'yaoyao', 'gaming', 'lan_yan'],
       permanent: false,
-      note: 'Праздник морских фонарей 6.3 (состав примерный)',
+      note: { en: 'Lantern Rite 6.3 (approximate list)', ru: 'Праздник морских фонарей 6.3 (состав примерный)' },
     },
-    { date: '2024-08-28', options: ['kachina'], permanent: false, note: 'Ивент 5.0' },
+    { date: '2024-08-28', options: ['kachina'], permanent: false, note: { en: '5.0 event', ru: 'Ивент 5.0' } },
     // Anniversary selectors: one standard 5★ of choice (from the 4th anniversary on).
     {
       date: '2024-08-28',
       options: ['diluc', 'jean', 'keqing', 'mona', 'qiqi', 'tighnari', 'dehya'],
       permanent: false,
-      note: 'Годовщина 5.0: стандартный 5★ на выбор',
+      note: { en: 'Anniversary 5.0: standard 5★ of choice', ru: 'Годовщина 5.0: стандартный 5★ на выбор' },
     },
     {
       date: '2025-09-10',
       options: ['diluc', 'jean', 'keqing', 'mona', 'qiqi', 'tighnari', 'dehya', 'yumemizuki_mizuki'],
       permanent: false,
-      note: 'Годовщина 6.0: стандартный 5★ на выбор',
+      note: { en: 'Anniversary 6.0: standard 5★ of choice', ru: 'Годовщина 6.0: стандартный 5★ на выбор' },
     },
     {
       date: '2026-09-23',
       options: ['diluc', 'jean', 'keqing', 'mona', 'qiqi', 'tighnari', 'dehya', 'yumemizuki_mizuki'],
       permanent: false,
-      note: 'Годовщина 7.1: стандартный 5★ на выбор',
+      note: { en: 'Anniversary 7.1: standard 5★ of choice', ru: 'Годовщина 7.1: стандартный 5★ на выбор' },
     },
     {
       date: '2026-09-23',
       options: ['baizhu', 'tartaglia', 'nilou', 'varesa', 'chiori', 'clorinde'],
       permanent: false,
-      note: 'Годовщина 7.1: лимитный 5★ на выбор (за сюжетное задание)',
+      note: { en: 'Anniversary 7.1: limited 5★ of choice (Archon Quest reward)', ru: 'Годовщина 7.1: лимитный 5★ на выбор (за сюжетное задание)' },
     },
   ],
   freeItems: [

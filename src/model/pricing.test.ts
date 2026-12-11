@@ -22,7 +22,7 @@ describe('computePrices', () => {
   });
 
   it('makes a guaranteed copy free', () => {
-    const config = noIncome([{ date: '2020-01-05', options: ['lim5'], permanent: true, note: '' }]);
+    const config = noIncome([{ date: '2020-01-05', options: ['lim5'], permanent: true, note: { en: '', ru: '' } }]);
     const table = computePrices(makeData([]), config, makeSettings());
     expect(priceOf(table, 'lim5', 1)).toBe(0);
   });
@@ -37,7 +37,7 @@ describe('computePrices', () => {
 
   it('averages ownership over player cohorts in the "all" mode', () => {
     // Only players who were there on day 5 got the limited gift; cohorts start every 30 days.
-    const config = noIncome([{ date: '2020-01-05', options: ['lim5'], permanent: false, note: '' }]);
+    const config = noIncome([{ date: '2020-01-05', options: ['lim5'], permanent: false, note: { en: '', ru: '' } }]);
     const table = computePrices(makeData([]), config, makeSettings({ cohortMode: 'all', asOf: '2020-03-01' }));
     expect(table.items.get('lim5')!.atLeast[1]).toBeCloseTo(0.5, 9);
     expect(priceOf(table, 'lim5', 1)).toBeCloseTo(1, 9);

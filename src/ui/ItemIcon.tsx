@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { imageUrl, itemName, itemRarity } from './catalog';
+import { useL } from '../i18n';
+import { imageUrl, itemRarity } from './catalog';
 
 interface Props {
   id?: string;
@@ -10,9 +11,10 @@ interface Props {
 
 /** Inventory-style icon: rarity gradient background, image from paimon.moe, initials as offline fallback. */
 export function ItemIcon({ id, size = 56, badge }: Props) {
+  const { nameOf } = useL();
   const [failed, setFailed] = useState<string | null>(null);
   const rarity = itemRarity(id);
-  const name = itemName(id);
+  const name = nameOf(id);
   return (
     <div className={`item-icon rarity-${rarity || 0}`} style={{ width: size, height: size }} title={name}>
       {id && failed !== id ? (

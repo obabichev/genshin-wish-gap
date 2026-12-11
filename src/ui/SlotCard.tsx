@@ -1,9 +1,9 @@
 import { CloseButton, Group, SegmentedControl, Stack, Text, Tooltip } from '@mantine/core';
 import { useMemo } from 'react';
+import { useL } from '../i18n';
 import type { PriceTable, SquadSlot } from '../model/pricing';
 import { useStore } from '../state/store';
-import { characterById, characters, displayName, ELEMENTS, WEAPON_TYPES, weaponById, weapons } from './catalog';
-import { formatPrice } from './format';
+import { characterById, charactersFor, ELEMENT_COLORS, weaponById, weaponsFor } from './catalog';
 import { ItemFacts } from './ItemFacts';
 import { ItemIcon } from './ItemIcon';
 import { ItemPicker } from './ItemPicker';
@@ -20,16 +20,17 @@ interface Props {
 }
 
 export function SlotCard({ squadId, index, slot, table, cost }: Props) {
+  const { lang, t, fmt, name } = useL();
   const updateSlot = useStore((s) => s.updateSlot);
   const clearSlot = useStore((s) => s.clearSlot);
   const character = slot.characterId ? characterById.get(slot.characterId) : undefined;
   const weapon = slot.weaponId ? weaponById.get(slot.weaponId) : undefined;
-  const element = character?.element ? ELEMENTS[character.element] : undefined;
+  const elementColor = character?.element ? ELEMENT_COLORS[character.element] : undefined;
 
-  const weaponOptions = useMemo(
-    () => (character?.weapon ? weapons.filter((w) => w.type === character.weapon) : weapons),
-    [character?.weapon],
-  );
+  const weaponOptions = useMemo(() => {
+    const all = weaponsFor(lang);
+    return character?.weapon ? all.filter((w) => w.type === character.weapon) : all;
+  }, [character?.weapon, lang]);
 
   const setCharacter = (id: string | undefined) => {
     const next = id ? characterById.get(id) : undefined;
@@ -43,33 +44,33 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
         <ItemIcon id={slot.characterId} size={76} badge={character ? `C${slot.constellation}` : undefined} />
         <div className="slot-card__title">
           <Text fw={800} size="lg" lh={1.15} c="#fff" className="text-shadow">
-            {character ? displayName(character) : `Слот ${index + 1}`}
+            {character ? name(character) : t.slot.title(index + 1)}
           </Text>
           {character ? (
             <Group gap={6} mt={4}>
-              {element && (
-                <span className="element-chip" style={{ '--el': element.color } as React.CSSProperties}>
-                  {element.label}
+              {character.element && elementColor && (
+                <span className="element-chip" style={{ '--el': elementColor } as React.CSSProperties}>
+                  {t.elements[character.element]}
                 </span>
               )}
-              {character.weapon && <span className="muted-chip">{WEAPON_TYPES[character.weapon]}</span>}
+              {character.weapon && <span className="muted-chip">{t.weaponTypes[character.weapon]}</span>}
             </Group>
           ) : (
             <Text size="sm" c="rgba(255,255,255,0.7)">
-              Выберите персонажа
+              {t.slot.pickCharacter}
             </Text>
           )}
         </div>
         {(slot.characterId || slot.weaponId) && (
-          <CloseButton className="slot-card__clear" aria-label="Очистить слот" onClick={() => clearSlot(squadId, index)} />
+          <CloseButton className="slot-card__clear" aria-label={t.slot.clear} onClick={() => clearSlot(squadId, index)} />
         )}
       </div>
 
       <Stack gap="xs" p="sm">
         <ItemPicker
-          label="Персонаж"
-          placeholder="Поиск по имени"
-          items={characters}
+          label={t.slot.character}
+          placeholder={t.slot.searchName}
+          items={charactersFor(lang)}
           value={slot.characterId}
           onChange={setCharacter}
           table={table}
@@ -87,8 +88,8 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
           <ItemIcon id={slot.weaponId} size={44} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <ItemPicker
-              label="Оружие"
-              placeholder={character?.weapon ? WEAPON_TYPES[character.weapon] : 'Поиск по названию'}
+              label={t.slot.weapon}
+              placeholder={character?.weapon ? t.weaponTypes[character.weapon] : t.slot.searchName}
               items={weaponOptions}
               value={slot.weaponId}
               onChange={(id) => updateSlot(squadId, index, { weaponId: id, refinement: 1 })}
@@ -106,14 +107,14 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
         />
 
         <div className="slot-card__cost">
-          <CostPart label="Персонаж" value={cost.character} id={slot.characterId} copies={slot.constellation + 1} copiesLabel={`C${slot.constellation}`} table={table} />
-          <CostPart label="Оружие" value={cost.weapon} id={slot.weaponId} copies={slot.refinement} copiesLabel={`R${slot.refinement}`} table={table} />
+          <CostPart label={t.slot.character} value={cost.character} id={slot.characterId} copies={slot.constellation + 1} copiesLabel={`C${slot.constellation}`} table={table} />
+          <CostPart label={t.slot.weapon} value={cost.weapon} id={slot.weaponId} copies={slot.refinement} copiesLabel={`R${slot.refinement}`} table={table} />
           <div className="slot-card__total">
             <Text size="xs" c="dimmed">
-              Слот
+              {t.slot.slotTotal}
             </Text>
             <Text fw={800} c="gold.4">
-              {formatPrice(cost.total)}
+              {fmt.price(cost.total)}
             </Text>
           </div>
         </div>
@@ -123,12 +124,13 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
 }
 
 function CostPart(props: { label: string; value: number; id?: string; copies: number; copiesLabel: string; table: PriceTable }) {
+  const { fmt } = useL();
   const body = (
     <div className="slot-card__part">
       <Text size="xs" c="dimmed">
         {props.label}
       </Text>
-      <Text fw={700}>{props.id ? formatPrice(props.value) : '—'}</Text>
+      <Text fw={700}>{props.id ? fmt.price(props.value) : '—'}</Text>
     </div>
   );
   if (!props.id) return body;

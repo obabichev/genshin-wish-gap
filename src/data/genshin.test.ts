@@ -22,7 +22,7 @@ describe('genshin config', () => {
   });
 
   it('only offers standard 5★ characters in standard selectors that are in the pool by then', () => {
-    for (const gift of genshinConfig.gifts.filter((g) => g.note.includes('стандарт'))) {
+    for (const gift of genshinConfig.gifts.filter((g) => g.note.en.includes('standard 5★'))) {
       const pool = genshinConfig.standardChars5.filter((s) => s.from <= gift.date).map((s) => s.id);
       expect(gift.options.sort()).toEqual(pool.sort());
     }

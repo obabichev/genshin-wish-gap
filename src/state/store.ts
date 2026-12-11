@@ -2,6 +2,10 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { SquadSlot } from '../model/pricing';
 import type { ModelSettings } from '../model/types';
+import { en } from '../i18n/en';
+import type { Lang } from '../i18n/format';
+import { ru } from '../i18n/ru';
+import { translateDefaultName } from '../i18n/squadNames';
 import { newSquadsFrom } from './backup';
 import type { SharedSquad } from './share';
 
@@ -35,7 +39,12 @@ export const newSquad = (name: string, slots?: SquadSlot[]): Squad => ({
   slots: Array.from({ length: SLOTS_PER_SQUAD }, (_, i) => slots?.[i] ?? emptySlot()),
 });
 
+const dict = (lang: Lang) => (lang === 'ru' ? ru : en);
+
 interface State {
+  /** UI language; English by default. */
+  lang: Lang;
+  setLang: (lang: Lang) => void;
   squads: Squad[];
   activeId: string;
   settings: SettingsState;
@@ -52,11 +61,20 @@ interface State {
   importBackup: (squads: SharedSquad[], settings: Partial<SettingsState>) => number;
 }
 
-const first = newSquad('Мой отряд');
+const first = newSquad(en.squads.defaultName);
 
 export const useStore = create<State>()(
   persist(
     (set, get) => ({
+      lang: 'en',
+      setLang: (lang) =>
+        set((s) => ({
+          lang,
+          squads: s.squads.map((q) => {
+            const name = translateDefaultName(q.name, dict(s.lang), dict(lang));
+            return name === q.name ? q : { ...q, name };
+          }),
+        })),
       squads: [first],
       activeId: first.id,
       settings: DEFAULT_SETTINGS,
@@ -64,19 +82,19 @@ export const useStore = create<State>()(
       resetSettings: () => set({ settings: DEFAULT_SETTINGS }),
       setActive: (activeId) => set({ activeId }),
       addSquad: (squad) => {
-        const created = squad ?? newSquad(`Отряд ${get().squads.length + 1}`);
+        const created = squad ?? newSquad(dict(get().lang).squads.numbered(get().squads.length + 1));
         set((s) => ({ squads: [...s.squads, created], activeId: created.id }));
       },
       duplicateSquad: (id) => {
         const src = get().squads.find((q) => q.id === id);
         if (!src) return;
-        const copy = newSquad(`${src.name} (копия)`, structuredClone(src.slots));
+        const copy = newSquad(`${src.name}${dict(get().lang).squads.copySuffix}`, structuredClone(src.slots));
         set((s) => ({ squads: [...s.squads, copy], activeId: copy.id }));
       },
       removeSquad: (id) =>
         set((s) => {
           let squads = s.squads.filter((q) => q.id !== id);
-          if (!squads.length) squads = [newSquad('Мой отряд')];
+          if (!squads.length) squads = [newSquad(dict(s.lang).squads.defaultName)];
           const activeId = squads.some((q) => q.id === s.activeId) ? s.activeId : squads[0].id;
           return { squads, activeId };
         }),
@@ -88,7 +106,8 @@ export const useStore = create<State>()(
           ),
         })),
       importBackup: (incoming, settings) => {
-        const added = newSquadsFrom(get().squads, incoming).map((q) => newSquad(q.name || 'Отряд', q.slots));
+        const fallback = dict(get().lang).squads.untitled;
+        const added = newSquadsFrom(get().squads, incoming).map((q) => newSquad(q.name || fallback, q.slots));
         set((s) => ({
           squads: [...s.squads, ...added],
           activeId: added[0]?.id ?? s.activeId,

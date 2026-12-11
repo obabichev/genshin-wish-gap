@@ -1,14 +1,17 @@
 import { Button, FileButton, Group, Text } from '@mantine/core';
 import { IconDownload, IconUpload } from '@tabler/icons-react';
 import { useRef, useState } from 'react';
+import { useL } from '../i18n';
 import { backupFileName, makeBackup, parseBackup } from '../state/backup';
 import { useStore } from '../state/store';
-import { plural } from './format';
+
+type Message = { kind: 'saved' | 'added'; n: number } | { kind: 'nothingNew' | 'invalid' };
 
 /** Saves all squads and settings to a JSON file and loads them back (e.g. in another browser). */
 export function BackupControls() {
+  const { t } = useL();
   const importBackup = useStore((s) => s.importBackup);
-  const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null);
+  const [message, setMessage] = useState<Message | null>(null);
   const resetRef = useRef<() => void>(null);
 
   const download = () => {
@@ -19,7 +22,7 @@ export function BackupControls() {
     a.download = backupFileName();
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMessage({ text: `Сохранено отрядов: ${squads.length}` });
+    setMessage({ kind: 'saved', n: squads.length });
   };
 
   const upload = async (file: File | null) => {
@@ -27,33 +30,38 @@ export function BackupControls() {
     resetRef.current?.(); // allow picking the same file again
     const parsed = parseBackup(await file.text());
     if (!parsed) {
-      setMessage({ text: 'Это не файл с отрядами калькулятора', error: true });
+      setMessage({ kind: 'invalid' });
       return;
     }
     const added = importBackup(parsed.squads, parsed.settings);
-    setMessage({
-      text: added
-        ? `Добавлено ${added} ${plural(added, 'отряд', 'отряда', 'отрядов')}, настройки модели загружены`
-        : 'Новых отрядов нет, настройки модели загружены',
-    });
+    setMessage(added ? { kind: 'added', n: added } : { kind: 'nothingNew' });
   };
+
+  // The message is stored as data, so it follows a language switch.
+  const text = !message
+    ? t.backup.hint
+    : message.kind === 'saved'
+      ? t.backup.saved(message.n)
+      : message.kind === 'added'
+        ? t.backup.added(message.n)
+        : t.backup[message.kind];
 
   return (
     <div className="backup-controls">
       <Group gap="xs" grow>
         <Button size="compact-sm" variant="light" leftSection={<IconDownload size={14} />} onClick={download}>
-          Экспорт
+          {t.backup.export}
         </Button>
         <FileButton onChange={upload} accept="application/json,.json" resetRef={resetRef}>
           {(props) => (
             <Button size="compact-sm" variant="light" leftSection={<IconUpload size={14} />} {...props}>
-              Импорт
+              {t.backup.import}
             </Button>
           )}
         </FileButton>
       </Group>
-      <Text size="xs" c={message?.error ? 'red.4' : 'dimmed'} mt={6}>
-        {message?.text ?? 'Файл с отрядами и настройками — чтобы перенести их в другой браузер.'}
+      <Text size="xs" c={message?.kind === 'invalid' ? 'red.4' : 'dimmed'} mt={6}>
+        {text}
       </Text>
     </div>
   );

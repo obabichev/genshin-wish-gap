@@ -1,24 +1,18 @@
 import { gameData } from '../data/genshin';
+import type { Lang } from '../i18n/format';
 import type { Character, Weapon } from '../model/types';
-
-export const characters = [...gameData.characters].sort(
-  (a, b) => b.rarity - a.rarity || displayName(a).localeCompare(displayName(b), 'ru'),
-);
-export const weapons = [...gameData.weapons]
-  .filter((w) => w.rarity >= 3)
-  .sort((a, b) => b.rarity - a.rarity || displayName(a).localeCompare(displayName(b), 'ru'));
 
 export const characterById = new Map(gameData.characters.map((c) => [c.id, c]));
 export const weaponById = new Map(gameData.weapons.map((w) => [w.id, w]));
 
-export function displayName(item: Pick<Character | Weapon, 'name' | 'nameRu'>): string {
-  return item.nameRu ?? item.name;
+export function displayName(item: Pick<Character | Weapon, 'name' | 'nameRu'>, lang: Lang): string {
+  return lang === 'ru' ? (item.nameRu ?? item.name) : item.name;
 }
 
-export function itemName(id: string | undefined): string {
+export function itemName(id: string | undefined, lang: Lang): string {
   if (!id) return '';
   const item = characterById.get(id) ?? weaponById.get(id);
-  return item ? displayName(item) : id;
+  return item ? displayName(item, lang) : id;
 }
 
 export function itemRarity(id: string | undefined): number {
@@ -26,22 +20,36 @@ export function itemRarity(id: string | undefined): number {
   return (characterById.get(id) ?? weaponById.get(id))?.rarity ?? 0;
 }
 
-export const ELEMENTS: Record<string, { label: string; color: string }> = {
-  anemo: { label: 'Анемо', color: '#74c2a8' },
-  cryo: { label: 'Крио', color: '#9fd6e3' },
-  dendro: { label: 'Дендро', color: '#a5c83b' },
-  electro: { label: 'Электро', color: '#b08fe6' },
-  geo: { label: 'Гео', color: '#fab72e' },
-  hydro: { label: 'Гидро', color: '#4cc2f1' },
-  pyro: { label: 'Пиро', color: '#ef7938' },
+const sortItems = <T extends Character | Weapon>(items: T[], lang: Lang) =>
+  [...items].sort((a, b) => b.rarity - a.rarity || displayName(a, lang).localeCompare(displayName(b, lang), lang));
+
+const sorted = {
+  characters: new Map<Lang, Character[]>(),
+  weapons: new Map<Lang, Weapon[]>(),
 };
 
-export const WEAPON_TYPES: Record<string, string> = {
-  sword: 'Одноручный меч',
-  claymore: 'Двуручный меч',
-  polearm: 'Древковое оружие',
-  bow: 'Лук',
-  catalyst: 'Катализатор',
+/** Characters sorted by rarity, then by name in the given language. */
+export function charactersFor(lang: Lang): Character[] {
+  let list = sorted.characters.get(lang);
+  if (!list) sorted.characters.set(lang, (list = sortItems(gameData.characters, lang)));
+  return list;
+}
+
+/** Weapons of 3★ and above, sorted by rarity, then by name in the given language. */
+export function weaponsFor(lang: Lang): Weapon[] {
+  let list = sorted.weapons.get(lang);
+  if (!list) sorted.weapons.set(lang, (list = sortItems(gameData.weapons.filter((w) => w.rarity >= 3), lang)));
+  return list;
+}
+
+export const ELEMENT_COLORS: Record<string, string> = {
+  anemo: '#74c2a8',
+  cryo: '#9fd6e3',
+  dendro: '#a5c83b',
+  electro: '#b08fe6',
+  geo: '#fab72e',
+  hydro: '#4cc2f1',
+  pyro: '#ef7938',
 };
 
 const IMAGE_BASE = 'https://paimon.moe/images';

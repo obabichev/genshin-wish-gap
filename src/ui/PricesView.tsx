@@ -1,16 +1,18 @@
 import { Group, SegmentedControl, Select, Table, Text, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { useMemo, useState } from 'react';
+import { useL } from '../i18n';
 import { priceOf, type PriceTable } from '../model/pricing';
-import { characters, displayName, ELEMENTS, WEAPON_TYPES, weapons } from './catalog';
-import { formatCopies, formatPercent, formatPrice, unit } from './format';
+import { charactersFor, ELEMENT_COLORS, weaponsFor } from './catalog';
 import { ItemIcon } from './ItemIcon';
 import { Stars } from './Stars';
 
 type Kind = 'character' | 'weapon';
 type Sort = 'price-desc' | 'price-asc' | 'name' | 'banners';
+const SORTS: Sort[] = ['price-desc', 'price-asc', 'banners', 'name'];
 
 export function PricesView({ table }: { table: PriceTable }) {
+  const { lang, t, fmt, name } = useL();
   const [kind, setKind] = useState<Kind>('character');
   const [rarity, setRarity] = useState('all');
   const [query, setQuery] = useState('');
@@ -21,10 +23,10 @@ export function PricesView({ table }: { table: PriceTable }) {
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const source = kind === 'character' ? characters : weapons.filter((w) => w.rarity >= 4);
+    const source = kind === 'character' ? charactersFor(lang) : weaponsFor(lang).filter((w) => w.rarity >= 4);
     const list = source
       .filter((it) => rarity === 'all' || String(it.rarity) === rarity)
-      .filter((it) => !q || `${displayName(it)} ${it.name}`.toLowerCase().includes(q))
+      .filter((it) => !q || `${it.name} ${it.nameRu ?? ''}`.toLowerCase().includes(q))
       .map((it) => ({
         it,
         info: table.items.get(it.id)!,
@@ -32,7 +34,7 @@ export function PricesView({ table }: { table: PriceTable }) {
         max: priceOf(table, it.id, maxCopies),
       }))
       .filter((r) => r.info);
-    const byName = (a: (typeof list)[number], b: (typeof list)[number]) => displayName(a.it).localeCompare(displayName(b.it), 'ru');
+    const byName = (a: (typeof list)[number], b: (typeof list)[number]) => name(a.it).localeCompare(name(b.it), lang);
     list.sort((a, b) => {
       if (sort === 'name') return byName(a, b);
       if (sort === 'banners') return b.info.featuredCount - a.info.featuredCount || byName(a, b);
@@ -40,9 +42,9 @@ export function PricesView({ table }: { table: PriceTable }) {
       return d || b.max - a.max || byName(a, b);
     });
     return list;
-  }, [kind, rarity, query, sort, table, maxCopies]);
+  }, [kind, rarity, query, sort, table, maxCopies, lang, name]);
 
-  const u = unit(table.settings.priceModel);
+  const unit = t.units[table.settings.priceModel];
 
   return (
     <div className="gi-panel">
@@ -52,15 +54,15 @@ export function PricesView({ table }: { table: PriceTable }) {
             value={kind}
             onChange={(v) => setKind(v as Kind)}
             data={[
-              { value: 'character', label: 'Персонажи' },
-              { value: 'weapon', label: 'Оружие' },
+              { value: 'character', label: t.prices.characters },
+              { value: 'weapon', label: t.prices.weapons },
             ]}
           />
           <SegmentedControl
             value={rarity}
             onChange={setRarity}
             data={[
-              { value: 'all', label: 'Все' },
+              { value: 'all', label: t.prices.all },
               { value: '5', label: '5★' },
               { value: '4', label: '4★' },
             ]}
@@ -68,23 +70,18 @@ export function PricesView({ table }: { table: PriceTable }) {
         </Group>
         <Group gap="sm">
           <TextInput
-            placeholder="Поиск"
+            placeholder={t.prices.search}
             leftSection={<IconSearch size={16} />}
             value={query}
             onChange={(e) => setQuery(e.currentTarget.value)}
             w={200}
           />
           <Select
-            w={190}
+            w={200}
             value={sort}
             onChange={(v) => setSort((v as Sort) ?? 'price-desc')}
             allowDeselect={false}
-            data={[
-              { value: 'price-desc', label: 'Сначала дорогие' },
-              { value: 'price-asc', label: 'Сначала дешёвые' },
-              { value: 'banners', label: 'Больше баннеров' },
-              { value: 'name', label: 'По имени' },
-            ]}
+            data={SORTS.map((s) => ({ value: s, label: t.prices.sort[s] }))}
           />
         </Group>
       </Group>
@@ -93,24 +90,24 @@ export function PricesView({ table }: { table: PriceTable }) {
         <Table highlightOnHover verticalSpacing={6} className="prices-table">
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>{kind === 'character' ? 'Персонаж' : 'Оружие'}</Table.Th>
-              <Table.Th>{kind === 'character' ? 'Элемент' : 'Тип'}</Table.Th>
-              <Table.Th ta="right">Баннеров</Table.Th>
-              <Table.Th>Последний</Table.Th>
-              <Table.Th ta="right">Копий в среднем</Table.Th>
-              <Table.Th ta="right">Есть у игроков</Table.Th>
+              <Table.Th>{kind === 'character' ? t.prices.colCharacter : t.prices.colWeapon}</Table.Th>
+              <Table.Th>{kind === 'character' ? t.prices.colElement : t.prices.colType}</Table.Th>
+              <Table.Th ta="right">{t.prices.colBanners}</Table.Th>
+              <Table.Th>{t.prices.colLast}</Table.Th>
+              <Table.Th ta="right">{t.prices.colCopies}</Table.Th>
+              <Table.Th ta="right">{t.prices.colOwned}</Table.Th>
               <Table.Th ta="right">
-                {minLabel}, {u}
+                {minLabel}, {unit}
               </Table.Th>
               <Table.Th ta="right">
-                {maxLabel}, {u}
+                {maxLabel}, {unit}
               </Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
             {rows.map(({ it, info, min, max }) => {
-              const element = 'element' in it && it.element ? ELEMENTS[it.element] : undefined;
-              const type = 'type' in it && it.type ? WEAPON_TYPES[it.type] : undefined;
+              const element = 'element' in it ? it.element : null;
+              const type = 'type' in it ? it.type : null;
               return (
                 <Table.Tr key={it.id}>
                   <Table.Td>
@@ -118,36 +115,36 @@ export function PricesView({ table }: { table: PriceTable }) {
                       <ItemIcon id={it.id} size={36} />
                       <div>
                         <Text size="sm" fw={700}>
-                          {displayName(it)}
+                          {name(it)}
                         </Text>
                         <Stars count={it.rarity} />
                       </div>
                     </Group>
                   </Table.Td>
                   <Table.Td>
-                    {element ? (
-                      <span className="element-chip" style={{ '--el': element.color } as React.CSSProperties}>
-                        {element.label}
+                    {element && ELEMENT_COLORS[element] ? (
+                      <span className="element-chip" style={{ '--el': ELEMENT_COLORS[element] } as React.CSSProperties}>
+                        {t.elements[element]}
                       </span>
                     ) : (
                       <Text size="sm" c="dimmed">
-                        {type}
+                        {type ? t.weaponTypes[type] : ''}
                       </Text>
                     )}
                   </Table.Td>
-                  <Table.Td ta="right">{info.featuredCount || (info.standard ? 'станд.' : '—')}</Table.Td>
+                  <Table.Td ta="right">{info.featuredCount || (info.standard ? t.prices.std : '—')}</Table.Td>
                   <Table.Td>
                     <Text size="sm" c="dimmed">
-                      {info.lastFeatured?.version ?? (info.status === 'free' ? 'бесплатно' : '—')}
+                      {info.lastFeatured?.version ?? (info.status === 'free' ? t.prices.free : '—')}
                     </Text>
                   </Table.Td>
-                  <Table.Td ta="right">{formatCopies(info.expected)}</Table.Td>
-                  <Table.Td ta="right">{formatPercent(info.atLeast[1])}</Table.Td>
+                  <Table.Td ta="right">{fmt.copies(info.expected)}</Table.Td>
+                  <Table.Td ta="right">{fmt.percent(info.atLeast[1])}</Table.Td>
                   <Table.Td ta="right" fw={800} c="gold.4">
-                    {formatPrice(min)}
+                    {fmt.price(min)}
                   </Table.Td>
                   <Table.Td ta="right" c="dimmed">
-                    {formatPrice(max)}
+                    {fmt.price(max)}
                   </Table.Td>
                 </Table.Tr>
               );
@@ -157,7 +154,7 @@ export function PricesView({ table }: { table: PriceTable }) {
       </Table.ScrollContainer>
       {!rows.length && (
         <Text c="dimmed" ta="center" py="xl">
-          Ничего не найдено
+          {t.prices.nothingFound}
         </Text>
       )}
     </div>
