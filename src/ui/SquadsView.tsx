@@ -16,11 +16,32 @@ export function SquadsView({ table }: { table: PriceTable }) {
   const activeId = useStore((s) => s.activeId);
   const active = squads.find((q) => q.id === activeId) ?? squads[0];
   const costs = useMemo(() => new Map(squads.map((q) => [q.id, squadCost(table, q.slots)])), [squads, table]);
+  if (!active) return <NoSquads />;
 
   return (
     <div className="squads-layout">
       <SquadList squads={squads} activeId={active.id} costs={costs} table={table} />
       <SquadEditor squad={active} table={table} cost={costs.get(active.id)!} />
+    </div>
+  );
+}
+
+function NoSquads() {
+  const { t } = useL();
+  const addSquad = useStore((s) => s.addSquad);
+  return (
+    <div className="gi-panel no-squads">
+      <Text c="dimmed" mb="md">
+        {t.squads.empty}
+      </Text>
+      <Group justify="center" gap="sm">
+        <Button radius="xl" leftSection={<IconPlus size={16} />} onClick={() => addSquad()}>
+          {t.squads.create}
+        </Button>
+      </Group>
+      <div className="no-squads__backup">
+        <BackupControls />
+      </div>
     </div>
   );
 }

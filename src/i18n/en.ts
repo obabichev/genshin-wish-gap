@@ -3,7 +3,7 @@ export const en = {
   app: {
     title: 'Squad Cost',
     subtitle: 'Genshin Impact · how many wishes a squad is worth, judging by how many copies of each item the game has handed out',
-    tabs: { squads: 'Squads', prices: 'Prices', model: 'Model' },
+    tabs: { home: 'Home', squads: 'Squads', prices: 'Prices', model: 'Model' },
     badgeModel: { wishes: 'price in wishes', logp: 'rarity, bits', inverse: 'inverse weight, pts' },
     budget: { 0: 'F2P', 24: 'Welkin', 32: 'Welkin + BP' } as Record<number, string>,
     extraPulls: (n: number) => `+${n} pulls`,
@@ -22,6 +22,8 @@ export const en = {
     copySuffix: ' (copy)',
     fromLink: 'Shared squad',
     namePlaceholder: 'Squad name',
+    empty: 'No squads yet. Pick four characters and their weapons to see what the squad costs.',
+    create: 'Create a squad',
     share: 'Share',
     linkCopied: 'Link copied',
     duplicate: 'Duplicate',
@@ -134,6 +136,46 @@ export const en = {
     seasonPool: (n: number) => `Pool of season ${n}: `,
     seasonAdded: (n: number) => `Added in season ${n}: `,
     seasonPending: 'not counted: ends after the chosen version',
+  },
+  home: {
+    title: 'What does a squad cost?',
+    intro:
+      'This calculator prices a Genshin Impact squad in wishes: how many wishes an average player would still need to build it. The more copies of a character or weapon the game has already handed out to players, the cheaper it is.',
+    scale: (perVersion: string, perCopy: string) =>
+      `For scale: a free-to-play player's income is ≈ ${perVersion} per version (6 weeks), and one copy of a limited 5★ character on its banner is ≈ ${perCopy}.`,
+    mySquads: (n: number) => `My squads (${n})`,
+    buildSquad: 'Build your squad',
+    factorsTitle: 'What changes the price',
+    factors: [
+      {
+        title: 'How many players have it',
+        text: 'A copy most players already own costs almost nothing; a copy nobody owns costs the full price. Old 4★ are nearly free, new limited 5★ are expensive.',
+      },
+      {
+        title: 'Reruns',
+        text: 'Every rerun hands out more copies, so the character gets cheaper. A limited 5★ that ran once long ago costs more than one that came back several times.',
+      },
+      {
+        title: 'Constellations and refinements',
+        text: 'C6 takes 7 copies and R5 takes 5. Hardly anyone gets extra copies for free, so each one costs nearly the full price.',
+      },
+      {
+        title: 'Standard 5★',
+        text: 'They drop when you lose a 50/50 and on the standard banner, so many players own them and they cost less than limited ones.',
+      },
+      {
+        title: 'Freebies',
+        text: 'Free characters, selectors and free constellations for daily commissions make whoever was given away cheaper.',
+      },
+      {
+        title: 'Game version',
+        text: 'Prices are for a game version: players keep saving wishes, so everything gets cheaper over time. The latest version is used unless you pick another one.',
+      },
+    ],
+    sameForAll: 'The price is the same for everyone and does not depend on your own account. Details and settings are on the Model tab.',
+    examplesTitle: 'Example squads',
+    examplesHint: (version: string) => `From cheap to expensive, priced as of ${version} with the current settings.`,
+    copyExample: 'Copy to my squads',
   },
   backup: {
     export: 'Export',

@@ -3,6 +3,8 @@ import type { PriceModel } from '../model/types';
 export type Lang = 'en' | 'ru';
 
 const LOCALE: Record<Lang, string> = { en: 'en-US', ru: 'ru-RU' };
+/** Roughly more than everyone who has ever played. */
+const MORE_THAN_ALL_PLAYERS = 1e8;
 
 export interface Formatters {
   lang: Lang;
@@ -131,6 +133,8 @@ export function makeFormatters(lang: Lang): Formatters {
       if (!Number.isFinite(bits)) return lang === 'ru' ? 'ни у кого' : 'no players';
       const n = 2 ** bits;
       if (n < 1.05) return lang === 'ru' ? 'почти у всех игроков' : 'almost all players';
+      // Rarer than one in all the game's players: the exact number stops meaning anything.
+      if (n > MORE_THAN_ALL_PLAYERS) return lang === 'ru' ? 'практически ни у кого' : 'virtually no players';
       return lang === 'ru' ? `у 1 из ${count(n)} игроков` : `1 in ${count(n)} players`;
     },
   };

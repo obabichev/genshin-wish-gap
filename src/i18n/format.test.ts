@@ -64,6 +64,10 @@ describe('formatters', () => {
     expect(ru.oneIn(0)).toBe('почти у всех игроков');
     expect(en.oneIn(Math.log2(171))).toBe('1 in 171 players');
     expect(ru.oneIn(Math.log2(171))).toBe('у 1 из 171 игроков');
+    // More than there are players: the number stops meaning anything.
+    expect(en.oneIn(Math.log2(3e8))).toBe('virtually no players');
+    expect(ru.oneIn(Math.log2(3e8))).toBe('практически ни у кого');
+    expect(en.oneIn(Math.log2(5e7))).toBe('1 in 50M players');
   });
 
   it('uses Russian plural forms', () => {

@@ -67,8 +67,6 @@ interface State {
   importBackup: (squads: SharedSquad[], settings: Partial<SettingsState>) => number;
 }
 
-const first = newSquad(en.squads.defaultName);
-
 export const useStore = create<State>()(
   persist(
     (set, get) => ({
@@ -81,14 +79,17 @@ export const useStore = create<State>()(
             return name === q.name ? q : { ...q, name };
           }),
         })),
-      squads: [first],
-      activeId: first.id,
+      // New players start without squads; the home page offers to create one.
+      squads: [],
+      activeId: '',
       settings: DEFAULT_SETTINGS,
       setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
       resetSettings: () => set({ settings: DEFAULT_SETTINGS }),
       setActive: (activeId) => set({ activeId }),
       addSquad: (squad) => {
-        const created = squad ?? newSquad(dict(get().lang).squads.numbered(get().squads.length + 1));
+        const t = dict(get().lang).squads;
+        const count = get().squads.length;
+        const created = squad ?? newSquad(count ? t.numbered(count + 1) : t.defaultName);
         set((s) => ({ squads: [...s.squads, created], activeId: created.id }));
       },
       duplicateSquad: (id) => {
@@ -99,9 +100,8 @@ export const useStore = create<State>()(
       },
       removeSquad: (id) =>
         set((s) => {
-          let squads = s.squads.filter((q) => q.id !== id);
-          if (!squads.length) squads = [newSquad(dict(s.lang).squads.defaultName)];
-          const activeId = squads.some((q) => q.id === s.activeId) ? s.activeId : squads[0].id;
+          const squads = s.squads.filter((q) => q.id !== id);
+          const activeId = squads.some((q) => q.id === s.activeId) ? s.activeId : (squads[0]?.id ?? '');
           return { squads, activeId };
         }),
       renameSquad: (id, name) => set((s) => ({ squads: s.squads.map((q) => (q.id === id ? { ...q, name } : q)) })),

@@ -1,11 +1,12 @@
 import { Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text } from '@mantine/core';
-import { IconChartBar, IconSettings, IconUsersGroup } from '@tabler/icons-react';
+import { IconChartBar, IconHome, IconSettings, IconUsersGroup } from '@tabler/icons-react';
 import { useCallback, useEffect, useState } from 'react';
 import { dictionaries, useL, type Lang } from './i18n';
 import { decodeSquad } from './state/share';
 import { newSquad, useStore } from './state/store';
 import { usePrices } from './state/usePrices';
 import { useVersion } from './state/useVersion';
+import { HomeView } from './ui/HomeView';
 import { ModelView } from './ui/ModelView';
 import { PricesView } from './ui/PricesView';
 import { SquadsView } from './ui/SquadsView';
@@ -60,8 +61,11 @@ function LanguageSwitch() {
 
 export function App() {
   const { t } = useL();
-  const [tab, setTab] = useState<string | null>('squads');
-  const showSquads = useCallback(() => setTab('squads'), []);
+  const [tab, setTab] = useState<string | null>('home');
+  const showSquads = useCallback(() => {
+    setTab('squads');
+    window.scrollTo({ top: 0 });
+  }, []);
   useSharedSquadImport(showSquads);
   useDocumentLanguage();
   const { table, stale } = usePrices();
@@ -98,6 +102,9 @@ export function App() {
 
       <Tabs value={tab} onChange={setTab} variant="pills" radius="xl" keepMounted={false} className="app-tabs">
         <Tabs.List mb="md">
+          <Tabs.Tab value="home" leftSection={<IconHome size={16} />}>
+            {t.app.tabs.home}
+          </Tabs.Tab>
           <Tabs.Tab value="squads" leftSection={<IconUsersGroup size={16} />}>
             {t.app.tabs.squads}
           </Tabs.Tab>
@@ -108,6 +115,9 @@ export function App() {
             {t.app.tabs.model}
           </Tabs.Tab>
         </Tabs.List>
+        <Tabs.Panel value="home">
+          <HomeView table={table} onOpenSquads={showSquads} />
+        </Tabs.Panel>
         <Tabs.Panel value="squads">
           <SquadsView table={table} />
         </Tabs.Panel>
