@@ -1,6 +1,7 @@
 import { Button, FileButton, Group, Text } from '@mantine/core';
 import { IconDownload, IconUpload } from '@tabler/icons-react';
 import { useRef, useState } from 'react';
+import { track } from '../analytics';
 import { useL } from '../i18n';
 import { backupFileName, makeBackup, parseBackup } from '../state/backup';
 import { useStore } from '../state/store';
@@ -23,6 +24,7 @@ export function BackupControls() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setMessage({ kind: 'saved', n: squads.length });
+    track('backup-export', { squads: squads.length });
   };
 
   const upload = async (file: File | null) => {
@@ -31,10 +33,12 @@ export function BackupControls() {
     const parsed = parseBackup(await file.text());
     if (!parsed) {
       setMessage({ kind: 'invalid' });
+      track('backup-import', { result: 'invalid' });
       return;
     }
     const added = importBackup(parsed.squads, parsed.settings);
     setMessage(added ? { kind: 'added', n: added } : { kind: 'nothingNew' });
+    track('backup-import', { result: added ? 'added' : 'nothing-new' });
   };
 
   // The message is stored as data, so it follows a language switch.

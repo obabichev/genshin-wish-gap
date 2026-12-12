@@ -1,6 +1,7 @@
 import { Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text } from '@mantine/core';
 import { IconChartBar, IconHome, IconSettings, IconUsersGroup } from '@tabler/icons-react';
 import { useCallback, useEffect, useState } from 'react';
+import { analyticsEnabled, track, trackView } from './analytics';
 import { dictionaries, useL, type Lang } from './i18n';
 import { decodeSquad } from './state/share';
 import { newSquad, useStore } from './state/store';
@@ -22,6 +23,7 @@ function useSharedSquadImport(onImport: () => void) {
       if (shared) {
         const t = dictionaries[useStore.getState().lang];
         addSquad(newSquad(shared.name || t.squads.fromLink, shared.slots));
+        track('squad-from-link');
         onImport();
       }
       history.replaceState(null, '', location.pathname + location.search);
@@ -50,7 +52,10 @@ function LanguageSwitch() {
       radius="xl"
       aria-label={t.app.language}
       value={lang}
-      onChange={(v) => setLang(v as Lang)}
+      onChange={(v) => {
+        setLang(v as Lang);
+        track('language', { lang: v });
+      }}
       data={[
         { value: 'en', label: 'EN' },
         { value: 'ru', label: 'RU' },
@@ -67,6 +72,7 @@ export function App() {
     window.scrollTo({ top: 0 });
   }, []);
   useSharedSquadImport(showSquads);
+  useEffect(() => trackView(tab ?? 'home'), [tab]);
   useDocumentLanguage();
   const { table, stale } = usePrices();
   const asOf = useVersion();
@@ -129,7 +135,10 @@ export function App() {
         </Tabs.Panel>
       </Tabs>
 
-      <footer className="app-footer">{t.app.footer}</footer>
+      <footer className="app-footer">
+        {t.app.footer}
+        {analyticsEnabled && ` ${t.app.analyticsNote}`}
+      </footer>
     </div>
   );
 }

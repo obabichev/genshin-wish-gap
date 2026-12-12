@@ -1,6 +1,7 @@
 import { ActionIcon, Button, CopyButton, Group, SimpleGrid, Stack, Text, TextInput, Tooltip } from '@mantine/core';
 import { IconCheck, IconCopy, IconLink, IconPlus, IconTrash } from '@tabler/icons-react';
 import { useMemo } from 'react';
+import { track } from '../analytics';
 import { genshinConfig } from '../data/genshin';
 import { useL } from '../i18n';
 import { squadCost, type PriceTable } from '../model/pricing';
@@ -35,7 +36,14 @@ function NoSquads() {
         {t.squads.empty}
       </Text>
       <Group justify="center" gap="sm">
-        <Button radius="xl" leftSection={<IconPlus size={16} />} onClick={() => addSquad()}>
+        <Button
+          radius="xl"
+          leftSection={<IconPlus size={16} />}
+          onClick={() => {
+            addSquad();
+            track('squad-create', { from: 'empty' });
+          }}
+        >
           {t.squads.create}
         </Button>
       </Group>
@@ -68,7 +76,15 @@ function SquadList({
       <Group justify="space-between" mb="sm">
         <Text className="section-title">{t.squads.title}</Text>
         <Tooltip label={t.squads.newSquad}>
-          <ActionIcon variant="light" radius="xl" onClick={() => addSquad()} aria-label={t.squads.newSquad}>
+          <ActionIcon
+            variant="light"
+            radius="xl"
+            onClick={() => {
+              addSquad();
+              track('squad-create', { from: 'squads' });
+            }}
+            aria-label={t.squads.newSquad}
+          >
             <IconPlus size={18} />
           </ActionIcon>
         </Tooltip>
@@ -133,13 +149,20 @@ function SquadEditor({ squad, table, cost }: { squad: Squad; table: PriceTable; 
                   size="compact-sm"
                   variant="light"
                   leftSection={copied ? <IconCheck size={14} /> : <IconLink size={14} />}
-                  onClick={copy}
+                  onClick={() => {
+                    copy();
+                    track('share-link');
+                  }}
                 >
                   {copied ? t.squads.linkCopied : t.squads.share}
                 </Button>
               )}
             </CopyButton>
-            <Button size="compact-sm" variant="subtle" leftSection={<IconCopy size={14} />} onClick={() => duplicateSquad(squad.id)}>
+            <Button size="compact-sm" variant="subtle" leftSection={<IconCopy size={14} />} onClick={() => {
+                duplicateSquad(squad.id);
+                track('squad-duplicate');
+              }}
+            >
               {t.squads.duplicate}
             </Button>
             <Button size="compact-sm" variant="subtle" color="red" leftSection={<IconTrash size={14} />} onClick={() => removeSquad(squad.id)}>

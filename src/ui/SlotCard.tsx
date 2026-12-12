@@ -1,5 +1,6 @@
 import { CloseButton, Group, SegmentedControl, Stack, Text, Tooltip } from '@mantine/core';
 import { useMemo } from 'react';
+import { track } from '../analytics';
 import { useL } from '../i18n';
 import type { PriceTable, SquadSlot } from '../model/pricing';
 import { useStore } from '../state/store';
@@ -37,6 +38,7 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
     const next = id ? characterById.get(id) : undefined;
     const keepWeapon = weapon && next?.weapon && weapon.type === next.weapon;
     updateSlot(squadId, index, { characterId: id, constellation: 0, ...(keepWeapon ? {} : { weaponId: undefined, refinement: 1 }) });
+    if (id) track('character-pick', { id });
   };
 
   return (
@@ -86,7 +88,10 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
               placeholder={character?.weapon ? t.weaponTypes[character.weapon] : t.slot.searchName}
               items={weaponOptions}
               value={slot.weaponId}
-              onChange={(id) => updateSlot(squadId, index, { weaponId: id, refinement: 1 })}
+              onChange={(id) => {
+                updateSlot(squadId, index, { weaponId: id, refinement: 1 });
+                if (id) track('weapon-pick', { id });
+              }}
               table={table}
             />
           </div>

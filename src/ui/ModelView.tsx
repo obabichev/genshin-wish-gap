@@ -1,6 +1,7 @@
 import { Accordion, Anchor, Button, Group, NumberInput, SegmentedControl, Select, SimpleGrid, Slider, Stack, Table, Text } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { track, trackSetting } from '../analytics';
 import { gameData, genshinConfig } from '../data/genshin';
 import { useL } from '../i18n';
 import type { PriceTable } from '../model/pricing';
@@ -68,8 +69,16 @@ function SettingsPanel({ table }: { table: PriceTable }) {
   const version = useVersion();
   const range = `${fmt.date(version.range.start)} – ${fmt.date(version.range.end)}`;
   const settings = useStore((s) => s.settings);
-  const setSettings = useStore((s) => s.setSettings);
-  const resetSettings = useStore((s) => s.resetSettings);
+  const storeSettings = useStore((s) => s.setSettings);
+  const storeReset = useStore((s) => s.resetSettings);
+  const setSettings = (patch: Partial<typeof settings>) => {
+    storeSettings(patch);
+    for (const [name, value] of Object.entries(patch)) trackSetting(name, value);
+  };
+  const resetSettings = () => {
+    storeReset();
+    track('settings-reset');
+  };
   const budgetPreset = BUDGETS.includes(settings.extraPullsPerVersion) ? String(settings.extraPullsPerVersion) : 'custom';
 
   return (

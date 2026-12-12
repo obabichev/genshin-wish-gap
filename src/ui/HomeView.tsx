@@ -1,6 +1,7 @@
 import { Button, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { IconArrowRight, IconCalendar, IconCopy, IconGift, IconRepeat, IconStar, IconStars, IconUsers } from '@tabler/icons-react';
 import { useMemo } from 'react';
+import { track } from '../analytics';
 import { genshinConfig } from '../data/genshin';
 import { EXAMPLE_SQUADS, type ExampleSquad } from '../data/examples';
 import { useL } from '../i18n';
@@ -99,6 +100,7 @@ function ExampleRow(props: { squad: ExampleSquad; cost: SquadCost; table: PriceT
 
   const copy = () => {
     addSquad(newSquad(squad.name[lang], structuredClone(squad.slots)));
+    track('example-copy', { example: squad.id });
     onOpenSquads();
   };
 
@@ -151,7 +153,10 @@ export function MySquadsButton({ onOpenSquads }: { onOpenSquads: () => void }) {
       c="dark.9"
       rightSection={<IconArrowRight size={18} />}
       onClick={() => {
-        if (!count) addSquad();
+        if (!count) {
+          addSquad();
+          track('squad-create', { from: 'home' });
+        }
         onOpenSquads();
       }}
     >

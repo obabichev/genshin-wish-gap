@@ -10,8 +10,11 @@ import './styles.css';
 import { MantineProvider } from '@mantine/core';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { initAnalytics } from './analytics';
 import { App } from './App';
 import { theme } from './theme';
+
+initAnalytics();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
