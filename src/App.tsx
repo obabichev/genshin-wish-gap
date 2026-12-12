@@ -2,36 +2,39 @@ import { Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text } from '@mant
 import { IconChartBar, IconHome, IconSettings, IconUsersGroup } from '@tabler/icons-react';
 import { useCallback, useEffect, useState } from 'react';
 import { analyticsEnabled, track, trackView } from './analytics';
-import { dictionaries, useL, type Lang } from './i18n';
-import { decodeSquad } from './state/share';
-import { newSquad, useStore } from './state/store';
+import { useL, type Lang } from './i18n';
+import { decodeShareLink } from './state/share';
+import { useStore } from './state/store';
 import { usePrices } from './state/usePrices';
 import { useVersion } from './state/useVersion';
 import { HomeView } from './ui/HomeView';
 import { ModelView } from './ui/ModelView';
 import { PricesView } from './ui/PricesView';
+import { SharedSquadView } from './ui/SharedSquadView';
 import { SquadsView } from './ui/SquadsView';
 
-/** Imports a squad from a "#s=..." share link (on load or when the hash changes), then clears the hash. */
-function useSharedSquadImport(onImport: () => void) {
-  const addSquad = useStore((s) => s.addSquad);
+const readSharedLink = () => {
+  const match = location.hash.match(/^#s=([A-Za-z0-9_-]+)$/);
+  return match ? decodeShareLink(match[1]) : null;
+};
+
+/** The squad of a "#s=..." view-only link the page was opened with (back and forward included). */
+function useSharedLink() {
+  const [link, setLink] = useState(readSharedLink);
   useEffect(() => {
-    const importFromHash = () => {
-      const match = location.hash.match(/^#s=([A-Za-z0-9_-]+)$/);
-      if (!match) return;
-      const shared = decodeSquad(match[1]);
-      if (shared) {
-        const t = dictionaries[useStore.getState().lang];
-        addSquad(newSquad(shared.name || t.squads.fromLink, shared.slots));
-        track('squad-from-link');
-        onImport();
-      }
-      history.replaceState(null, '', location.pathname + location.search);
+    const update = () => setLink(readSharedLink());
+    window.addEventListener('hashchange', update);
+    window.addEventListener('popstate', update);
+    return () => {
+      window.removeEventListener('hashchange', update);
+      window.removeEventListener('popstate', update);
     };
-    importFromHash();
-    window.addEventListener('hashchange', importFromHash);
-    return () => window.removeEventListener('hashchange', importFromHash);
-  }, [addSquad, onImport]);
+  }, []);
+  const close = useCallback(() => {
+    history.pushState(null, '', location.pathname + location.search);
+    setLink(null);
+  }, []);
+  return { link, close };
 }
 
 /** Keeps <html lang> and the tab title in sync with the chosen language. */
@@ -71,8 +74,8 @@ export function App() {
     setTab('squads');
     window.scrollTo({ top: 0 });
   }, []);
-  useSharedSquadImport(showSquads);
-  useEffect(() => trackView(tab ?? 'home'), [tab]);
+  const shared = useSharedLink();
+  useEffect(() => trackView(shared.link ? 'shared' : (tab ?? 'home')), [tab, shared.link]);
   useDocumentLanguage();
   const { table, stale } = usePrices();
   const asOf = useVersion();
@@ -91,7 +94,7 @@ export function App() {
         </div>
         <Stack gap={8} align="flex-end" className="app-header__side">
           <LanguageSwitch />
-          <Group gap={6}>
+          <Group gap={6} display={shared.link ? 'none' : undefined}>
             {stale && <Loader size="xs" color="gold" />}
             <Badge variant="outline" color="gold">
               {t.app.badgeModel[s.priceModel]}
@@ -106,34 +109,49 @@ export function App() {
         </Stack>
       </header>
 
-      <Tabs value={tab} onChange={setTab} variant="pills" radius="xl" keepMounted={false} className="app-tabs">
-        <Tabs.List mb="md">
-          <Tabs.Tab value="home" leftSection={<IconHome size={16} />}>
-            {t.app.tabs.home}
-          </Tabs.Tab>
-          <Tabs.Tab value="squads" leftSection={<IconUsersGroup size={16} />}>
-            {t.app.tabs.squads}
-          </Tabs.Tab>
-          <Tabs.Tab value="prices" leftSection={<IconChartBar size={16} />}>
-            {t.app.tabs.prices}
-          </Tabs.Tab>
-          <Tabs.Tab value="model" leftSection={<IconSettings size={16} />}>
-            {t.app.tabs.model}
-          </Tabs.Tab>
-        </Tabs.List>
-        <Tabs.Panel value="home">
-          <HomeView table={table} onOpenSquads={showSquads} />
-        </Tabs.Panel>
-        <Tabs.Panel value="squads">
-          <SquadsView table={table} />
-        </Tabs.Panel>
-        <Tabs.Panel value="prices">
-          <PricesView table={table} />
-        </Tabs.Panel>
-        <Tabs.Panel value="model">
-          <ModelView table={table} />
-        </Tabs.Panel>
-      </Tabs>
+      {shared.link ? (
+        <SharedSquadView
+          link={shared.link}
+          onCopied={() => {
+            shared.close();
+            showSquads();
+          }}
+          onClose={() => {
+            shared.close();
+            setTab('home');
+            window.scrollTo({ top: 0 });
+          }}
+        />
+      ) : (
+        <Tabs value={tab} onChange={setTab} variant="pills" radius="xl" keepMounted={false} className="app-tabs">
+          <Tabs.List mb="md">
+            <Tabs.Tab value="home" leftSection={<IconHome size={16} />}>
+              {t.app.tabs.home}
+            </Tabs.Tab>
+            <Tabs.Tab value="squads" leftSection={<IconUsersGroup size={16} />}>
+              {t.app.tabs.squads}
+            </Tabs.Tab>
+            <Tabs.Tab value="prices" leftSection={<IconChartBar size={16} />}>
+              {t.app.tabs.prices}
+            </Tabs.Tab>
+            <Tabs.Tab value="model" leftSection={<IconSettings size={16} />}>
+              {t.app.tabs.model}
+            </Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value="home">
+            <HomeView table={table} onOpenSquads={showSquads} />
+          </Tabs.Panel>
+          <Tabs.Panel value="squads">
+            <SquadsView table={table} />
+          </Tabs.Panel>
+          <Tabs.Panel value="prices">
+            <PricesView table={table} />
+          </Tabs.Panel>
+          <Tabs.Panel value="model">
+            <ModelView table={table} />
+          </Tabs.Panel>
+        </Tabs>
+      )}
 
       <footer className="app-footer">
         {t.app.footer}

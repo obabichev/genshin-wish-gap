@@ -31,7 +31,7 @@ export function backupFileName(date = new Date()): string {
 const clampInt = (v: unknown, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(Number(v) || 0)));
 const clampNum = (v: unknown, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number(v) || 0));
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const isVersion = (v: unknown): v is string => typeof v === 'string' && /^\d+\.\d+$/.test(v);
+export const isVersion = (v: unknown): v is string => typeof v === 'string' && /^\d+\.\d+$/.test(v);
 
 function parseSlot(raw: unknown): SquadSlot {
   const s = isObject(raw) ? raw : {};
@@ -44,7 +44,7 @@ function parseSlot(raw: unknown): SquadSlot {
 }
 
 /** Keeps only known settings with valid values; numbers are clamped to their ranges. */
-function parseSettings(raw: unknown): Partial<SettingsState> {
+export function parseSettings(raw: unknown): Partial<SettingsState> {
   if (!isObject(raw)) return {};
   const out: Partial<SettingsState> = {};
   if (raw.version === '' || isVersion(raw.version)) out.version = raw.version as string;

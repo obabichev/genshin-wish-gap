@@ -1,5 +1,5 @@
 import { CloseButton, Group, SegmentedControl, Stack, Text, Tooltip } from '@mantine/core';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { track } from '../analytics';
 import { useL } from '../i18n';
 import type { PriceTable, SquadSlot } from '../model/pricing';
@@ -22,12 +22,11 @@ interface Props {
 }
 
 export function SlotCard({ squadId, index, slot, table, cost }: Props) {
-  const { lang, t, fmt, name } = useL();
+  const { lang, t } = useL();
   const updateSlot = useStore((s) => s.updateSlot);
   const clearSlot = useStore((s) => s.clearSlot);
   const character = slot.characterId ? characterById.get(slot.characterId) : undefined;
   const weapon = slot.weaponId ? weaponById.get(slot.weaponId) : undefined;
-  const elementColor = character?.element ? ELEMENT_COLORS[character.element] : undefined;
 
   const weaponOptions = useMemo(() => {
     const all = weaponsFor(lang);
@@ -43,34 +42,25 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
 
   return (
     <div className="gi-card slot-card">
-      <div className={`slot-card__hero rarity-bg-${character?.rarity ?? 0}`}>
-        <ItemIcon id={slot.characterId} size={76} badge={character ? `C${slot.constellation}` : undefined} />
-        <div className="slot-card__title">
-          <Text fw={800} size="lg" lh={1.15} c="#fff" className="text-shadow">
-            {character ? name(character) : t.slot.title(index + 1)}
-          </Text>
-          {character ? (
-            <Group gap={6} mt={4}>
-              {character.element && elementColor && (
-                <span className="element-chip" style={{ '--el': elementColor } as React.CSSProperties}>
-                  {t.elements[character.element]}
-                </span>
-              )}
-              {character.weapon && <span className="muted-chip">{t.weaponTypes[character.weapon]}</span>}
-            </Group>
-          ) : (
-            <Text size="sm" c="rgba(255,255,255,0.7)">
-              {t.slot.pickCharacter}
-            </Text>
-          )}
-        </div>
-        {(slot.characterId || slot.weaponId) && (
-          <CloseButton className="slot-card__clear" aria-label={t.slot.clear} onClick={() => clearSlot(squadId, index)} />
-        )}
-      </div>
+      <SlotHero
+        slot={slot}
+        emptyTitle={t.slot.title(index + 1)}
+        emptyHint={t.slot.pickCharacter}
+        action={
+          (slot.characterId || slot.weaponId) && (
+            <CloseButton className="slot-card__clear" aria-label={t.slot.clear} onClick={() => clearSlot(squadId, index)} />
+          )
+        }
+      />
 
       <Stack gap="xs" p="sm">
-        <CharacterPicker label={t.slot.character} placeholder={t.slot.searchName} value={slot.characterId} onChange={setCharacter} table={table} />
+        <CharacterPicker
+          label={t.slot.character}
+          placeholder={t.slot.searchName}
+          value={slot.characterId}
+          onChange={setCharacter}
+          table={table}
+        />
         <SegmentedControl
           size="xs"
           fullWidth
@@ -105,19 +95,85 @@ export function SlotCard({ squadId, index, slot, table, cost }: Props) {
           onChange={(v) => updateSlot(squadId, index, { refinement: Number(v) })}
         />
 
-        <div className="slot-card__cost">
-          <CostPart label={t.slot.character} value={cost.character} id={slot.characterId} copies={slot.constellation + 1} copiesLabel={`C${slot.constellation}`} table={table} />
-          <CostPart label={t.slot.weapon} value={cost.weapon} id={slot.weaponId} copies={slot.refinement} copiesLabel={`R${slot.refinement}`} table={table} />
-          <div className="slot-card__total">
-            <Text size="xs" c="dimmed">
-              {t.slot.slotTotal}
-            </Text>
-            <Text fw={800} c="gold.4">
-              {fmt.cost(cost.total, table.settings.priceModel).value}
-            </Text>
-          </div>
-        </div>
+        <SlotCost slot={slot} cost={cost} table={table} />
       </Stack>
+    </div>
+  );
+}
+
+/** Character portrait, name and element of a slot; `action` sits in the corner (e.g. a clear button). */
+export function SlotHero({
+  slot,
+  emptyTitle,
+  emptyHint,
+  action,
+}: {
+  slot: SquadSlot;
+  emptyTitle: string;
+  emptyHint?: string;
+  action?: ReactNode;
+}) {
+  const { t, name } = useL();
+  const character = slot.characterId ? characterById.get(slot.characterId) : undefined;
+  const elementColor = character?.element ? ELEMENT_COLORS[character.element] : undefined;
+  return (
+    <div className={`slot-card__hero rarity-bg-${character?.rarity ?? 0}`}>
+      <ItemIcon id={slot.characterId} size={76} badge={character ? `C${slot.constellation}` : undefined} />
+      <div className="slot-card__title">
+        <Text fw={800} size="lg" lh={1.15} c="#fff" className="text-shadow">
+          {character ? name(character) : emptyTitle}
+        </Text>
+        {character ? (
+          <Group gap={6} mt={4}>
+            {character.element && elementColor && (
+              <span className="element-chip" style={{ '--el': elementColor } as React.CSSProperties}>
+                {t.elements[character.element]}
+              </span>
+            )}
+            {character.weapon && <span className="muted-chip">{t.weaponTypes[character.weapon]}</span>}
+          </Group>
+        ) : (
+          emptyHint && (
+            <Text size="sm" c="rgba(255,255,255,0.7)">
+              {emptyHint}
+            </Text>
+          )
+        )}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+/** Character, weapon and slot prices; hovering a part explains it. */
+export function SlotCost({ slot, cost, table }: { slot: SquadSlot; cost: Props['cost']; table: PriceTable }) {
+  const { t, fmt } = useL();
+  return (
+    <div className="slot-card__cost">
+      <CostPart
+        label={t.slot.character}
+        value={cost.character}
+        id={slot.characterId}
+        copies={slot.constellation + 1}
+        copiesLabel={`C${slot.constellation}`}
+        table={table}
+      />
+      <CostPart
+        label={t.slot.weapon}
+        value={cost.weapon}
+        id={slot.weaponId}
+        copies={slot.refinement}
+        copiesLabel={`R${slot.refinement}`}
+        table={table}
+      />
+      <div className="slot-card__total">
+        <Text size="xs" c="dimmed">
+          {t.slot.slotTotal}
+        </Text>
+        <Text fw={800} c="gold.4">
+          {fmt.cost(cost.total, table.settings.priceModel).value}
+        </Text>
+      </div>
     </div>
   );
 }
@@ -134,8 +190,6 @@ function CostPart(props: { label: string; value: number; id?: string; copies: nu
   );
   if (!props.id) return body;
   return (
-    <Tooltip label={<ItemFacts table={props.table} id={props.id} copies={props.copies} copiesLabel={props.copiesLabel} />}>
-      {body}
-    </Tooltip>
+    <Tooltip label={<ItemFacts table={props.table} id={props.id} copies={props.copies} copiesLabel={props.copiesLabel} />}>{body}</Tooltip>
   );
 }

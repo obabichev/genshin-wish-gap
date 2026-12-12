@@ -1,4 +1,17 @@
-import { Accordion, Anchor, Button, Group, NumberInput, SegmentedControl, Select, SimpleGrid, Slider, Stack, Table, Text } from '@mantine/core';
+import {
+  Accordion,
+  Anchor,
+  Button,
+  Group,
+  NumberInput,
+  SegmentedControl,
+  Select,
+  SimpleGrid,
+  Slider,
+  Stack,
+  Table,
+  Text,
+} from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { track, trackSetting } from '../analytics';
@@ -42,7 +55,14 @@ function Field({ label, hint, children }: { label: string; hint?: ReactNode; chi
 }
 
 /** Slider that only commits when released: a recalculation takes a few hundred ms. */
-function CommitSlider(props: { value: number; onCommit: (v: number) => void; min: number; max: number; step: number; format: (v: number) => string }) {
+function CommitSlider(props: {
+  value: number;
+  onCommit: (v: number) => void;
+  min: number;
+  max: number;
+  step: number;
+  format: (v: number) => string;
+}) {
   const [local, setLocal] = useState(props.value);
   useEffect(() => setLocal(props.value), [props.value]);
   return (
@@ -90,14 +110,7 @@ function SettingsPanel({ table }: { table: PriceTable }) {
         </Button>
       </Group>
       <Stack gap="lg">
-        <Field
-          label={t.model.asOf}
-          hint={
-            settings.version
-              ? t.model.asOfHint(range)
-              : t.model.latestHint(version.version, range)
-          }
-        >
+        <Field label={t.model.asOf} hint={settings.version ? t.model.asOfHint(range) : t.model.latestHint(version.version, range)}>
           <Select
             value={settings.version || LATEST}
             onChange={(v) => setSettings({ version: !v || v === LATEST ? '' : v })}
@@ -151,11 +164,7 @@ function SettingsPanel({ table }: { table: PriceTable }) {
 
         <Field
           label={t.model.players}
-          hint={
-            settings.cohortMode === 'all'
-              ? t.model.playersHint.all(table.cohorts)
-              : t.model.playersHint[settings.cohortMode]
-          }
+          hint={settings.cohortMode === 'all' ? t.model.playersHint.all(table.cohorts) : t.model.playersHint[settings.cohortMode]}
         >
           <Stack gap="xs">
             <SegmentedControl

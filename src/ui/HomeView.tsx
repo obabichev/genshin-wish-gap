@@ -91,7 +91,13 @@ export function HomeView({ table, onOpenSquads }: { table: PriceTable; onOpenSqu
   );
 }
 
-function ExampleRow(props: { squad: ExampleSquad; cost: SquadCost; table: PriceTable; model: PriceTable['settings']['priceModel']; onOpenSquads: () => void }) {
+function ExampleRow(props: {
+  squad: ExampleSquad;
+  cost: SquadCost;
+  table: PriceTable;
+  model: PriceTable['settings']['priceModel'];
+  onOpenSquads: () => void;
+}) {
   const { squad, cost, table, model, onOpenSquads } = props;
   const { lang, t, fmt } = useL();
   const addSquad = useStore((s) => s.addSquad);

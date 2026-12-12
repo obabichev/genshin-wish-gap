@@ -27,6 +27,7 @@ export const en = {
     create: 'Create a squad',
     share: 'Share',
     linkCopied: 'Link copied',
+    shareHint: 'Copies a view-only link: the squad, the game version and your model settings. Whoever opens it sees the same price.',
     duplicate: 'Duplicate',
     remove: 'Delete',
     ownedBy: (oneIn: string) => `≈ ${oneIn} have this squad`,
@@ -177,6 +178,14 @@ export const en = {
     examplesTitle: 'Example squads',
     examplesHint: (version: string) => `From cheap to expensive, priced as of ${version} with the current settings.`,
     copyExample: 'Copy to my squads',
+  },
+  shared: {
+    label: 'Shared squad · view only',
+    explain: 'The price is how many wishes an average F2P player is still short of to own this squad. It is computed for the game version and settings saved in the link.',
+    open: 'Open the calculator',
+    latestPrice: (version: string, price: string) => `At the latest version (${version}): ${price}`,
+    customSettings: 'custom settings',
+    emptySlot: 'Empty slot',
   },
   backup: {
     export: 'Export',

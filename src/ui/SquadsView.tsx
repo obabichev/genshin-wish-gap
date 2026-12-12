@@ -5,8 +5,8 @@ import { track } from '../analytics';
 import { genshinConfig } from '../data/genshin';
 import { useL } from '../i18n';
 import { squadCost, type PriceTable } from '../model/pricing';
-import { encodeSquad } from '../state/share';
-import { useStore, type Squad } from '../state/store';
+import { changedSettings, encodeShareLink } from '../state/share';
+import { DEFAULT_SETTINGS, useStore, type Squad } from '../state/store';
 import { useVersion } from '../state/useVersion';
 import { BackupControls } from './BackupControls';
 import { ItemIcon } from './ItemIcon';
@@ -129,7 +129,13 @@ function SquadEditor({ squad, table, cost }: { squad: Squad; table: PriceTable; 
   const price = fmt.cost(cost.total, model);
   const asOf = useVersion();
   const versions = table.freePullsPerVersion > 0 ? cost.total / table.freePullsPerVersion : 0;
-  const shareUrl = `${location.href.split('#')[0]}#s=${encodeSquad(squad)}`;
+  const settings = useStore((s) => s.settings);
+  const shareUrl = `${location.href.split('#')[0]}#s=${encodeShareLink({
+    name: squad.name,
+    slots: squad.slots,
+    version: asOf.version,
+    settings: changedSettings(settings, DEFAULT_SETTINGS),
+  })}`;
 
   return (
     <Stack gap="md" style={{ minWidth: 0 }}>
@@ -145,27 +151,39 @@ function SquadEditor({ squad, table, cost }: { squad: Squad; table: PriceTable; 
           <Group gap="xs" mt={4}>
             <CopyButton value={shareUrl}>
               {({ copied, copy }) => (
-                <Button
-                  size="compact-sm"
-                  variant="light"
-                  leftSection={copied ? <IconCheck size={14} /> : <IconLink size={14} />}
-                  onClick={() => {
-                    copy();
-                    track('share-link');
-                  }}
-                >
-                  {copied ? t.squads.linkCopied : t.squads.share}
-                </Button>
+                <Tooltip label={t.squads.shareHint} multiline w={280} openDelay={300}>
+                  <Button
+                    size="compact-sm"
+                    variant="light"
+                    leftSection={copied ? <IconCheck size={14} /> : <IconLink size={14} />}
+                    onClick={() => {
+                      copy();
+                      track('share-link');
+                    }}
+                  >
+                    {copied ? t.squads.linkCopied : t.squads.share}
+                  </Button>
+                </Tooltip>
               )}
             </CopyButton>
-            <Button size="compact-sm" variant="subtle" leftSection={<IconCopy size={14} />} onClick={() => {
+            <Button
+              size="compact-sm"
+              variant="subtle"
+              leftSection={<IconCopy size={14} />}
+              onClick={() => {
                 duplicateSquad(squad.id);
                 track('squad-duplicate');
               }}
             >
               {t.squads.duplicate}
             </Button>
-            <Button size="compact-sm" variant="subtle" color="red" leftSection={<IconTrash size={14} />} onClick={() => removeSquad(squad.id)}>
+            <Button
+              size="compact-sm"
+              variant="subtle"
+              color="red"
+              leftSection={<IconTrash size={14} />}
+              onClick={() => removeSquad(squad.id)}
+            >
               {t.squads.remove}
             </Button>
           </Group>

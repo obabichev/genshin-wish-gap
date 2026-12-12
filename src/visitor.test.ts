@@ -21,7 +21,13 @@ describe('nextVisitor', () => {
   });
 
   it('starts over when the stored value is broken', () => {
-    for (const junk of ['x', 42, { id: '' }, { id: 'a', first: 'soon', visits: 1, last: 0 }, { id: 'a'.repeat(60), first: '2026-12-01', visits: 1, last: 0 }]) {
+    for (const junk of [
+      'x',
+      42,
+      { id: '' },
+      { id: 'a', first: 'soon', visits: 1, last: 0 },
+      { id: 'a'.repeat(60), first: '2026-12-01', visits: 1, last: 0 },
+    ]) {
       expect(nextVisitor(junk, T0, makeId).id).toBe('new-id');
     }
   });

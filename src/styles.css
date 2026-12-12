@@ -231,6 +231,15 @@ body {
   padding: 0 !important;
 }
 
+.shared-name {
+  margin: 6px 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gi-cream);
+  overflow-wrap: anywhere;
+}
+
 .squad-total {
   text-align: right;
 }
