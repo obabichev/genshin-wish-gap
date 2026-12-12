@@ -19,7 +19,7 @@ export const ru: Dict = {
     extraPulls: (n) => `+${n} круток`,
     version: (v, latest) => (latest ? `${v} · последняя` : `по версии ${v}`),
     footer: 'Фанатский инструмент, не связан с HoYoverse. Изображения — paimon.moe. Отряды и настройки хранятся только в этом браузере.',
-    analyticsNote: 'Анонимная статистика посещений без cookies (Umami).',
+    analyticsNote: 'Анонимная статистика (Umami): случайный ID этого браузера, без cookies и личных данных.',
     language: 'Язык',
   },
   units: { wishes: 'крутки', logp: 'бит', inverse: 'у.е.' },

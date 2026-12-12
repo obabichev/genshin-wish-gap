@@ -9,7 +9,7 @@ export const en = {
     extraPulls: (n: number) => `+${n} pulls`,
     version: (v: string, latest: boolean) => (latest ? `${v} · latest` : `as of ${v}`),
     footer: 'Fan-made tool, not affiliated with HoYoverse. Images: paimon.moe. Squads and settings are stored only in this browser.',
-    analyticsNote: 'Anonymous usage statistics without cookies (Umami).',
+    analyticsNote: 'Anonymous usage statistics (Umami): a random ID for this browser, no cookies or personal data.',
     language: 'Language',
   },
   /** Unit in column headers ('C0, wishes'). */

@@ -1,8 +1,11 @@
 /**
- * Anonymous usage statistics through Umami (no cookies, no personal data).
+ * Anonymous usage statistics through Umami (no cookies, no personal data). A random id kept in this
+ * browser (see visitor.ts) tells visitors apart and shows who comes back.
  * Off unless the build sets VITE_UMAMI_WEBSITE_ID: only the GitHub Pages workflow does,
  * so local builds, the opened dist/index.html and forks send nothing.
  */
+
+import { loadVisitor, visitorTraits } from './visitor';
 
 type EventData = Record<string, string | number | boolean>;
 type Payload = Record<string, unknown>;
@@ -10,6 +13,7 @@ type Payload = Record<string, unknown>;
 interface Umami {
   track(event: string, data?: EventData): void;
   track(payload: (props: Payload) => Payload): void;
+  identify(id: string, data?: EventData): void;
 }
 
 declare global {
@@ -26,18 +30,26 @@ export const analyticsEnabled = Boolean(WEBSITE_ID) && typeof location !== 'unde
 
 let queue: ((umami: Umami) => void)[] = [];
 
-/** Loads the tracker; calls made before it loads are sent once it does. */
-export function initAnalytics(): void {
+/**
+ * Loads the tracker; calls made before it loads are sent once it does.
+ * `traits` adds session properties (e.g. how many squads the visitor has saved).
+ */
+export function initAnalytics(traits: () => EventData = () => ({})): void {
   if (!analyticsEnabled || document.getElementById('umami-script')) return;
+  const visitor = loadVisitor();
   const script = document.createElement('script');
   script.id = 'umami-script';
   script.defer = true;
   script.src = SCRIPT_URL;
   script.dataset.websiteId = WEBSITE_ID;
-  script.dataset.autoTrack = 'false'; // tabs are not URLs, so page views are sent by hand
+  script.dataset.autoPageview = 'false'; // tabs are not URLs, so page views are sent by hand
+  script.dataset.distinctId = visitor.id;
   script.onload = () => {
     const umami = window.umami;
-    if (umami) queue.forEach((send) => send(umami));
+    if (umami) {
+      umami.identify(visitor.id, { ...visitorTraits(visitor, Date.now()), ...traits() });
+      queue.forEach((send) => send(umami));
+    }
     queue = [];
   };
   document.head.appendChild(script);

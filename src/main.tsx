@@ -12,9 +12,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { initAnalytics } from './analytics';
 import { App } from './App';
+import { useStore } from './state/store';
 import { theme } from './theme';
 
-initAnalytics();
+initAnalytics(() => ({ squads: useStore.getState().squads.length }));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
