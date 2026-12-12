@@ -3,3 +3,7 @@ dist
 .cache
 *.log
 .DS_Store
+# Keys and secrets for external services never go to git
+.env
+.env.*
+!.env.example
