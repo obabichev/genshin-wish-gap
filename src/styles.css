@@ -590,3 +590,10 @@ body {
     flex-wrap: wrap;
   }
 }
+
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}

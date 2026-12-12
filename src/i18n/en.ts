@@ -10,6 +10,7 @@ export const en = {
     version: (v: string, latest: boolean) => (latest ? `${v} · latest` : `as of ${v}`),
     footer: 'Fan-made tool, not affiliated with HoYoverse. Images: paimon.moe. Squads and settings are stored only in this browser.',
     analyticsNote: 'Anonymous usage statistics (Umami): a random ID for this browser, no cookies or personal data.',
+    github: 'Source code on GitHub',
     language: 'Language',
   },
   /** Unit in column headers ('C0, wishes'). */
@@ -63,6 +64,8 @@ export const en = {
     weapons: 'Weapons',
     all: 'All',
     search: 'Search',
+    legendary: '5★',
+    epic: '4★',
     sort: { 'price-desc': 'Most expensive first', 'price-asc': 'Cheapest first', banners: 'Most banners', name: 'By name' },
     colCharacter: 'Character',
     colWeapon: 'Weapon',

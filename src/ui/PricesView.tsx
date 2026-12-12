@@ -64,8 +64,8 @@ export function PricesView({ table }: { table: PriceTable }) {
             onChange={setRarity}
             data={[
               { value: 'all', label: t.prices.all },
-              { value: '5', label: '5★' },
-              { value: '4', label: '4★' },
+              { value: '5', label: t.prices.legendary },
+              { value: '4', label: t.prices.epic },
             ]}
           />
         </Group>

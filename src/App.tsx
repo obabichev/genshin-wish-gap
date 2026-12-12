@@ -1,5 +1,5 @@
-import { Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text } from '@mantine/core';
-import { IconChartBar, IconHome, IconSettings, IconUsersGroup } from '@tabler/icons-react';
+import { ActionIcon, Anchor, Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text, Tooltip } from '@mantine/core';
+import { IconBrandGithub, IconChartBar, IconHome, IconSettings, IconUsersGroup } from '@tabler/icons-react';
 import { useCallback, useEffect, useState } from 'react';
 import { analyticsEnabled, track, trackView } from './analytics';
 import { useL, type Lang } from './i18n';
@@ -12,6 +12,8 @@ import { ModelView } from './ui/ModelView';
 import { PricesView } from './ui/PricesView';
 import { SharedSquadView } from './ui/SharedSquadView';
 import { SquadsView } from './ui/SquadsView';
+
+const REPO_URL = 'https://github.com/obabichev/genshin-wish-gap';
 
 const readSharedLink = () => {
   const match = location.hash.match(/^#s=([A-Za-z0-9_-]+)$/);
@@ -44,6 +46,27 @@ function useDocumentLanguage() {
     document.documentElement.lang = lang;
     document.title = t.docTitle;
   }, [lang, t]);
+}
+
+function GithubLink() {
+  const { t } = useL();
+  return (
+    <Tooltip label={t.app.github}>
+      <ActionIcon
+        component="a"
+        href={REPO_URL}
+        target="_blank"
+        rel="noopener"
+        variant="subtle"
+        color="gray"
+        radius="xl"
+        size="lg"
+        aria-label={t.app.github}
+      >
+        <IconBrandGithub size={20} />
+      </ActionIcon>
+    </Tooltip>
+  );
 }
 
 function LanguageSwitch() {
@@ -93,7 +116,10 @@ export function App() {
           </Text>
         </div>
         <Stack gap={8} align="flex-end" className="app-header__side">
-          <LanguageSwitch />
+          <Group gap={6}>
+            <GithubLink />
+            <LanguageSwitch />
+          </Group>
           <Group gap={6} display={shared.link ? 'none' : undefined}>
             {stale && <Loader size="xs" color="gold" />}
             <Badge variant="outline" color="gold">
@@ -156,6 +182,11 @@ export function App() {
       <footer className="app-footer">
         {t.app.footer}
         {analyticsEnabled && ` ${t.app.analyticsNote}`}
+        <div>
+          <Anchor href={REPO_URL} target="_blank" rel="noopener" c="dimmed" size="sm" className="footer-github">
+            <IconBrandGithub size={14} /> {t.app.github}
+          </Anchor>
+        </div>
       </footer>
     </div>
   );
