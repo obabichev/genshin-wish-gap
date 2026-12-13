@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "update-data": "node scripts/update-data.mjs"
+    "update-data": "node scripts/update-data.mjs",
+    "build:extension": "tsc --noEmit && vite build -c vite.extension.config.ts --mode content && vite build -c vite.extension.config.ts --mode background"
   },
   "dependencies": {
     "@fontsource/nunito": "^5.3.1",

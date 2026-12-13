@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { SquadSlot } from '../model/pricing';
-import type { UserSettings } from '../model/types';
 import { en } from '../i18n/en';
 import type { Lang } from '../i18n/format';
 import { ru } from '../i18n/ru';
@@ -11,6 +10,7 @@ import { gameData } from '../data/genshin';
 import { forgetUnknownItems } from './known';
 import { migrateState, STORE_VERSION } from './migrate';
 import type { SharedSquad } from './share';
+import { DEFAULT_SETTINGS, type SettingsState } from './defaults';
 
 export const SLOTS_PER_SQUAD = 4;
 
@@ -20,19 +20,8 @@ export interface Squad {
   slots: SquadSlot[];
 }
 
-/** Model settings as the player picks them; an empty `version` means the latest one. */
-export type SettingsState = UserSettings;
-
-export const DEFAULT_SETTINGS: SettingsState = {
-  version: '',
-  weaponShare: 0.5,
-  extraPullsPerVersion: 0,
-  cohortMode: 'all',
-  cohortVersion: '4.0',
-  oneTimeShare: 0.25,
-  catchUpDays: 180,
-  priceModel: 'wishes',
-};
+export type { SettingsState } from './defaults';
+export { DEFAULT_SETTINGS } from './defaults';
 
 const emptySlot = (): SquadSlot => ({ constellation: 0, refinement: 1 });
 const newId = () => Math.random().toString(36).slice(2, 10);

@@ -29,6 +29,9 @@ jobs:
         env:
           # Anonymous usage statistics (Umami); empty = off. Set in Settings → Secrets and variables → Actions → Variables.
           VITE_UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
+      # Browser extension for stygian.moe, downloadable next to the site
+      - run: npm run build:extension
+      - run: cd extension/dist && zip -qr ../../dist/genshin-wish-gap-extension.zip .
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
