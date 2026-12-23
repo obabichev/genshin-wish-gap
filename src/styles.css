@@ -591,9 +591,16 @@ body {
   }
 }
 
-.footer-github {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
   margin-top: 6px;
+}
+
+/* The icon flows with the text, so it stays next to the first word when a long label wraps. */
+.footer-link svg {
+  vertical-align: -2px;
+  margin-right: 4px;
 }

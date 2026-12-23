@@ -21,6 +21,7 @@ export const ru: Dict = {
     footer: 'Фанатский инструмент, не связан с HoYoverse. Изображения — paimon.moe. Отряды и настройки хранятся только в этом браузере.',
     analyticsNote: 'Анонимная статистика (Umami): случайный ID этого браузера, без cookies и личных данных.',
     github: 'Исходный код на GitHub',
+    extension: 'Расширение для Chrome: цены отрядов на stygian.moe',
     language: 'Язык',
   },
   units: { wishes: 'крутки', logp: 'бит', inverse: 'у.е.' },

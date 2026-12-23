@@ -1,6 +1,6 @@
 import { ActionIcon, Anchor, Badge, Group, Loader, SegmentedControl, Stack, Tabs, Text, Tooltip } from '@mantine/core';
-import { IconBrandGithub, IconChartBar, IconHome, IconSettings, IconUsersGroup } from '@tabler/icons-react';
-import { useCallback, useEffect, useState } from 'react';
+import { IconBrandChrome, IconBrandGithub, IconChartBar, IconHome, IconSettings, IconUsersGroup } from '@tabler/icons-react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { analyticsEnabled, track, trackView } from './analytics';
 import { useL, type Lang } from './i18n';
 import { decodeShareLink } from './state/share';
@@ -14,6 +14,8 @@ import { SharedSquadView } from './ui/SharedSquadView';
 import { SquadsView } from './ui/SquadsView';
 
 const REPO_URL = 'https://github.com/obabichev/genshin-wish-gap';
+/** The Wish Gap extension for stygian.moe in the Chrome Web Store. */
+const EXTENSION_URL = 'https://chromewebstore.google.com/detail/wish-gap-for-stygianmoe/bmgncefpcpeoofmmnnghooohnkenjmef';
 
 const readSharedLink = () => {
   const match = location.hash.match(/^#s=([A-Za-z0-9_-]+)$/);
@@ -48,22 +50,21 @@ function useDocumentLanguage() {
   }, [lang, t]);
 }
 
-function GithubLink() {
-  const { t } = useL();
+function HeaderLink({ href, label, icon }: { href: string; label: string; icon: ReactNode }) {
   return (
-    <Tooltip label={t.app.github}>
+    <Tooltip label={label}>
       <ActionIcon
         component="a"
-        href={REPO_URL}
+        href={href}
         target="_blank"
         rel="noopener"
         variant="subtle"
         color="gray"
         radius="xl"
         size="lg"
-        aria-label={t.app.github}
+        aria-label={label}
       >
-        <IconBrandGithub size={20} />
+        {icon}
       </ActionIcon>
     </Tooltip>
   );
@@ -117,7 +118,8 @@ export function App() {
         </div>
         <Stack gap={8} align="flex-end" className="app-header__side">
           <Group gap={6}>
-            <GithubLink />
+            <HeaderLink href={EXTENSION_URL} label={t.app.extension} icon={<IconBrandChrome size={20} />} />
+            <HeaderLink href={REPO_URL} label={t.app.github} icon={<IconBrandGithub size={20} />} />
             <LanguageSwitch />
           </Group>
           <Group gap={6} display={shared.link ? 'none' : undefined}>
@@ -182,8 +184,11 @@ export function App() {
       <footer className="app-footer">
         {t.app.footer}
         {analyticsEnabled && ` ${t.app.analyticsNote}`}
-        <div>
-          <Anchor href={REPO_URL} target="_blank" rel="noopener" c="dimmed" size="sm" className="footer-github">
+        <div className="footer-links">
+          <Anchor href={EXTENSION_URL} target="_blank" rel="noopener" c="dimmed" size="sm" className="footer-link">
+            <IconBrandChrome size={14} /> {t.app.extension}
+          </Anchor>
+          <Anchor href={REPO_URL} target="_blank" rel="noopener" c="dimmed" size="sm" className="footer-link">
             <IconBrandGithub size={14} /> {t.app.github}
           </Anchor>
         </div>

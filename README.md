@@ -2,6 +2,8 @@
 
 **Сайт: https://obabichev.github.io/genshin-wish-gap/**
 
+**Расширение для stygian.moe в Chrome Web Store: [Wish Gap for Stygian.moe](https://chromewebstore.google.com/detail/wish-gap-for-stygianmoe/bmgncefpcpeoofmmnnghooohnkenjmef)**
+
 Калькулятор стоимости отряда. Цена персонажа или оружия обратна тому, сколько копий игра «раздала»
 среднему F2P-игроку за всё время: бесплатные крутки раскладываются по всем прошедшим баннерам,
 для каждого предмета считается ожидаемое число копий и вероятность их иметь.
@@ -60,7 +62,11 @@ C+1. Расширение показывает рядом с костом каж
 открывает этот отряд у нас в калькуляторе. Если какой-то предмет не распознан, к цене добавляется `?`,
 а в подсказке написано, что не учтено. Данных расширение не собирает: [PRIVACY.md](PRIVACY.md).
 
-Установка вручную (Chrome, Edge, Яндекс Браузер, Opera — любой браузер на Chromium):
+Установка: [Wish Gap for Stygian.moe в Chrome Web Store](https://chromewebstore.google.com/detail/wish-gap-for-stygianmoe/bmgncefpcpeoofmmnnghooohnkenjmef)
+(подходит для Chrome, Edge, Яндекс Браузера, Opera и других браузеров на Chromium). На сайте ссылка
+на стор стоит в шапке и внизу страницы.
+
+Установка вручную, без стора:
 
 1. Скачать https://obabichev.github.io/genshin-wish-gap/genshin-wish-gap-extension.zip и распаковать.
 2. Открыть `chrome://extensions`, включить «Режим разработчика».

@@ -11,6 +11,7 @@ export const en = {
     footer: 'Fan-made tool, not affiliated with HoYoverse. Images: paimon.moe. Squads and settings are stored only in this browser.',
     analyticsNote: 'Anonymous usage statistics (Umami): a random ID for this browser, no cookies or personal data.',
     github: 'Source code on GitHub',
+    extension: 'Chrome extension: team prices on stygian.moe',
     language: 'Language',
   },
   /** Unit in column headers ('C0, wishes'). */
